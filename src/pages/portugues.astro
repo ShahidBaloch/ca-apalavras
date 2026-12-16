@@ -29,7 +29,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Português', href: '/portugues' }]} jsonLd={[gameSchema('Caça Palavras de Português', description, '/portugues')]}>
+<Layout ogKey="portugues" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Português', href: '/portugues' }]} jsonLd={[gameSchema('Caça Palavras de Português', description, '/portugues')]}>
   <h1>Caça Palavras de Português</h1>
   <p class="lead">Atividades de língua portuguesa em forma de caça-palavras: classes de palavras, ortografia (Ç, NH, LH, CH) e acentuação. Prontas para imprimir, com gabarito.</p>
 

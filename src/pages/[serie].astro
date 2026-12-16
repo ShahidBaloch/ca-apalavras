@@ -37,7 +37,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout title={grade.title} description={grade.description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: grade.name, href: `/${grade.slug}` }]} jsonLd={[gameSchema(`Caça Palavras ${grade.name}`, grade.description, `/${grade.slug}`)]}>
+<Layout ogKey={`serie-${grade.slug}`} title={grade.title} description={grade.description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: grade.name, href: `/${grade.slug}` }]} jsonLd={[gameSchema(`Caça Palavras ${grade.name}`, grade.description, `/${grade.slug}`)]}>
   <h1>Caça Palavras {titleName} para Imprimir</h1>
   <p class="lead">{grade.intro}</p>
 

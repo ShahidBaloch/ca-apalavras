@@ -37,10 +37,10 @@ const faq = [
 ];
 import Figure from '../../components/Figure.astro';
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(label, description, path)]}>
+<Layout ogKey={`tema-${theme.slug}`} title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(label, description, path)]}>
   <h1>{label}</h1>
   <p class="lead lead-game">{theme.intro}</p>
-  {theme.season && <p class="no-print"><b>Época:</b> {theme.season}</p>}
+  {theme.season && <p class="no-print"><b>Época:</b> {theme.season} · <a href="/blog/calendario-caca-palavras-datas-comemorativas">ver o calendário de datas</a></p>}
 
   <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel={`${label} para imprimir`} />
 

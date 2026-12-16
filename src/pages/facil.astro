@@ -26,7 +26,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Fácil', href: '/facil' }]} jsonLd={[gameSchema('Caça Palavras Fácil', description, '/facil')]}>
+<Layout ogKey="facil" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Fácil', href: '/facil' }]} jsonLd={[gameSchema('Caça Palavras Fácil', description, '/facil')]}>
   <h1>Caça Palavras Fácil</h1>
   <p class="lead lead-game">Grade pequena, letras grandes e palavras só na horizontal e na vertical. Perfeito para começar, para crianças e para quem quer relaxar.</p>
 

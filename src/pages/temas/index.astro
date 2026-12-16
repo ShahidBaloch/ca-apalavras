@@ -9,7 +9,7 @@ const description =
   'Todos os temas de caça palavras: datas comemorativas, animais, frutas, países, profissões, bíblico e muito mais. Jogue online ou imprima grátis.';
 const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
 ---
-<Layout title={title} description={description} breadcrumbs={[{ name: 'Temas', href: '/temas' }]}>
+<Layout ogKey="temas" title={title} description={description} breadcrumbs={[{ name: 'Temas', href: '/temas' }]}>
   <h1>Caça Palavras por Tema</h1>
   <p class="lead">Escolha um tema para jogar online ou imprimir. As datas comemorativas seguem o calendário escolar brasileiro.</p>
   {groups.map((g) => (
@@ -28,6 +28,12 @@ const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
       </ul>
     </section>
   ))}
+  <section class="prose">
+    <h2>Como usar os temas na escola e em casa</h2>
+    <p>Cada tema tem um jogo online e folhas para imprimir com gabarito, nos níveis fácil, médio e difícil. As datas comemorativas acompanham o ano letivo: Carnaval em fevereiro, Páscoa em março ou abril, Dia das Mães em maio, Festa Junina em junho, Folclore em agosto e Natal em dezembro.</p>
+    <p>Para planejar o ano inteiro, veja o <a href="/blog/calendario-caca-palavras-datas-comemorativas">calendário de caça-palavras por data comemorativa</a>. Para turmas em alfabetização, prefira os temas infantis no nível fácil, com grade pequena e palavras só na horizontal e na vertical.</p>
+  </section>
+
   <section class="prose">
     <h2>Não achou o seu tema?</h2>
     <Figure img="temas" caption="Natal, Festa Junina, Animais e Frutas: alguns dos 20 temas do site." />

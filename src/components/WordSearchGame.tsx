@@ -117,6 +117,13 @@ export default function WordSearchGame(props: Props) {
   const done = total > 0 && found.length === total;
 
   // Restore preferred letter size.
+  // When the last word is found, put keyboard focus on "Jogar outro" (only if the
+  // player was using the grid, so a pointer player's page does not jump).
+  const doneBtnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (done && document.activeElement === gridRef.current) doneBtnRef.current?.focus();
+  }, [done]);
+
   useEffect(() => {
     const saved = Number(localStorage.getItem(FONT_KEY));
     if (saved >= 0.8 && saved <= 1.5) setScale(saved);
@@ -392,7 +399,8 @@ export default function WordSearchGame(props: Props) {
             class="ws-grid"
             role="application"
             tabIndex={0}
-            aria-label={`Grade de caça-palavras ${n} por ${n}. Use as setas para andar pelas letras, Enter na primeira letra e Enter na última letra da palavra. Esc cancela.`}
+            aria-label={`Grade de letras ${n} por ${n}`}
+            aria-describedby={`ws-help-${puzzle.seed}`}
             onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -419,12 +427,12 @@ export default function WordSearchGame(props: Props) {
             )}
           </div>
           {done && !doneHidden && (
-            <div class="ws-done" role="status">
+            <div class="ws-done" role="group" aria-label="Fim de jogo">
               <p class="ws-done-title">Parabéns! 🎉</p>
               <p>
                 Você encontrou as {total} palavras em <b>{fmt(elapsed)}</b>.
               </p>
-              <button type="button" class="btn btn-primary" onClick={() => newGame()}>
+              <button type="button" class="btn btn-primary" ref={doneBtnRef} onClick={() => newGame()}>
                 Jogar outro
               </button>
               <button type="button" class="btn" onClick={() => setDoneHidden(true)}>
@@ -500,16 +508,16 @@ export default function WordSearchGame(props: Props) {
         {announce}
       </p>
       <div class="ws-print print-sheet" aria-hidden="true">
-        <header class="sheet-head">
+        <div class="sheet-head">
           <p class="sheet-title">{puzzle.title ? `Caça Palavras: ${puzzle.title}` : 'Caça Palavras'}</p>
           <p class="sheet-name">Nome: ______________________ Data: ___/___/____</p>
-        </header>
+        </div>
         <Grid puzzle={puzzle} />
         <Words puzzle={puzzle} />
         <p class="sheet-foot">cacapalavrasonline.com</p>
       </div>
-      <p class="ws-help">
-        Arraste o dedo ou o mouse da primeira à última letra. Também funciona tocando na primeira e depois na última letra, ou pelo teclado com as setas e Enter.
+      <p class="ws-help" id={`ws-help-${puzzle.seed}`}>
+        Arraste o dedo ou o mouse da primeira à última letra. Também funciona tocando na primeira e depois na última letra, ou pelo teclado: setas para andar, Enter na primeira e na última letra, Esc para cancelar.
       </p>
     </div>
   );

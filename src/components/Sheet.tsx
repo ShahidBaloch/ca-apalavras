@@ -63,39 +63,43 @@ export function Words({ puzzle, lowercase }: { puzzle: Puzzle; lowercase?: boole
 
 export default function Sheet({ puzzle, heading, subheading, lowercase, playLink = true, footer = 'cacapalavrasonline.com' }: Props) {
   const answers = answerCellSet(puzzle);
+  const id = `folha-${puzzle.seed}-${puzzle.size}`;
+  // Spoken after each button so "Imprimir" is not three identical buttons in a row.
+  const ctx = <span class="sr-only"> ({subheading ?? heading})</span>;
   return (
-    <article class="sheet-wrap">
+    <article class="sheet-wrap" aria-labelledby={subheading ? `${id}-h ${id}-s` : `${id}-h`}>
       <div class="print-sheet">
-        <header class="sheet-head">
-          <h3>{heading}</h3>
-          {subheading && <p class="sheet-sub">{subheading}</p>}
+        <div class="sheet-head">
+          <h3 id={`${id}-h`}>{heading}</h3>
+          {subheading && <p class="sheet-sub" id={`${id}-s`}>{subheading}</p>}
           <p class="sheet-name">Nome: ______________________ Data: ___/___/____</p>
-        </header>
+        </div>
         <Grid puzzle={puzzle} lowercase={lowercase} />
         <Words puzzle={puzzle} lowercase={lowercase} />
         <p class="sheet-foot">{footer}</p>
       </div>
       <div class="print-sheet answer-sheet">
-        <header class="sheet-head">
+        <div class="sheet-head">
           <h3>Gabarito · {heading}</h3>
-        </header>
+        </div>
         <Grid puzzle={puzzle} answers={answers} lowercase={lowercase} />
         <Words puzzle={puzzle} lowercase={lowercase} />
         <p class="sheet-foot">{footer}</p>
       </div>
       <div class="sheet-actions no-print">
         <button type="button" class="btn btn-primary" data-print="one">
-          <span aria-hidden="true">🖨 </span>Imprimir
+          <span aria-hidden="true">🖨 </span>Imprimir{ctx}
         </button>
-        <button type="button" class="btn" data-print="one" data-key="1" title="Imprimir com gabarito">
-          <span aria-hidden="true">🖨 </span>Com gabarito
+        <button type="button" class="btn" data-print="one" data-key="1">
+          <span aria-hidden="true">🖨 </span><span class="sr-only">Imprimir </span>Com gabarito{ctx}
         </button>
         <button type="button" class="btn" data-toggle-key aria-expanded="false">
-          Ver gabarito
+          <span data-label>Ver gabarito</span>
+          {ctx}
         </button>
         {playLink && (
           <a class="btn btn-ghost" rel="nofollow" href={`/jogar#${encodeShare(puzzle)}`}>
-            Jogar online
+            Jogar online{ctx}
           </a>
         )}
       </div>

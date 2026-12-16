@@ -29,7 +29,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
+<Layout ogKey="dificil" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
   <h1>Caça Palavras Difícil</h1>
   <p class="lead lead-game">Grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os caça-palavras de revista.</p>
 

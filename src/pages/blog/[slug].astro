@@ -15,21 +15,23 @@ const d = post.data;
 const path = `/blog/${post.id}`;
 const crumb = d.title.length > 42 ? d.title.slice(0, 40).replace(/\s+\S*$/, '') + '…' : d.title;
 const others = (await getCollection('blog')).filter((p) => p.id !== post.id).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+/** Publication date at 08:00 in Brasília time, as ISO 8601 with offset. */
+const isoBr = (dt: Date) => `${dt.toISOString().slice(0, 10)}T08:00:00-03:00`;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: d.title,
   description: d.description,
-  datePublished: d.date.toISOString(),
-  dateModified: (d.updated ?? d.date).toISOString(),
+  datePublished: isoBr(d.date),
+  dateModified: isoBr(d.updated ?? d.date),
   inLanguage: 'pt-BR',
   mainEntityOfPage: SITE.url + path,
   image: SITE.url + d.image,
   author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
-  publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/og.png' } },
+  publisher: { '@type': 'Organization', '@id': SITE.url + '/#organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 } },
 };
 ---
-<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" ogImage={d.image} breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: crumb, href: path }]} jsonLd={[schema]}>
+<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" ogImage={d.image} breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: d.title, label: crumb, href: path }]} jsonLd={[schema]}>
   <article class="prose post">
     <header>
       <p class="post-meta"><span>{d.category}</span> · <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time> · {readingMinutes(post.body ?? '')} min de leitura</p>

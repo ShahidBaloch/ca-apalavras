@@ -17,7 +17,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
+<Layout ogKey="criar" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
   <h1>Criar Caça Palavras</h1>
   <p class="lead">O criador de caça-palavras monta a grade com as suas palavras: para a aula de hoje, um aniversário, a escola dominical ou um evento. Imprima com gabarito ou envie o link para jogarem online.</p>
 

@@ -3,8 +3,10 @@ import '../styles/global.css';
 import { LEGAL, NAV, SITE } from '../data/site';
 import { THEMES } from '../data/themes';
 import { GRADES } from '../data/school';
+import { IMAGES } from '../data/images';
 
-export interface Crumb { name: string; href: string; }
+/** `label` is a shorter text shown on screen; `name` goes to the structured data. */
+export interface Crumb { name: string; href: string; label?: string; }
 export interface Faq { q: string; a: string; }
 
 interface Props {
@@ -16,11 +18,15 @@ interface Props {
   faq?: Faq[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
-  /** Absolute path of the share image. */
+  /** Absolute path of a 1200×630 share image. */
   ogImage?: string;
+  /** Key of a page illustration (960×504) to use as the share image. */
+  ogKey?: string;
 }
 
-const { title: pageTitle, description, jsonLd = [], breadcrumbs, faq, noindex = false, ogType = 'website', ogImage = '/og.png' } = Astro.props;
+const { title: pageTitle, description, jsonLd = [], breadcrumbs, faq, noindex = false, ogType = 'website', ogImage: ogImageProp, ogKey } = Astro.props;
+const ogImage = ogKey ? IMAGES[ogKey].src : (ogImageProp ?? '/og.png');
+const [ogW, ogH] = ogKey ? [960, 504] : [1200, 630];
 // Short titles (legal pages, contact) get the brand so results show whose page it is.
 const title = pageTitle.length < 35 && !pageTitle.includes(SITE.name) ? `${pageTitle} | ${SITE.name}` : pageTitle;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
@@ -28,6 +34,17 @@ const canonical = SITE.url + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
 const schemas: Record<string, unknown>[] = [...jsonLd];
+if (path === '/') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': SITE.url + '/#organization',
+    name: SITE.name,
+    url: SITE.url + '/',
+    logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 },
+    email: SITE.contactEmail,
+  });
+}
 if (breadcrumbs?.length) {
   schemas.push({
     '@context': 'https://schema.org',
@@ -72,8 +89,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, SITE.url).href} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogW)} />
+    <meta property="og:image:height" content={String(ogH)} />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     {adClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
@@ -94,13 +112,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
     {breadcrumbs?.length && (
       <nav aria-label="Você está em" class="wrap crumbs no-print">
-        <a href="/">Início</a>
-        {breadcrumbs.map((c, i) => (
-          <>
-            <span aria-hidden="true">›</span>
-            {i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
-          </>
-        ))}
+        <ol>
+          <li><a href="/">Início</a></li>
+          {breadcrumbs.map((c, i) => (
+            <li>
+              <span class="crumb-sep" aria-hidden="true">›</span>
+              {i === breadcrumbs.length - 1 ? <span aria-current="page">{c.label ?? c.name}</span> : <a href={c.href}>{c.label ?? c.name}</a>}
+            </li>
+          ))}
+        </ol>
       </nav>
     )}
 
@@ -112,33 +132,45 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <div class="wrap footer-grid">
         <div>
           <h2>Jogar</h2>
-          <a href="/">Caça palavras online</a>
-          <a href="/facil">Caça palavras fácil</a>
-          <a href="/dificil">Caça palavras difícil</a>
-          <a href="/infantil">Caça palavras infantil</a>
-          <a href="/criar-caca-palavras">Criar caça palavras</a>
+          <ul>
+            <li><a href="/">Caça palavras online</a></li>
+            <li><a href="/facil">Caça palavras fácil</a></li>
+            <li><a href="/dificil">Caça palavras difícil</a></li>
+            <li><a href="/infantil">Caça palavras infantil</a></li>
+            <li><a href="/criar-caca-palavras">Criar caça palavras</a></li>
+          </ul>
         </div>
         <div>
           <h2>Imprimir</h2>
-          <a href="/caca-palavras-para-imprimir">Caça palavras para imprimir</a>
-          <a href="/caca-palavras-para-imprimir/dificil">Difícil para imprimir</a>
-          {GRADES.map((g) => <a href={`/${g.slug}`}>Caça palavras {g.name}</a>)}
+          <ul>
+            <li><a href="/caca-palavras-para-imprimir">Caça palavras para imprimir</a></li>
+            <li><a href="/caca-palavras-para-imprimir/dificil">Difícil para imprimir</a></li>
+            {GRADES.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}
+          </ul>
         </div>
         <div>
           <h2>Datas e temas</h2>
-          {seasonal.map((t) => <a href={`/temas/${t.slug}`}>{t.name}</a>)}
-          <a href="/temas">Todos os temas</a>
+          <ul>
+            {seasonal.map((t) => <li><a href={`/temas/${t.slug}`}>{t.name}</a></li>)}
+            <li><a href="/temas">Todos os temas</a></li>
+          </ul>
         </div>
         <div>
           <h2>Disciplinas</h2>
-          <a href="/portugues">Caça palavras de português</a>
-          <a href="/ingles">Caça palavras em inglês</a>
+          <ul>
+            <li><a href="/portugues">Caça palavras de português</a></li>
+            <li><a href="/ingles">Caça palavras em inglês</a></li>
+          </ul>
           <h2>Blog</h2>
-          <a href="/blog">Dicas e atividades</a>
+          <ul>
+            <li><a href="/blog">Dicas e atividades</a></li>
+          </ul>
         </div>
       </div>
       <nav class="wrap footer-legal" aria-label="Informações legais">
-        {LEGAL.map((l) => <a href={l.href}>{l.label}</a>)}
+        <ul>
+          {LEGAL.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
       </nav>
       <p class="wrap footer-note">© {new Date().getFullYear()} {SITE.domain} · Caça-palavras grátis, sem cadastro.</p>
     </footer>
@@ -151,7 +183,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         if (toggle) {
           const wrap = toggle.closest('.sheet-wrap');
           const on = wrap?.classList.toggle('show-key') ?? false;
-          toggle.textContent = on ? 'Esconder gabarito' : 'Ver gabarito';
+          const label = toggle.querySelector('[data-label]') ?? toggle;
+          label.textContent = on ? 'Esconder gabarito' : 'Ver gabarito';
           toggle.setAttribute('aria-expanded', String(on));
           return;
         }

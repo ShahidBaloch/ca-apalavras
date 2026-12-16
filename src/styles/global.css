@@ -1137,3 +1137,24 @@ a.card:hover {
 .card-grid > li > .card {
   flex: 1;
 }
+
+/* Breadcrumb and footer links are lists, so screen readers announce how many there are. */
+.crumbs ol,
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.crumb-sep {
+  margin-right: 6px;
+}
+.footer-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
