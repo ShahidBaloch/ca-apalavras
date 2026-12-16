@@ -35,6 +35,8 @@ interface Props {
   big?: boolean;
   printHref?: string;
   printLabel?: string;
+  /** Offer the "Desafio do dia": one grid per day, the same for every player. */
+  daily?: boolean;
 }
 
 type Cell = [number, number];
@@ -47,6 +49,23 @@ interface Found {
 
 const COLORS = ['#f6ad55', '#68d391', '#63b3ed', '#f687b3', '#b794f4', '#fc8181', '#4fd1c5', '#faf089', '#90cdf4', '#fbb6ce'];
 const FONT_KEY = 'cp-font-scale';
+const DAILY_PREFIX = 'cp-desafio-';
+
+/** Today's date in Brazil (YYYY-MM-DD), so everyone shares the same daily grid. */
+function todayKey(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+}
+
+function hashKey(key: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return (h >>> 0) % 2 ** 31;
+}
+
+function brDate(key: string) {
+  const [, m, d] = key.split('-');
+  return `${d}/${m}`;
+}
 
 function fmt(sec: number) {
   const m = Math.floor(sec / 60);
@@ -96,6 +115,8 @@ export default function WordSearchGame(props: Props) {
   const [scale, setScale] = useState(props.big ? 1.15 : 1);
   const [announce, setAnnounce] = useState('');
   const [doneHidden, setDoneHidden] = useState(false);
+  const [dailyKey, setDailyKey] = useState<string | null>(null);
+  const [dailyBest, setDailyBest] = useState<number | null>(null);
   const [cursor, setCursorState] = useState<Cell | null>(null);
   // Ref mirrors the cursor so fast key repeats always start from the latest cell.
   const cursorRef = useRef<Cell | null>(null);
@@ -128,6 +149,29 @@ export default function WordSearchGame(props: Props) {
     const saved = Number(localStorage.getItem(FONT_KEY));
     if (saved >= 0.8 && saved <= 1.5) setScale(saved);
   }, []);
+
+  // Open the daily challenge straight from a link (#desafio-do-dia).
+  useEffect(() => {
+    if (!props.daily) return;
+    const check = () => {
+      if (location.hash !== '#desafio-do-dia') return;
+      startDaily();
+      gridRef.current?.scrollIntoView({ block: 'center' });
+    };
+    check();
+    window.addEventListener('hashchange', check);
+    return () => window.removeEventListener('hashchange', check);
+  }, []);
+
+  // Keep the best time of today's challenge on this device.
+  useEffect(() => {
+    if (!done || !dailyKey) return;
+    const k = DAILY_PREFIX + dailyKey;
+    const prev = Number(localStorage.getItem(k)) || 0;
+    const best = prev > 0 ? Math.min(prev, elapsed) : elapsed;
+    localStorage.setItem(k, String(best));
+    setDailyBest(best);
+  }, [done]);
 
   // Timer.
   useEffect(() => {
@@ -169,6 +213,35 @@ export default function WordSearchGame(props: Props) {
         hints: t?.hints ?? puzzle.hints,
       });
     }
+    setDailyKey(null);
+    resetWith(p);
+  }
+
+  function startDaily() {
+    const key = todayKey();
+    const pool = themes.filter((t) => t.slug !== 'todos');
+    const seed = hashKey(key);
+    const t = pool.length ? pool[seed % pool.length] : undefined;
+    const conf = LEVELS.medio;
+    const p = buildPuzzle({
+      pool: t?.words ?? puzzle.input,
+      size: conf.size,
+      count: conf.count,
+      dirs: conf.dirs,
+      seed,
+      title: `Desafio do dia ${brDate(key)}${t ? ` · ${t.name}` : ''}`,
+      hints: t?.hints,
+    });
+    setLevel('medio');
+    if (t) setTheme(t.slug);
+    setDailyKey(key);
+    const prev = Number(localStorage.getItem(DAILY_PREFIX + key)) || 0;
+    setDailyBest(prev > 0 ? prev : null);
+    resetWith(p);
+    setAnnounce(`Desafio do dia carregado: ${t?.name ?? ''}.`);
+  }
+
+  function resetWith(p: Puzzle) {
     setPuzzle(p);
     setFound([]);
     setAnchor(null);
@@ -432,6 +505,13 @@ export default function WordSearchGame(props: Props) {
               <p>
                 Você encontrou as {total} palavras em <b>{fmt(elapsed)}</b>.
               </p>
+              {dailyKey && (
+                <p>
+                  Desafio do dia concluído
+                  {dailyBest !== null && dailyBest < elapsed ? <>. Seu melhor tempo hoje: <b>{fmt(dailyBest)}</b></> : ''}.
+                  Amanhã tem uma grade nova.
+                </p>
+              )}
               <button type="button" class="btn btn-primary" ref={doneBtnRef} onClick={() => newGame()}>
                 Jogar outro
               </button>
@@ -481,6 +561,11 @@ export default function WordSearchGame(props: Props) {
             <button type="button" class="btn btn-primary" onClick={() => newGame()}>
               Novo jogo
             </button>
+            {props.daily && (
+              <button type="button" class="btn" onClick={startDaily} aria-pressed={dailyKey !== null}>
+                <span aria-hidden="true">📅 </span>Desafio do dia
+              </button>
+            )}
             <button type="button" class="btn" onClick={showHint} disabled={done}>
               Dica
             </button>

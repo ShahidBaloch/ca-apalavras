@@ -54,6 +54,7 @@ import Figure from '../components/Figure.astro';
     <h2>O que a turma trabalha no {grade.name}</h2>
     <Figure img={`serie-${grade.slug}`} caption={`Exemplo de folha do ${grade.name} com grade ${grade.size}×${grade.size}.`} />
     <p><b>Habilidades trabalhadas:</b> {grade.skills.join(' · ')}.</p>
+    <p><b>Na BNCC:</b> a atividade apoia o eixo de leitura e a análise linguística de Língua Portuguesa, com foco em reconhecer letras, sílabas e a escrita correta das palavras.{['1-ano', '2-ano'].includes(grade.slug) ? ' A Base concentra a alfabetização nos dois primeiros anos, por isso as grades aqui são menores e só na horizontal e vertical.' : ' Nesta etapa, o vocabulário das outras matérias também entra: dá para montar uma folha com os termos de Ciências, Geografia ou História da semana.'}</p>
     <p>Ideias para usar em sala: <a href="/blog/caca-palavras-na-alfabetizacao">como usar o jogo na alfabetização, do 1º ao 4º ano</a>.</p>
   </section>
 
