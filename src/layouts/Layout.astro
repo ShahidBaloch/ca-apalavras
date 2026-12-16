@@ -1,0 +1,165 @@
+---
+import '../styles/global.css';
+import { NAV, SITE } from '../data/site';
+import { THEMES } from '../data/themes';
+import { GRADES } from '../data/school';
+
+export interface Crumb { name: string; href: string; }
+export interface Faq { q: string; a: string; }
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects (e.g. WebApplication). */
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  faq?: Faq[];
+  noindex?: boolean;
+}
+
+const { title, description, jsonLd = [], breadcrumbs, faq, noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = SITE.url + (path === '/' ? '/' : path.replace(/\/$/, ''));
+const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+
+const schemas: Record<string, unknown>[] = [...jsonLd];
+if (breadcrumbs?.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Início', href: '/' }, ...breadcrumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.href, SITE.url).href,
+    })),
+  });
+}
+if (faq?.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const seasonal = THEMES.filter((t) => t.group === 'sazonal');
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#1e4e8c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', SITE.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {adClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="logo" aria-label={`${SITE.name} — início`}>
+          <span class="logo-mark" aria-hidden="true">CP</span>
+          <span>Caça Palavras <b>Online</b></span>
+        </a>
+        <nav aria-label="Principal" class="main-nav">
+          {NAV.map((n) => <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+
+    {breadcrumbs?.length && (
+      <nav aria-label="Você está em" class="wrap crumbs no-print">
+        <a href="/">Início</a>
+        {breadcrumbs.map((c, i) => (
+          <>
+            <span aria-hidden="true">›</span>
+            {i === breadcrumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}
+          </>
+        ))}
+      </nav>
+    )}
+
+    <main id="conteudo" class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h2>Jogar</h2>
+          <a href="/">Caça palavras online</a>
+          <a href="/facil">Caça palavras fácil</a>
+          <a href="/dificil">Caça palavras difícil</a>
+          <a href="/infantil">Caça palavras infantil</a>
+          <a href="/criar-caca-palavras">Criar caça palavras</a>
+        </div>
+        <div>
+          <h2>Imprimir</h2>
+          <a href="/caca-palavras-para-imprimir">Caça palavras para imprimir</a>
+          <a href="/caca-palavras-para-imprimir/dificil">Difícil para imprimir</a>
+          {GRADES.map((g) => <a href={`/${g.slug}`}>Caça palavras {g.name}</a>)}
+        </div>
+        <div>
+          <h2>Datas e temas</h2>
+          {seasonal.map((t) => <a href={`/temas/${t.slug}`}>{t.name}</a>)}
+          <a href="/temas">Todos os temas</a>
+        </div>
+        <div>
+          <h2>Disciplinas</h2>
+          <a href="/portugues">Caça palavras de português</a>
+          <a href="/ingles">Caça palavras em inglês</a>
+          <h2>Sobre</h2>
+          <a href="/sobre">Sobre o site</a>
+          <a href="/privacidade">Privacidade</a>
+        </div>
+      </div>
+      <p class="wrap footer-note">© {new Date().getFullYear()} {SITE.domain} · Caça palavras grátis, sem cadastro.</p>
+    </footer>
+
+    <script>
+      // Print controls shared by static sheets and the creator island (event delegation).
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        const toggle = target?.closest<HTMLElement>('[data-toggle-key]');
+        if (toggle) {
+          const wrap = toggle.closest('.sheet-wrap');
+          const on = wrap?.classList.toggle('show-key');
+          toggle.textContent = on ? 'Esconder gabarito' : 'Ver gabarito';
+          return;
+        }
+        const btn = target?.closest<HTMLElement>('[data-print]');
+        if (!btn) return;
+        const body = document.body;
+        const single = btn.dataset.print === 'one';
+        const wrap = btn.closest('.sheet-wrap');
+        body.classList.toggle('print-key', btn.dataset.key === '1');
+        body.classList.toggle('print-single', single);
+        if (single && wrap) wrap.classList.add('print-target');
+        const cleanup = () => {
+          body.classList.remove('print-key', 'print-single');
+          document.querySelectorAll('.print-target').forEach((el) => el.classList.remove('print-target'));
+          window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        window.print();
+      });
+    </script>
+  </body>
+</html>

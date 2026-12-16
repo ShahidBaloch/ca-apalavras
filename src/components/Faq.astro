@@ -1,0 +1,14 @@
+---
+import type { Faq as FaqItem } from '../layouts/Layout.astro';
+interface Props { items: FaqItem[]; title?: string; }
+const { items, title = 'Perguntas frequentes' } = Astro.props;
+---
+<section class="faq prose">
+  <h2>{title}</h2>
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</section>

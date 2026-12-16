@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import SheetsGrid from '../../components/SheetsGrid.astro';
+import { themeBySlug } from '../../data/themes';
+import { levelPuzzle, staticPuzzle } from '../../lib/static';
+import { LEVELS } from '../../lib/puzzle';
+
+const title = 'Caça Palavras Difícil para Imprimir (com Gabarito)';
+const description =
+  'Caça palavras difícil para imprimir: grades 15×15 e 18×18, palavras em 8 direções e de trás para frente. Folhas A4 grátis com gabarito.';
+
+const hard15 = ['paises', 'profissoes', 'corpo-humano', 'comidas-brasileiras'].map((slug, i) => {
+  const t = themeBySlug(slug)!;
+  return { puzzle: levelPuzzle(t.words, 'dificil', `dificil-imp-15-${slug}-${i}`, t.name), heading: `Caça Palavras Difícil: ${t.name}`, sub: 'Difícil · 15×15 · 8 direções' };
+});
+
+const hard18 = [
+  ['natureza', 'animais'],
+  ['esportes', 'paises'],
+  ['frutas', 'comidas-brasileiras'],
+  ['profissoes', 'transportes'],
+].map(([a, b], i) => {
+  const ta = themeBySlug(a)!;
+  const tb = themeBySlug(b)!;
+  return {
+    puzzle: staticPuzzle({ pool: [...ta.words, ...tb.words], size: 18, count: 20, dirs: LEVELS.dificil.dirs, key: `dificil-imp-18-${a}-${b}-${i}`, title: `${ta.name} e ${tb.name}` }),
+    heading: `Desafio 18×18: ${ta.name} e ${tb.name}`,
+    sub: 'Muito difícil · 18×18 · 20 palavras',
+  };
+});
+
+const faq = [
+  { q: 'O que torna um caça palavras difícil?', a: 'Grade grande (15×15 ou mais), muitas palavras, palavras escondidas nas diagonais e escritas de trás para frente, além de letras de preenchimento que formam combinações parecidas com as palavras procuradas.' },
+  { q: 'Tem gabarito?', a: 'Sim, cada folha tem gabarito. Use “Imprimir com gabarito” para imprimir as respostas em uma segunda página.' },
+  { q: 'Dá para jogar o difícil online?', a: 'Sim, no caça palavras difícil online, com cronômetro e botão de dica.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: 'Difícil', href: '/caca-palavras-para-imprimir/dificil' }]}>
+  <h1>Caça Palavras Difícil para Imprimir</h1>
+  <p class="lead">Para quem resolve caça palavras de revista em minutos: grades grandes, 8 direções e palavras invertidas. Imprima em A4 ou salve em PDF.</p>
+  <p class="no-print">Prefere a tela? <a href="/dificil">Jogue o caça palavras difícil online</a>.</p>
+
+  <h2>Nível difícil · 15×15</h2>
+  <SheetsGrid items={hard15} printAll />
+
+  <AdSlot />
+
+  <h2>Nível muito difícil · 18×18</h2>
+  <SheetsGrid items={hard18} printAll />
+
+  <section class="prose">
+    <h2>Dicas para resolver caça palavras difíceis</h2>
+    <ul>
+      <li>Procure primeiro as letras raras da palavra (Z, X, J, Q, K): elas aparecem pouco na grade.</li>
+      <li>Varra a grade linha por linha procurando só a primeira letra, depois confira as 8 direções ao redor.</li>
+      <li>Comece pelas palavras mais longas: elas têm menos posições possíveis.</li>
+      <li>Lembre que a palavra pode estar de trás para frente: procure também a última letra.</li>
+    </ul>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

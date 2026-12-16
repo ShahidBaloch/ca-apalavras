@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { GRADES, type Grade } from '../data/school';
+import { staticPuzzle } from '../lib/static';
+import { gameSchema } from '../lib/seo';
+
+export function getStaticPaths() {
+  return GRADES.map((g) => ({ params: { serie: g.slug }, props: { grade: g } }));
+}
+
+const { grade } = Astro.props as { grade: Grade };
+const spec = { size: grade.size, count: grade.count, dirs: grade.dirs };
+const sheets = grade.sets.map((s, i) => ({
+  puzzle: staticPuzzle({ pool: s.words, ...spec, key: `${grade.slug}-${s.slug}-${i}`, title: s.name }),
+  heading: `Caça Palavras ${grade.name}: ${s.name}`,
+  sub: `${grade.size}×${grade.size}`,
+}));
+const themes = grade.sets.map((s) => ({ slug: s.slug, name: s.name, words: s.words }));
+const initial = staticPuzzle({ pool: grade.sets[0].words, ...spec, key: `${grade.slug}-online`, title: grade.sets[0].name });
+const dirText = [grade.dirs.horizontal && 'horizontal', grade.dirs.vertical && 'vertical', grade.dirs.diagonal && 'diagonal', grade.dirs.reverse && 'de trás para frente'].filter(Boolean).join(', ');
+const others = GRADES.filter((g) => g.slug !== grade.slug);
+
+const faq = [
+  { q: `O caça palavras do ${grade.name} tem gabarito?`, a: 'Sim. Cada folha tem gabarito: clique em “Ver gabarito” para conferir na tela ou em “Imprimir com gabarito” para imprimir as respostas em outra página.' },
+  { q: `Qual o nível de dificuldade para o ${grade.name}?`, a: `Grade ${grade.size}×${grade.size}, ${grade.count} palavras por folha, nas direções: ${dirText}.` },
+  { q: 'Posso imprimir para toda a turma?', a: 'Pode. As folhas são gratuitas para uso escolar. Imprima uma vez e tire cópias, ou salve em PDF para enviar aos pais.' },
+];
+---
+<Layout title={grade.title} description={grade.description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: grade.name, href: `/${grade.slug}` }]} jsonLd={[gameSchema(`Caça Palavras ${grade.name}`, grade.description, `/${grade.slug}`)]}>
+  <h1>Caça Palavras {grade.name}</h1>
+  <p class="lead">{grade.intro}</p>
+  <section class="prose no-print">
+    <p><b>Habilidades trabalhadas:</b> {grade.skills.join(' · ')}.</p>
+  </section>
+
+  <h2>Folhas para imprimir · {grade.name}</h2>
+  <SheetsGrid items={sheets} printAll />
+
+  <AdSlot />
+
+  <h2>Jogar online</h2>
+  <p class="no-print">Os mesmos temas em versão interativa, para usar na lousa digital ou no tablet.</p>
+  <WordSearchGame client:visible initial={initial} themes={themes} theme={grade.sets[0].slug} size={grade.size} count={grade.count} dirs={grade.dirs} big={grade.size <= 10} />
+
+  <section class="prose">
+    <h2>Outras séries</h2>
+    <ul class="pill-list">
+      {others.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}
+      <li><a href="/infantil">Caça palavras infantil</a></li>
+      <li><a href="/portugues">Caça palavras de português</a></li>
+    </ul>
+    <p>Quer usar o vocabulário da sua aula? <a href="/criar-caca-palavras">Crie um caça palavras com suas palavras</a>.</p>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

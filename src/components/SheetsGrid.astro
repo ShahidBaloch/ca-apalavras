@@ -1,0 +1,17 @@
+---
+import Sheet from './Sheet';
+import type { Puzzle } from '../lib/puzzle';
+
+export interface SheetItem { puzzle: Puzzle; heading: string; sub?: string; }
+interface Props { items: SheetItem[]; printAll?: boolean; }
+const { items, printAll = false } = Astro.props;
+---
+{printAll && (
+  <div class="toolbar-row no-print">
+    <button type="button" class="btn btn-primary" data-print="all">🖨 Imprimir todas ({items.length} folhas)</button>
+    <button type="button" class="btn" data-print="all" data-key="1">Imprimir todas com gabarito</button>
+  </div>
+)}
+<div class="sheets">
+  {items.map((s) => <Sheet puzzle={s.puzzle} heading={s.heading} subheading={s.sub} />)}
+</div>

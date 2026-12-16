@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+<Layout title="Política de Privacidade" description="Política de privacidade e uso de cookies do Caça Palavras Online." breadcrumbs={[{ name: 'Privacidade', href: '/privacidade' }]}>
+  <section class="prose">
+    <h1>Política de Privacidade</h1>
+    <p>Esta política explica como o {SITE.domain} trata informações dos visitantes, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+    <h2>Dados que coletamos</h2>
+    <p>Não pedimos cadastro e não coletamos nome, e-mail ou outros dados pessoais. As palavras digitadas no gerador ficam no seu navegador; ao copiar um link de compartilhamento, a lista vai codificada no próprio link, e não é guardada em nosso servidor.</p>
+    <h2>Armazenamento local</h2>
+    <p>Guardamos no seu navegador (localStorage) apenas a preferência de tamanho das letras do jogo.</p>
+    <h2>Publicidade e cookies de terceiros</h2>
+    <p>Podemos exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode desativar a publicidade personalizada em <a href="https://adssettings.google.com" rel="nofollow noopener">Configurações de anúncios do Google</a>.</p>
+    <h2>Estatísticas</h2>
+    <p>Podemos usar ferramentas de análise de audiência que coletam dados agregados e anônimos de navegação (páginas visitadas, tipo de dispositivo) para melhorar o site.</p>
+    <h2>Seus direitos</h2>
+    <p>Você pode limpar os dados armazenados a qualquer momento nas configurações do seu navegador.</p>
+    <p><small>Última atualização: dezembro de 2026.</small></p>
+  </section>
+</Layout>

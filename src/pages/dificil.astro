@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { THEMES, MIXED_POOL, themeBySlug } from '../data/themes';
+import { levelPuzzle } from '../lib/static';
+import { gameSchema } from '../lib/seo';
+
+const title = 'Caça Palavras Difícil Online — 15×15, 8 Direções';
+const description =
+  'Caça palavras difícil online e grátis: grade 15×15, 14 palavras em 8 direções, inclusive de trás para frente. Com cronômetro, dica e versão para imprimir.';
+
+const themes = [
+  { slug: 'todos', name: 'Todos os temas', words: MIXED_POOL },
+  ...THEMES.map((t) => ({ slug: t.slug, name: t.name, words: t.words })),
+];
+const initial = levelPuzzle(MIXED_POOL, 'dificil', 'dificil-online', 'Todos os temas');
+const sheets = ['paises', 'profissoes'].map((slug, i) => {
+  const t = themeBySlug(slug)!;
+  return { puzzle: levelPuzzle(t.words, 'dificil', `dificil-sheet-${slug}-${i}`, t.name), heading: `Caça Palavras Difícil: ${t.name}`, sub: 'Difícil · 15×15' };
+});
+
+const faq = [
+  { q: 'Quantas palavras tem o caça palavras difícil?', a: 'São 14 palavras em uma grade 15×15, escondidas em qualquer uma das 8 direções: horizontal, vertical, diagonais e todas de trás para frente.' },
+  { q: 'Tem como pedir ajuda?', a: 'Sim, o botão Dica pisca a primeira letra de uma palavra que falta. O cronômetro continua contando, então use com moderação se quiser bater seu recorde.' },
+  { q: 'Existe uma versão ainda mais difícil?', a: 'Sim: nas folhas para imprimir do nível difícil há grades 18×18 com 20 palavras.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
+  <h1>Caça Palavras Difícil</h1>
+  <p class="lead">Grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os caça palavras de revista.</p>
+
+  <WordSearchGame client:load initial={initial} level="dificil" themes={themes} theme="todos" printHref="/caca-palavras-para-imprimir/dificil" printLabel="Caça palavras difícil para imprimir" />
+
+  <AdSlot />
+
+  <section class="prose">
+    <h2>Estratégias para o nível difícil</h2>
+    <ul>
+      <li>Procure as letras menos comuns primeiro: Z, X, J, Q e K aparecem pouco.</li>
+      <li>Comece pelas palavras mais longas, que têm menos lugares possíveis.</li>
+      <li>Se não encontrar, procure a palavra ao contrário, começando pela última letra.</li>
+      <li>Duas letras iguais seguidas (RR, SS, LL) são ótimas pistas.</li>
+    </ul>
+  </section>
+
+  <h2>Folhas difíceis para imprimir</h2>
+  <SheetsGrid items={sheets} />
+  <p class="no-print"><a href="/caca-palavras-para-imprimir/dificil">Ver todas as folhas difíceis, incluindo 18×18 →</a></p>
+
+  <Faq items={faq} />
+</Layout>

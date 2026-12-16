@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { KIDS_THEMES } from '../data/themes';
+import { GRADES } from '../data/school';
+import { staticPuzzle } from '../lib/static';
+import { LEVELS } from '../lib/puzzle';
+import { gameSchema } from '../lib/seo';
+
+const title = 'Caça Palavras Infantil Online e para Imprimir — Grátis';
+const description =
+  'Caça palavras infantil com animais, frutas, cores e brinquedos. Letras grandes, palavras simples e folhas para imprimir com gabarito. Grátis.';
+
+const themes = KIDS_THEMES.map((t) => ({ slug: t.slug, name: t.name, words: t.words }));
+const KID = { size: 9, count: 7, dirs: LEVELS.facil.dirs };
+const initial = staticPuzzle({ pool: KIDS_THEMES[0].words, ...KID, key: 'infantil-online', title: KIDS_THEMES[0].name });
+const sheets = KIDS_THEMES.map((t, i) => ({
+  puzzle: staticPuzzle({ pool: t.words, size: 9, count: 7, dirs: LEVELS.facil.dirs, key: `infantil-sheet-${t.slug}-${i}`, title: t.name }),
+  heading: `Caça Palavras Infantil: ${t.name}`,
+  sub: '9×9 · horizontal e vertical',
+}));
+
+const faq = [
+  { q: 'A partir de que idade a criança pode jogar caça palavras?', a: 'A partir dos 5 ou 6 anos, quando ela já reconhece as letras. Comece com grades pequenas e palavras curtas, e aumente a dificuldade aos poucos.' },
+  { q: 'Caça palavras ajuda na alfabetização?', a: 'Ajuda. A criança precisa reconhecer a sequência de letras de cada palavra, o que reforça a consciência fonológica, a ortografia e a atenção.' },
+  { q: 'O jogo funciona no tablet?', a: 'Sim. A criança arrasta o dedo sobre a palavra ou toca na primeira e na última letra. Não há anúncios em pop-up nem cadastro.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Infantil', href: '/infantil' }]} jsonLd={[gameSchema('Caça Palavras Infantil', description, '/infantil')]}>
+  <h1>Caça Palavras Infantil</h1>
+  <p class="lead">Palavras simples, letras grandes e temas que as crianças adoram. Jogue no tablet ou imprima para colorir e circular.</p>
+
+  <WordSearchGame client:load initial={initial} themes={themes} theme={KIDS_THEMES[0].slug} size={KID.size} count={KID.count} dirs={KID.dirs} big printHref="#imprimir" printLabel="Folhas infantis para imprimir" />
+
+  <AdSlot />
+
+  <h2 id="imprimir">Caça palavras infantil para imprimir</h2>
+  <SheetsGrid items={sheets} printAll />
+
+  <section class="prose">
+    <h2>Caça palavras por série</h2>
+    <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa:</p>
+    <ul class="pill-list">
+      {GRADES.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}
+    </ul>
+    <h2>Dicas para pais e professores</h2>
+    <ul>
+      <li>Leia as palavras da lista em voz alta com a criança antes de começar.</li>
+      <li>Peça para ela circular cada palavra com uma cor diferente.</li>
+      <li>Depois do jogo, proponha desenhar ou escrever uma frase com uma das palavras.</li>
+    </ul>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

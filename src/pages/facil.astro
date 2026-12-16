@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { THEMES, themeBySlug } from '../data/themes';
+import { levelPuzzle } from '../lib/static';
+import { gameSchema } from '../lib/seo';
+
+const title = 'Caça Palavras Fácil Online e para Imprimir — Letras Grandes';
+const description =
+  'Caça palavras fácil: grade pequena, letras grandes e palavras só na horizontal e vertical. Jogue online grátis ou imprima com gabarito.';
+
+const themes = THEMES.filter((t) => t.group !== 'sazonal').map((t) => ({ slug: t.slug, name: t.name, words: t.words }));
+const initial = levelPuzzle(themeBySlug('animais')!.words, 'facil', 'facil-online', 'Animais');
+const sheets = ['frutas', 'cores', 'brinquedos', 'natureza'].map((slug, i) => {
+  const t = themeBySlug(slug)!;
+  return { puzzle: levelPuzzle(t.words, 'facil', `facil-sheet-${slug}-${i}`, t.name), heading: `Caça Palavras Fácil: ${t.name}`, sub: 'Fácil · 10×10' };
+});
+
+const faq = [
+  { q: 'Para quem é o caça palavras fácil?', a: 'Para iniciantes, crianças a partir de 6 anos, idosos e para quem quer um passatempo relaxante. A grade 10×10 e as letras grandes cansam menos a vista.' },
+  { q: 'As palavras ficam em quais direções?', a: 'Somente na horizontal (da esquerda para a direita) e na vertical (de cima para baixo). Sem diagonais e sem palavras invertidas.' },
+  { q: 'Posso aumentar as letras?', a: 'Sim. Use o botão A+ ao lado do jogo. O tamanho escolhido fica salvo para a próxima visita.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Fácil', href: '/facil' }]} jsonLd={[gameSchema('Caça Palavras Fácil', description, '/facil')]}>
+  <h1>Caça Palavras Fácil</h1>
+  <p class="lead">Grade pequena, letras grandes e palavras só na horizontal e na vertical. Perfeito para começar, para crianças e para quem quer relaxar.</p>
+
+  <WordSearchGame client:load initial={initial} level="facil" themes={themes} theme="animais" big printHref="#imprimir" printLabel="Folhas fáceis para imprimir" />
+
+  <AdSlot />
+
+  <h2 id="imprimir">Caça palavras fácil para imprimir</h2>
+  <SheetsGrid items={sheets} printAll />
+
+  <section class="prose">
+    <h2>Quando estiver pronto, suba de nível</h2>
+    <p>Achou fácil demais? Experimente o <a href="/">nível médio</a> (com diagonais) ou o <a href="/dificil">caça palavras difícil</a>. Para crianças pequenas, veja também o <a href="/infantil">caça palavras infantil</a> e as folhas do <a href="/1-ano">1º ano</a>.</p>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

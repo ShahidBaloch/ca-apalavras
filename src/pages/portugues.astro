@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { PORTUGUES_SETS } from '../data/school';
+import { staticPuzzle } from '../lib/static';
+import { LEVELS } from '../lib/puzzle';
+import { gameSchema } from '../lib/seo';
+
+const title = 'Caça Palavras de Português para Imprimir: Verbos, Substantivos, Ç e Dígrafos';
+const description =
+  'Caça palavras de língua portuguesa: substantivos, verbos, adjetivos, palavras com Ç, NH, LH, CH e acentuação. Folhas com gabarito e versão online.';
+
+const spec = { size: 12, count: 10, dirs: LEVELS.medio.dirs };
+const sheets = PORTUGUES_SETS.map((s, i) => ({
+  puzzle: staticPuzzle({ pool: s.words, ...spec, key: `portugues-${s.slug}-${i}`, title: s.name }),
+  heading: `Caça Palavras de Português: ${s.name}`,
+  sub: '12×12 · com diagonais',
+}));
+const themes = PORTUGUES_SETS.map((s) => ({ slug: s.slug, name: s.name, words: s.words }));
+const initial = staticPuzzle({ pool: PORTUGUES_SETS[0].words, ...spec, key: 'portugues-online', title: PORTUGUES_SETS[0].name });
+
+const faq = [
+  { q: 'Como usar o caça palavras nas aulas de português?', a: 'Depois de encontrar as palavras, peça aos alunos que as classifiquem (substantivo, verbo, adjetivo), separem as sílabas ou escrevam frases com elas. O caça palavras vira o ponto de partida da atividade.' },
+  { q: 'Os acentos aparecem na grade?', a: 'Não. Na grade as letras ficam sem acento e sem cedilha, como em todo caça palavras. Na lista as palavras aparecem com a grafia correta, o que ajuda a fixar a ortografia.' },
+  { q: 'Para qual série servem estas folhas?', a: 'Do 2º ao 5º ano, principalmente. Para turmas em alfabetização, veja as folhas do 1º ano.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Português', href: '/portugues' }]} jsonLd={[gameSchema('Caça Palavras de Português', description, '/portugues')]}>
+  <h1>Caça Palavras de Português</h1>
+  <p class="lead">Atividades de língua portuguesa em forma de caça palavras: classes de palavras, ortografia (Ç, NH, LH, CH) e acentuação. Prontas para imprimir, com gabarito.</p>
+
+  <SheetsGrid items={sheets} printAll />
+
+  <AdSlot />
+
+  <h2>Jogar online</h2>
+  <WordSearchGame client:visible initial={initial} themes={themes} theme={PORTUGUES_SETS[0].slug} size={spec.size} count={spec.count} dirs={spec.dirs} />
+
+  <section class="prose">
+    <h2>Sugestões de atividade</h2>
+    <ul>
+      <li><b>Substantivos:</b> separe em comuns e próprios, concretos e abstratos.</li>
+      <li><b>Verbos:</b> conjugue cada verbo encontrado no presente e no passado.</li>
+      <li><b>Adjetivos:</b> escreva o antônimo de cada um.</li>
+      <li><b>Ç e dígrafos:</b> separe as sílabas e circule o dígrafo.</li>
+    </ul>
+    <p>Veja também: <a href="/3-ano">caça palavras 3º ano</a>, <a href="/2-ano">2º ano</a> e o <a href="/criar-caca-palavras">gerador</a> para montar sua própria lista.</p>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { THEMES, GROUP_LABEL, type ThemeGroup } from '../../data/themes';
+
+const title = 'Caça Palavras por Tema: Natal, Páscoa, Festa Junina, Animais e Mais';
+const description =
+  'Todos os temas de caça palavras: datas comemorativas, animais, frutas, países, profissões, bíblico e muito mais. Jogue online ou imprima grátis.';
+const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
+---
+<Layout title={title} description={description} breadcrumbs={[{ name: 'Temas', href: '/temas' }]}>
+  <h1>Caça Palavras por Tema</h1>
+  <p class="lead">Escolha um tema para jogar online ou imprimir. As datas comemorativas seguem o calendário escolar brasileiro.</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{GROUP_LABEL[g]}</h2>
+      <ul class="card-grid">
+        {THEMES.filter((t) => t.group === g).map((t) => (
+          <li>
+            <a class="card" href={`/temas/${t.slug}`}>
+              <b>{t.name}</b>
+              <span>{t.season ? `${t.season} · ` : ''}{t.blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section class="prose">
+    <h2>Não achou o seu tema?</h2>
+    <p><a href="/criar-caca-palavras">Crie um caça palavras com as suas palavras</a> em menos de um minuto.</p>
+  </section>
+</Layout>

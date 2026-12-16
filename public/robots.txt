@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jogar
+
+Sitemap: https://cacapalavrasonline.com/sitemap-index.xml

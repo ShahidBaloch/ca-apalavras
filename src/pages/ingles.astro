@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SheetsGrid from '../components/SheetsGrid.astro';
+import WordSearchGame from '../components/WordSearchGame';
+import { INGLES_SETS } from '../data/school';
+import { staticPuzzle } from '../lib/static';
+import { LEVELS } from '../lib/puzzle';
+import { gameSchema } from '../lib/seo';
+
+const title = 'Caça Palavras em Inglês com Tradução — para Imprimir e Online';
+const description =
+  'Caça palavras em inglês com tradução: colors, numbers, animals, family, fruits, school e days of the week. Folhas para imprimir com gabarito e jogo online.';
+
+const spec = { size: 11, count: 9, dirs: LEVELS.facil.dirs };
+const sheets = INGLES_SETS.map((s, i) => ({
+  puzzle: staticPuzzle({ pool: s.words, ...spec, key: `ingles-${s.slug}-${i}`, title: s.name, hints: s.hints }),
+  heading: `Word Search: ${s.name}`,
+  sub: 'Caça palavras em inglês · com tradução',
+}));
+const themes = INGLES_SETS.map((s) => ({ slug: s.slug, name: s.name, words: s.words, hints: s.hints }));
+const initial = staticPuzzle({ pool: INGLES_SETS[0].words, ...spec, key: 'ingles-online', title: INGLES_SETS[0].name, hints: INGLES_SETS[0].hints });
+
+const faq = [
+  { q: 'O caça palavras em inglês tem tradução?', a: 'Sim. Cada palavra da lista vem acompanhada da tradução em português, assim o aluno aprende o significado enquanto procura.' },
+  { q: 'Para qual nível de inglês?', a: 'Iniciante (beginner). O vocabulário é o das primeiras unidades dos livros didáticos: cores, números, animais, família, frutas, escola e dias da semana.' },
+  { q: 'Como se diz caça palavras em inglês?', a: '“Word search” ou “word find”.' },
+];
+---
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Inglês', href: '/ingles' }]} jsonLd={[gameSchema('Caça Palavras em Inglês', description, '/ingles')]}>
+  <h1>Caça Palavras em Inglês</h1>
+  <p class="lead">Vocabulário básico de inglês com tradução ao lado de cada palavra. Ótimo para aulas, cursinhos e para estudar em casa.</p>
+
+  <h2>Jogar online</h2>
+  <WordSearchGame client:load initial={initial} themes={themes} theme={INGLES_SETS[0].slug} size={spec.size} count={spec.count} dirs={spec.dirs} printHref="#imprimir" printLabel="Folhas em inglês para imprimir" />
+
+  <AdSlot />
+
+  <h2 id="imprimir">Caça palavras em inglês para imprimir</h2>
+  <SheetsGrid items={sheets} printAll />
+
+  <section class="prose">
+    <h2>Como aproveitar o caça palavras para aprender inglês</h2>
+    <ul>
+      <li>Leia cada palavra em voz alta antes de procurar, para treinar a pronúncia.</li>
+      <li>Cubra a tradução e tente lembrar o significado.</li>
+      <li>Depois do jogo, escreva uma frase simples com cada palavra (“My dog is brown”).</li>
+    </ul>
+    <p>Quer outro vocabulário? Use o <a href="/criar-caca-palavras">gerador de caça palavras</a> com a lista da sua aula.</p>
+  </section>
+
+  <Faq items={faq} />
+</Layout>
