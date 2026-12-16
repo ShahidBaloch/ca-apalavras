@@ -31,14 +31,14 @@ import Figure from '../components/Figure.astro';
 ---
 <Layout ogKey="dificil" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
   <h1>Caça Palavras Difícil</h1>
-  <p class="lead lead-game">Grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os passatempos de revista.</p>
+  <p class="lead lead-game">Caça-palavras com grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os passatempos de revista.</p>
 
   <WordSearchGame client:load initial={initial} level="dificil" themes={themes} theme="todos" printHref="/caca-palavras-para-imprimir/dificil" printLabel="Folhas difíceis para imprimir" />
 
   <AdSlot />
 
   <section class="prose">
-    <h2>Estratégias para o nível difícil</h2>
+    <h2>Estratégias para o caça palavras difícil</h2>
     <Figure img="dificil" caption="No difícil as palavras podem estar nas 8 direções, até invertidas." />
     <ul>
       <li>Procure as letras menos comuns primeiro: Z, X, J, Q e K aparecem pouco.</li>
@@ -46,6 +46,12 @@ import Figure from '../components/Figure.astro';
       <li>Se não encontrar, procure a palavra ao contrário, começando pela última letra.</li>
       <li>Letras dobradas, como RR e SS, são ótimas pistas.</li>
     </ul>
+    <h2>O que muda em relação aos outros níveis</h2>
+    <p>No fácil, a grade tem 10×10 letras e as palavras ficam só na horizontal e na vertical. No médio, a grade sobe para 12×12 e entram as diagonais. No difícil, além da grade maior, as palavras podem aparecer de trás para frente em qualquer uma das oito direções. Isso muda a forma de procurar: não basta ler as linhas da esquerda para a direita, é preciso olhar a grade em todos os sentidos.</p>
+    <p>A lista também cresce. São 14 palavras por partida, sorteadas entre centenas de opções dos temas do site, então cada jogo é diferente do anterior. O cronômetro no topo mostra o seu tempo, e o botão <b>Dica</b> marca a primeira letra de uma palavra quando você travar.</p>
+    <h2>Para quem é este nível</h2>
+    <p>O nível difícil foi pensado para quem já resolve as revistas de passatempo sem esforço e quer um exercício mental de verdade. Ele também funciona bem como desafio entre amigos ou em família: cada um joga a mesma grade e vence quem terminar em menos tempo. Para quem está começando, vale passar antes pelo nível fácil e pelo médio, porque as palavras invertidas confundem no início.</p>
+    <p>Se preferir papel, as folhas difíceis saem em A4 com espaço para nome e data, e o gabarito vem em uma folha separada, com cada palavra marcada em uma cor.</p>
   </section>
 
   <h2>Folhas difíceis para imprimir</h2>

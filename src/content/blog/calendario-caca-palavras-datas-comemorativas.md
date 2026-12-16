@@ -11,7 +11,7 @@ summary: 'Um tema para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Nat
 related: { href: '/temas', label: 'Ver todos os temas' }
 ---
 
-As datas comemorativas são uma ótima desculpa para levar o caça-palavras para a sala de aula ou para a família. Montamos um calendário com as principais datas do ano letivo brasileiro e sugestões de temas para cada mês.
+As datas comemorativas são uma ótima desculpa para levar um passatempo temático para a sala de aula ou para a família. Montamos um calendário com as principais datas do ano letivo brasileiro e sugestões de temas para cada mês.
 
 Dica de planejamento: separe as atividades **duas a quatro semanas antes** de cada data. Assim dá tempo de imprimir e de combinar com outras atividades.
 
@@ -62,6 +62,6 @@ Para essas datas, o [gerador](/criar-caca-palavras) permite montar uma atividade
 
 Papai Noel, presépio, panetone e ceia no [tema Natal](/temas/natal). Ótimo para a última semana de aula e para distrair as crianças nas férias.
 
-## Ano todo
+## Caça palavras para o ano todo
 
 Para os outros dias do ano, há folhas prontas por [série escolar](/caca-palavras-para-imprimir#series), por disciplina ([português](/portugues) e [inglês](/ingles)) e por nível de dificuldade.

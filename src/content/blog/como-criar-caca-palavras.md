@@ -11,9 +11,9 @@ summary: 'Como escolher a lista, o tamanho da grade e as direções, e como impr
 related: { href: '/criar-caca-palavras', label: 'Abrir o gerador' }
 ---
 
-Criar um caça-palavras à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como montar uma grade bem equilibrada.
+Montar uma grade à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como montar uma grade bem equilibrada.
 
-## 1. Escolha o tema e a lista de palavras
+## 1. Escolha o tema e a lista de palavras do caça palavras
 
 <figure class="post-fig">
   <img src="/images/blog/blog-lista-para-grade.webp" srcset="/images/blog/blog-lista-para-grade-480.webp 480w, /images/blog/blog-lista-para-grade.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Uma lista com seis planetas digitada no gerador vira uma grade de caça-palavras 9×9 com as palavras escondidas" loading="lazy" decoding="async" />

@@ -11,9 +11,9 @@ summary: 'As regras do jogo e 10 técnicas simples, do nível fácil ao difícil
 related: { href: '/', label: 'Jogar agora' }
 ---
 
-O caça-palavras é um dos passatempos mais populares do Brasil. As regras são simples, mas algumas técnicas fazem muita diferença na hora de encontrar as palavras, principalmente nos níveis mais difíceis.
+Esse é um dos passatempos mais populares do Brasil. As regras são simples, mas algumas técnicas fazem muita diferença na hora de encontrar as palavras, principalmente nos níveis mais difíceis.
 
-## As regras do jogo
+## As regras do caça palavras
 
 <figure class="post-fig">
   <img src="/images/blog/blog-direcoes.webp" srcset="/images/blog/blog-direcoes-480.webp 480w, /images/blog/blog-direcoes.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Diagrama com as 8 direções em que as palavras podem aparecer: direita, esquerda, cima, baixo e as quatro diagonais" loading="lazy" decoding="async" />

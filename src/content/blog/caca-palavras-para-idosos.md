@@ -11,9 +11,9 @@ summary: 'Letra grande, nível certo e rotina: dicas práticas para jogar com co
 related: { href: '/facil', label: 'Nível fácil com letras grandes' }
 ---
 
-O caça-palavras acompanha muita gente há décadas, das revistas de banca aos aplicativos. Para pessoas mais velhas, ele é um passatempo tranquilo, que pode ser feito sozinho ou em companhia, no papel ou no celular.
+Esse passatempo acompanha muita gente há décadas, das revistas de banca aos aplicativos. Para pessoas mais velhas, é uma distração tranquila, que pode ser feita sozinha ou em companhia, no papel ou no celular.
 
-## Por que tanta gente gosta
+## Por que tanta gente gosta de caça palavras
 
 - **É fácil de começar.** Não exige regras complicadas nem tempo longo de aprendizado.
 - **Tem ritmo próprio.** Cada um joga no seu tempo, sem pressão.

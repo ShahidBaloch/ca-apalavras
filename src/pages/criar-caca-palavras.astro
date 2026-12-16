@@ -17,7 +17,7 @@ const faq = [
 ];
 import Figure from '../components/Figure.astro';
 ---
-<Layout ogKey="criar" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
+<Layout ogKey="criar" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', label: 'Gerador', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
   <h1>Criar Caça Palavras</h1>
   <p class="lead">O criador de caça-palavras monta a grade com as suas palavras: para a aula de hoje, um aniversário, a escola dominical ou um evento. Imprima com gabarito ou envie o link para jogarem online.</p>
 
@@ -25,7 +25,7 @@ import Figure from '../components/Figure.astro';
   <PuzzleCreator client:load initialSeed={20261216} />
 
   <section class="prose">
-    <h2>Como usar o gerador</h2>
+    <h2>Como usar o gerador de caça palavras</h2>
     <Figure img="criar" caption="Digite as palavras, uma por linha, e a grade é montada na hora." />
     <ol>
       <li><b>Título:</b> aparece no topo da folha (ex.: “Revisão de Ciências — 3º ano”).</li>
@@ -42,6 +42,11 @@ import Figure from '../components/Figure.astro';
       <li>Igrejas: personagens e livros da Bíblia para a escola dominical.</li>
       <li>Empresas: integração de novos colaboradores e dinâmicas de grupo.</li>
     </ul>
+    <h2>Como o gerador trata as suas palavras</h2>
+    <p>Você pode colar até 40 palavras, uma por linha ou separadas por vírgula. Acentos, cedilha e espaços saem da grade, como nas revistas: “Pão de queijo” vira PAODEQUEIJO. Na lista de palavras da folha, porém, a grafia correta é mantida, com todos os acentos, o que ajuda a fixar a ortografia. Palavras maiores que a grade escolhida ficam de fora, por isso vale aumentar o tamanho quando a lista tem termos longos.</p>
+    <p>Cada clique em <b>Gerar outra grade</b> embaralha as posições e cria uma grade nova com a mesma lista. Assim dá para imprimir versões diferentes para cada fila da sala e evitar que um aluno copie do colega.</p>
+    <h2>Compartilhar o link</h2>
+    <p>O botão <b>Copiar link para jogar online</b> cria um link que abre a mesma grade para jogar online, no celular ou no computador. As palavras vão dentro do próprio link e não ficam guardadas em nenhum servidor. Mande no grupo da turma ou da família, e cada pessoa joga no próprio aparelho.</p>
     <p>Sem tempo para montar? Veja os <a href="/caca-palavras-para-imprimir">jogos prontos para imprimir</a> ou os <a href="/temas">temas</a>.</p>
   </section>
 

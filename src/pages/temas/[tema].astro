@@ -31,8 +31,8 @@ const sheets = levels.map((l, i) => ({
 const related = THEMES.filter((t) => t.slug !== theme.slug && t.group === theme.group).slice(0, 8);
 
 const faq = [
-  { q: 'Quantas palavras tem este jogo?', a: `A lista tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
-  { q: 'Dá para imprimir?', a: 'Sim. Há três folhas prontas (fácil, médio e difícil), todas com gabarito. Para PDF, escolha “Salvar como PDF” na janela de impressão.' },
+  { q: `Quantas palavras tem o tema ${theme.name}?`, a: `A lista de ${theme.name.toLowerCase()} tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
+  { q: `Dá para imprimir o tema ${theme.name}?`, a: `Sim. Há três folhas de ${theme.name.toLowerCase()} prontas (fácil, médio e difícil), todas com gabarito. Para PDF, escolha “Salvar como PDF” na janela de impressão.` },
   ...(theme.season ? [{ q: 'Qual a melhor época para usar este tema?', a: `A melhor época é ${theme.when ?? theme.season.toLowerCase()}. As escolas costumam preparar as atividades algumas semanas antes da data.` }] : []),
 ];
 import Figure from '../../components/Figure.astro';
@@ -51,8 +51,10 @@ import Figure from '../../components/Figure.astro';
 
   <section class="prose">
     <h2>Lista de palavras: {theme.name}</h2>
-    <Figure img={`tema-${theme.slug}`} caption="Exemplo já resolvido, com as palavras marcadas." />
+    <Figure img={`tema-${theme.slug}`} caption={`Exemplo do tema ${theme.name} já resolvido, com as palavras marcadas.`} />
     <p>{theme.words.join(', ')}.</p>
+    <h2>Ideias para usar o tema {theme.name}</h2>
+    <p>{theme.ideas}</p>
     <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador</a>.</p>
     <p>Outras formas de jogar: o <a href="/facil">nível fácil</a> para começar, o <a href="/dificil">nível difícil</a> para quem já é craque ou as <a href="/caca-palavras-para-imprimir/dificil">folhas difíceis de 15×15 e 18×18</a>.{['natal', 'pascoa'].includes(theme.slug) && <> Para a catequese ou a escola dominical, veja também o <a href="/temas/biblico">tema bíblico</a>.</>}{theme.slug === 'biblico' && <> Nas datas cristãs, combine com os temas <a href="/temas/natal">Natal</a> e <a href="/temas/pascoa">Páscoa</a>.</>}</p>
   </section>

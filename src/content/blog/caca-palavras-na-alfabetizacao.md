@@ -11,9 +11,9 @@ summary: 'Atividades por série, como escolher as palavras e ideias para depois 
 related: { href: '/1-ano', label: 'Folhas do 1º ano para imprimir' }
 ---
 
-O caça-palavras é uma atividade simples de preparar e que as crianças costumam adorar. Bem planejado, ele vai muito além de passar o tempo: ajuda a reconhecer letras, a perceber a sequência de letras de cada palavra e a fixar a ortografia.
+Procurar palavras numa grade é uma atividade simples de preparar e que as crianças costumam adorar. Bem planejada, ela vai muito além de passar o tempo: ajuda a reconhecer letras, a perceber a sequência de letras de cada palavra e a fixar a ortografia.
 
-## Por que a atividade funciona na alfabetização
+## Por que o caça palavras funciona na alfabetização
 
 Para encontrar uma palavra, a criança precisa **guardar a sequência de letras na memória** e compará-la com o que vê na grade. Esse exercício reforça:
 
@@ -28,6 +28,8 @@ Para encontrar uma palavra, a criança precisa **guardar a sequência de letras 
   <img src="/images/blog/blog-grades-por-serie.webp" srcset="/images/blog/blog-grades-por-serie-480.webp 480w, /images/blog/blog-grades-por-serie.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Quatro grades de caça-palavras lado a lado: 8×8 no 1º ano, 10×10 no 2º, 12×12 no 3º e 14×14 no 4º ano" loading="lazy" decoding="async" />
   <figcaption>Uma grade que cresce junto com a turma: de 8×8 a 14×14.</figcaption>
 </figure>
+
+A [Base Nacional Comum Curricular (BNCC)](https://basenacionalcomum.mec.gov.br/) concentra a alfabetização nos dois primeiros anos do ensino fundamental. Por isso, as grades crescem aos poucos: pequenas e só na horizontal e vertical no começo, maiores e com diagonais quando a leitura já está firme.
 
 ### 1º ano: começar pequeno
 Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas horizontal e vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as [folhas do 1º ano](/1-ano).

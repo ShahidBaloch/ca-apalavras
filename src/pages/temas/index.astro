@@ -11,7 +11,7 @@ const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
 ---
 <Layout ogKey="temas" title={title} description={description} breadcrumbs={[{ name: 'Temas', href: '/temas' }]}>
   <h1>Caça Palavras por Tema</h1>
-  <p class="lead">Escolha um tema para jogar online ou imprimir. As datas comemorativas seguem o calendário escolar brasileiro.</p>
+  <p class="lead">Escolha um tema para jogar caça-palavras online ou imprimir. As datas comemorativas seguem o calendário escolar brasileiro.</p>
   {groups.map((g) => (
     <section>
       <h2>{GROUP_LABEL[g]}</h2>
@@ -35,6 +35,16 @@ const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
     <p>Cada tema tem cerca de 30 palavras, e a cada partida sorteamos uma parte delas. Assim, a mesma turma pode jogar o mesmo tema várias vezes sem repetir a grade.</p>
   </section>
 
+  <section class="prose">
+    <h2>Qual tema escolher para cada idade</h2>
+    <ul>
+      <li><b>De 5 a 7 anos:</b> Animais, Frutas, Cores e Brinquedos, no nível fácil. As palavras são curtas e conhecidas, e a grade pequena não cansa.</li>
+      <li><b>De 8 a 10 anos:</b> Corpo Humano, Profissões, Meios de Transporte e as datas comemorativas, no nível médio, com diagonais.</li>
+      <li><b>A partir de 11 anos:</b> Países, Natureza, Esportes e Comidas Brasileiras, no nível difícil, com palavras invertidas.</li>
+      <li><b>Adultos e idosos:</b> qualquer tema funciona. Comidas Brasileiras, Natureza e Bíblico costumam agradar, e o tamanho das letras pode ser aumentado na tela.</li>
+    </ul>
+    <p>Essas faixas são só um ponto de partida. Uma criança que já lê bem pode ir direto para o médio, e um adulto que está começando pode preferir o fácil. O importante é que a partida seja um desafio possível, nem fácil demais nem frustrante.</p>
+  </section>
   <section class="prose">
     <h2>Não achou o seu tema?</h2>
     <Figure img="temas" caption="Natal, Festa Junina, Animais e Frutas: alguns dos 20 temas do site." />

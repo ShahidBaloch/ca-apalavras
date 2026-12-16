@@ -57,7 +57,7 @@ export const GRADES: Grade[] = [
     description:
       'Caça palavras 2º ano: dígrafos NH, LH e CH, escola, corpo humano e alimentos. Folhas grátis para imprimir com gabarito.',
     intro:
-      'Para o 2º ano, as palavras ficam um pouco mais longas e entram os dígrafos NH, LH e CH. A grade é 10×10, ainda só na horizontal e na vertical.',
+      'Para o 2º ano, o caça-palavras ganha palavras um pouco mais longas e os dígrafos NH, LH e CH. A grade é 10×10, ainda só na horizontal e na vertical.',
     skills: ['Leitura de palavras com dígrafos (NH, LH, CH)', 'Ampliação de vocabulário', 'Escrita ortográfica'],
     sets: [
       { slug: 'nh-lh-ch', name: 'Palavras com NH, LH e CH', words: ['Ninho', 'Galinha', 'Minhoca', 'Banho', 'Sonho', 'Unha', 'Olho', 'Folha', 'Abelha', 'Coelho', 'Milho', 'Chuva', 'Chave', 'Bicho', 'Chinelo', 'Mochila'] },
@@ -99,7 +99,7 @@ export const GRADES: Grade[] = [
     description:
       'Caça palavras 4º ano: capitais, ciclo da água, matemática e história do Brasil. Grade 14×14 em 8 direções, com gabarito.',
     intro:
-      'Folhas mais desafiadoras para o 4º ano: grade 14×14, palavras em todas as direções (inclusive de trás para frente) e vocabulário das disciplinas. Funciona bem como tarefa de casa ou atividade de revisão.',
+      'Folhas de caça-palavras mais desafiadoras para o 4º ano: grade 14×14, palavras em todas as direções (inclusive de trás para frente) e vocabulário das disciplinas. Funciona bem como tarefa de casa ou atividade de revisão.',
     skills: ['Vocabulário específico das disciplinas', 'Ortografia de palavras longas', 'Concentração e estratégia de busca'],
     sets: [
       { slug: 'capitais', name: 'Capitais do Brasil', words: ['Brasília', 'Salvador', 'Recife', 'Fortaleza', 'Manaus', 'Belém', 'Curitiba', 'Goiânia', 'Natal', 'Maceió', 'Aracaju', 'Teresina', 'Palmas', 'Macapá', 'Cuiabá', 'Vitória'] },

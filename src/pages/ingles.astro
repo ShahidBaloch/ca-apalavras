@@ -31,7 +31,7 @@ import Figure from '../components/Figure.astro';
 ---
 <Layout ogKey="ingles" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Inglês', href: '/ingles' }]} jsonLd={[gameSchema('Caça Palavras em Inglês', description, '/ingles')]}>
   <h1>Caça Palavras em Inglês</h1>
-  <p class="lead">Vocabulário básico de inglês com tradução ao lado de cada palavra. Ótimo para aulas, cursinhos e para estudar em casa.</p>
+  <p class="lead">Caça-palavras com vocabulário básico de inglês e tradução ao lado de cada palavra. Ótimo para aulas, cursinhos e para estudar em casa.</p>
 
   <h2>Jogar online</h2>
   <WordSearchGame client:load initial={initial} themes={themes} theme={INGLES_SETS[0].slug} size={spec.size} count={spec.count} dirs={spec.dirs} printHref="#imprimir" printLabel="Folhas em inglês para imprimir" />
