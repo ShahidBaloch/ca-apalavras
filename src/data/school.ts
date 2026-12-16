@@ -34,7 +34,7 @@ export const GRADES: Grade[] = [
     dirs: HV,
     title: 'Caça Palavras 1º Ano para Imprimir (Alfabetização)',
     description:
-      'Caça palavras para o 1º ano do ensino fundamental: palavras curtas, letras grandes e gabarito. Imprima grátis ou jogue online.',
+      'Caça palavras 1º ano para alfabetização: palavras curtas, letras grandes e gabarito. Imprima grátis ou jogue online.',
     intro:
       'Atividades de caça palavras pensadas para a alfabetização: grade 8×8, apenas horizontal e vertical, letras maiúsculas grandes e palavras de 2 ou 3 sílabas. Cada folha vem com gabarito.',
     skills: ['Reconhecimento das letras do alfabeto', 'Leitura de palavras simples (sílabas canônicas)', 'Atenção e coordenação visual'],
@@ -55,7 +55,7 @@ export const GRADES: Grade[] = [
     dirs: HV,
     title: 'Caça Palavras 2º Ano para Imprimir com Gabarito',
     description:
-      'Caça palavras para o 2º ano: sílabas complexas, NH, LH, CH e vocabulário da BNCC. Folhas grátis para imprimir com gabarito.',
+      'Caça palavras 2º ano: sílabas complexas, NH, LH, CH e vocabulário da BNCC. Folhas grátis para imprimir com gabarito.',
     intro:
       'Para o 2º ano, as palavras ficam um pouco mais longas e entram as sílabas complexas (NH, LH, CH, R e S entre vogais). A grade é 10×10, ainda só na horizontal e vertical.',
     skills: ['Leitura de sílabas complexas (NH, LH, CH)', 'Ampliação de vocabulário', 'Escrita ortográfica'],
@@ -74,9 +74,9 @@ export const GRADES: Grade[] = [
     size: 12,
     count: 10,
     dirs: HVD,
-    title: 'Caça Palavras 3º Ano para Imprimir: Ciências, Geografia e Português',
+    title: 'Caça Palavras 3º Ano: Ciências, Geografia e Português',
     description:
-      'Caça palavras para o 3º ano com temas de ciências, geografia e português. Grade 12×12 com diagonais e gabarito. Grátis para imprimir.',
+      'Caça palavras 3º ano com temas de ciências, geografia e português. Grade 12×12 com diagonais e gabarito. Grátis para imprimir.',
     intro:
       'No 3º ano, o caça palavras vira ferramenta para revisar conteúdo: planetas, partes da planta, estados do Brasil e classes de palavras. Grade 12×12, agora também na diagonal.',
     skills: ['Vocabulário de ciências e geografia', 'Classes de palavras (verbos e adjetivos)', 'Busca visual em várias direções'],
@@ -97,7 +97,7 @@ export const GRADES: Grade[] = [
     dirs: ALL,
     title: 'Caça Palavras 4º Ano para Imprimir (Nível Desafio)',
     description:
-      'Caça palavras para o 4º ano: capitais, ciclo da água, matemática e história do Brasil. Grade 14×14 em 8 direções, com gabarito.',
+      'Caça palavras 4º ano: capitais, ciclo da água, matemática e história do Brasil. Grade 14×14 em 8 direções, com gabarito.',
     intro:
       'Folhas mais desafiadoras para o 4º ano: grade 14×14, palavras em todas as direções (inclusive de trás para frente) e vocabulário das disciplinas. Funciona bem como tarefa de casa ou atividade de revisão.',
     skills: ['Vocabulário específico das disciplinas', 'Ortografia de palavras longas', 'Concentração e estratégia de busca'],
@@ -133,11 +133,11 @@ const en = (pairs: Array<[string, string]>, slug: string, name: string): WordSet
 });
 
 export const INGLES_SETS: WordSet[] = [
-  en([['Red', 'vermelho'], ['Blue', 'azul'], ['Green', 'verde'], ['Yellow', 'amarelo'], ['Black', 'preto'], ['White', 'branco'], ['Pink', 'rosa'], ['Purple', 'roxo'], ['Orange', 'laranja'], ['Brown', 'marrom'], ['Gray', 'cinza'], ['Gold', 'dourado'], ['Silver', 'prateado']], 'colors', 'Colors (cores)'),
-  en([['One', 'um'], ['Two', 'dois'], ['Three', 'três'], ['Four', 'quatro'], ['Five', 'cinco'], ['Six', 'seis'], ['Seven', 'sete'], ['Eight', 'oito'], ['Nine', 'nove'], ['Ten', 'dez'], ['Eleven', 'onze'], ['Twelve', 'doze'], ['Twenty', 'vinte']], 'numbers', 'Numbers (números)'),
-  en([['Dog', 'cachorro'], ['Cat', 'gato'], ['Horse', 'cavalo'], ['Cow', 'vaca'], ['Pig', 'porco'], ['Bird', 'pássaro'], ['Fish', 'peixe'], ['Lion', 'leão'], ['Tiger', 'tigre'], ['Monkey', 'macaco'], ['Rabbit', 'coelho'], ['Duck', 'pato'], ['Bear', 'urso'], ['Snake', 'cobra']], 'animals', 'Animals (animais)'),
-  en([['Mother', 'mãe'], ['Father', 'pai'], ['Sister', 'irmã'], ['Brother', 'irmão'], ['Grandma', 'avó'], ['Grandpa', 'avô'], ['Aunt', 'tia'], ['Uncle', 'tio'], ['Cousin', 'primo(a)'], ['Baby', 'bebê'], ['Son', 'filho'], ['Daughter', 'filha']], 'family', 'Family (família)'),
-  en([['Apple', 'maçã'], ['Banana', 'banana'], ['Grape', 'uva'], ['Orange', 'laranja'], ['Lemon', 'limão'], ['Mango', 'manga'], ['Peach', 'pêssego'], ['Pear', 'pera'], ['Cherry', 'cereja'], ['Coconut', 'coco'], ['Pineapple', 'abacaxi'], ['Strawberry', 'morango'], ['Watermelon', 'melancia']], 'fruits', 'Fruits (frutas)'),
-  en([['Pencil', 'lápis'], ['Pen', 'caneta'], ['Book', 'livro'], ['Eraser', 'borracha'], ['Ruler', 'régua'], ['Notebook', 'caderno'], ['Desk', 'carteira'], ['Chair', 'cadeira'], ['Teacher', 'professor(a)'], ['Student', 'aluno(a)'], ['Scissors', 'tesoura'], ['Glue', 'cola'], ['Backpack', 'mochila']], 'school', 'School (escola)'),
-  en([['Monday', 'segunda-feira'], ['Tuesday', 'terça-feira'], ['Wednesday', 'quarta-feira'], ['Thursday', 'quinta-feira'], ['Friday', 'sexta-feira'], ['Saturday', 'sábado'], ['Sunday', 'domingo'], ['Week', 'semana'], ['Today', 'hoje'], ['Tomorrow', 'amanhã']], 'days', 'Days of the week (dias da semana)'),
+  en([['Red', 'vermelho'], ['Blue', 'azul'], ['Green', 'verde'], ['Yellow', 'amarelo'], ['Black', 'preto'], ['White', 'branco'], ['Pink', 'rosa'], ['Purple', 'roxo'], ['Orange', 'laranja'], ['Brown', 'marrom'], ['Gray', 'cinza'], ['Gold', 'dourado'], ['Silver', 'prateado']], 'colors', 'Cores (colors)'),
+  en([['One', 'um'], ['Two', 'dois'], ['Three', 'três'], ['Four', 'quatro'], ['Five', 'cinco'], ['Six', 'seis'], ['Seven', 'sete'], ['Eight', 'oito'], ['Nine', 'nove'], ['Ten', 'dez'], ['Eleven', 'onze'], ['Twelve', 'doze'], ['Twenty', 'vinte']], 'numbers', 'Números (numbers)'),
+  en([['Dog', 'cachorro'], ['Cat', 'gato'], ['Horse', 'cavalo'], ['Cow', 'vaca'], ['Pig', 'porco'], ['Bird', 'pássaro'], ['Fish', 'peixe'], ['Lion', 'leão'], ['Tiger', 'tigre'], ['Monkey', 'macaco'], ['Rabbit', 'coelho'], ['Duck', 'pato'], ['Bear', 'urso'], ['Snake', 'cobra']], 'animals', 'Animais (animals)'),
+  en([['Mother', 'mãe'], ['Father', 'pai'], ['Sister', 'irmã'], ['Brother', 'irmão'], ['Grandma', 'avó'], ['Grandpa', 'avô'], ['Aunt', 'tia'], ['Uncle', 'tio'], ['Cousin', 'primo(a)'], ['Baby', 'bebê'], ['Son', 'filho'], ['Daughter', 'filha']], 'family', 'Família (family)'),
+  en([['Apple', 'maçã'], ['Banana', 'banana'], ['Grape', 'uva'], ['Orange', 'laranja'], ['Lemon', 'limão'], ['Mango', 'manga'], ['Peach', 'pêssego'], ['Pear', 'pera'], ['Cherry', 'cereja'], ['Coconut', 'coco'], ['Pineapple', 'abacaxi'], ['Strawberry', 'morango'], ['Watermelon', 'melancia']], 'fruits', 'Frutas (fruits)'),
+  en([['Pencil', 'lápis'], ['Pen', 'caneta'], ['Book', 'livro'], ['Eraser', 'borracha'], ['Ruler', 'régua'], ['Notebook', 'caderno'], ['Desk', 'carteira'], ['Chair', 'cadeira'], ['Teacher', 'professor(a)'], ['Student', 'aluno(a)'], ['Scissors', 'tesoura'], ['Glue', 'cola'], ['Backpack', 'mochila']], 'school', 'Escola (school)'),
+  en([['Monday', 'segunda-feira'], ['Tuesday', 'terça-feira'], ['Wednesday', 'quarta-feira'], ['Thursday', 'quinta-feira'], ['Friday', 'sexta-feira'], ['Saturday', 'sábado'], ['Sunday', 'domingo'], ['Week', 'semana'], ['Today', 'hoje'], ['Tomorrow', 'amanhã']], 'days', 'Dias da semana (days of the week)'),
 ];

@@ -28,7 +28,7 @@ export default function SharedGame() {
 
   return (
     <div>
-      <h1 class="no-print">{puzzle.title || 'Caça Palavras'}</h1>
+      <h2 class="no-print">{puzzle.title || 'Caça Palavras'}</h2>
       <WordSearchGame initial={puzzle} fixedWords />
       <p class="no-print">
         <button type="button" class="btn" onClick={() => setShowSheet((v) => !v)}>

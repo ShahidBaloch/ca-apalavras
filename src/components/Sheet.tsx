@@ -64,8 +64,8 @@ export default function Sheet({ puzzle, heading, subheading, lowercase, playLink
         <button type="button" class="btn btn-primary" data-print="one">
           🖨 Imprimir
         </button>
-        <button type="button" class="btn" data-print="one" data-key="1">
-          Imprimir com gabarito
+        <button type="button" class="btn" data-print="one" data-key="1" title="Imprimir com gabarito">
+          🖨 Com gabarito
         </button>
         <button type="button" class="btn" data-toggle-key>
           Ver gabarito

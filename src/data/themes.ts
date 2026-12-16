@@ -10,6 +10,8 @@ export interface Theme {
   blurb: string;
   /** Paragraph for the theme page intro. */
   intro: string;
+  /** Page label with correct Portuguese grammar, e.g. "Caça Palavras do Folclore". Defaults to "Caça Palavras de {name}". */
+  label?: string;
   /** Seasonal themes: when to use it (shown on the page). */
   season?: string;
   words: string[];
@@ -44,6 +46,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'brinquedos',
+    label: 'Caça Palavras de Brinquedos e Brincadeiras',
     name: 'Brinquedos e Brincadeiras',
     group: 'infantil',
     blurb: 'Pipa, pião, amarelinha e muito mais.',
@@ -60,6 +63,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'corpo-humano',
+    label: 'Caça Palavras do Corpo Humano',
     name: 'Corpo Humano',
     group: 'geral',
     blurb: 'Partes do corpo e órgãos.',
@@ -108,6 +112,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'transportes',
+    label: 'Caça Palavras de Meios de Transporte',
     name: 'Meios de Transporte',
     group: 'infantil',
     blurb: 'Carro, avião, navio, foguete...',
@@ -116,6 +121,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'biblico',
+    label: 'Caça Palavras Bíblico',
     name: 'Bíblico',
     group: 'religioso',
     blurb: 'Personagens e palavras da Bíblia.',
@@ -136,6 +142,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'copa-do-mundo',
+    label: 'Caça Palavras da Copa do Mundo',
     name: 'Copa do Mundo',
     group: 'sazonal',
     season: 'Junho–Julho (Copa 2026 nos EUA, México e Canadá)',
@@ -155,6 +162,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'dia-das-maes',
+    label: 'Caça Palavras do Dia das Mães',
     name: 'Dia das Mães',
     group: 'sazonal',
     season: 'Segundo domingo de maio',
@@ -173,6 +181,7 @@ export const THEMES: Theme[] = [
   },
   {
     slug: 'folclore',
+    label: 'Caça Palavras do Folclore',
     name: 'Folclore',
     group: 'sazonal',
     season: 'Agosto (Dia do Folclore: 22/08)',
@@ -190,6 +199,8 @@ export const THEMES: Theme[] = [
     words: ['Carnaval', 'Samba', 'Frevo', 'Marchinha', 'Fantasia', 'Máscara', 'Confete', 'Serpentina', 'Bloco', 'Escola de samba', 'Desfile', 'Sambódromo', 'Bateria', 'Passista', 'Porta-bandeira', 'Mestre-sala', 'Alegoria', 'Enredo', 'Trio elétrico', 'Axé', 'Maracatu', 'Folia', 'Pandeiro', 'Tamborim', 'Cuíca', 'Abadá', 'Purpurina', 'Fevereiro'],
   },
 ];
+
+export const themeLabel = (t: Theme) => t.label ?? `Caça Palavras de ${t.name}`;
 
 export const themeBySlug = (slug: string) => THEMES.find((t) => t.slug === slug);
 

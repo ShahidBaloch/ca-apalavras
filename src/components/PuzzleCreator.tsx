@@ -93,6 +93,9 @@ export default function PuzzleCreator({ initialSeed }: Props) {
           <input type="checkbox" checked={lowercase} onChange={() => setLowercase((v) => !v)} /> Letras minúsculas
         </label>
         <div class="creator-buttons">
+          <a class="btn btn-primary mobile-only" href="#resultado">
+            Ver meu caça palavras ↓
+          </a>
           <button type="button" class="btn btn-primary" onClick={() => setSeed(randomSeed())}>
             🔀 Gerar outra grade
           </button>
@@ -102,7 +105,7 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </div>
       </form>
 
-      <div class="creator-preview">
+      <div class="creator-preview" id="resultado">
         <div class="ws-seg no-print" role="group" aria-label="Modo">
           <button type="button" class={mode === 'print' ? 'on' : ''} onClick={() => setMode('print')}>
             Folha para imprimir

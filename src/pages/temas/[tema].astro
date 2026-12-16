@@ -4,7 +4,7 @@ import Faq from '../../components/Faq.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import SheetsGrid from '../../components/SheetsGrid.astro';
 import WordSearchGame from '../../components/WordSearchGame';
-import { THEMES, type Theme } from '../../data/themes';
+import { THEMES, themeLabel, type Theme } from '../../data/themes';
 import { levelPuzzle } from '../../lib/static';
 import { LEVELS, type LevelKey } from '../../lib/puzzle';
 import { gameSchema } from '../../lib/seo';
@@ -14,36 +14,38 @@ export function getStaticPaths() {
 }
 
 const { theme } = Astro.props as { theme: Theme };
-const lower = theme.name.toLowerCase();
-const title = `Caça Palavras de ${theme.name} — Online e para Imprimir`;
-const description = `Caça palavras de ${lower}: ${theme.blurb.replace(/\.$/, '').toLowerCase()}. Jogue online grátis ou imprima folhas com gabarito nos níveis fácil, médio e difícil.`;
+const label = themeLabel(theme);
+const longTitle = `${label} — Online e para Imprimir`;
+const title = longTitle.length <= 62 ? longTitle : `${label} para Imprimir`;
+const longDesc = `${label}: ${theme.blurb.replace(/\.$/, '')}. Jogue online grátis ou imprima folhas com gabarito nos níveis fácil, médio e difícil.`;
+const description = longDesc.length <= 158 ? longDesc : `${label}: ${theme.blurb.replace(/\.$/, '')}. Jogue online grátis ou imprima com gabarito.`;
 const path = `/temas/${theme.slug}`;
 const startLevel: LevelKey = theme.group === 'infantil' ? 'facil' : 'medio';
 const initial = levelPuzzle(theme.words, startLevel, `${theme.slug}-online`, theme.name);
 const levels: LevelKey[] = ['facil', 'medio', 'dificil'];
 const sheets = levels.map((l, i) => ({
   puzzle: levelPuzzle(theme.words, l, `${theme.slug}-sheet-${l}-${i}`, theme.name),
-  heading: `Caça Palavras de ${theme.name}`,
+  heading: label,
   sub: `${LEVELS[l].label} · ${LEVELS[l].size}×${LEVELS[l].size}`,
 }));
 const related = THEMES.filter((t) => t.slug !== theme.slug && t.group === theme.group).slice(0, 8);
 
 const faq = [
-  { q: `Quantas palavras tem o caça palavras de ${lower}?`, a: `A lista de ${lower} tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
+  { q: 'Quantas palavras tem este caça palavras?', a: `A lista tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
   { q: 'Dá para imprimir?', a: 'Sim. Há três folhas prontas (fácil, médio e difícil), todas com gabarito. Para PDF, escolha “Salvar como PDF” na janela de impressão.' },
-  ...(theme.season ? [{ q: `Quando usar o caça palavras de ${lower}?`, a: `A época ideal é ${theme.season.toLowerCase()}. Escolas costumam preparar as atividades algumas semanas antes da data.` }] : []),
+  ...(theme.season ? [{ q: 'Qual a melhor época para usar este tema?', a: `A época ideal é ${theme.season.toLowerCase()}. Escolas costumam preparar as atividades algumas semanas antes da data.` }] : []),
 ];
 ---
-<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(`Caça Palavras de ${theme.name}`, description, path)]}>
-  <h1>Caça Palavras de {theme.name}</h1>
+<Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(label, description, path)]}>
+  <h1>{label}</h1>
   <p class="lead">{theme.intro}</p>
   {theme.season && <p class="no-print"><b>Época:</b> {theme.season}</p>}
 
-  <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel={`Caça palavras de ${lower} para imprimir`} />
+  <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel={`${label} para imprimir`} />
 
   <AdSlot />
 
-  <h2 id="imprimir">Caça palavras de {lower} para imprimir</h2>
+  <h2 id="imprimir">{label} para Imprimir</h2>
   <SheetsGrid items={sheets} printAll />
 
   <section class="prose">
@@ -56,7 +58,7 @@ const faq = [
     <section>
       <h2>Temas parecidos</h2>
       <ul class="pill-list">
-        {related.map((t) => <li><a href={`/temas/${t.slug}`}>Caça palavras de {t.name.toLowerCase()}</a></li>)}
+        {related.map((t) => <li><a href={`/temas/${t.slug}`}>{themeLabel(t)}</a></li>)}
         <li><a href="/temas">Todos os temas</a></li>
       </ul>
     </section>

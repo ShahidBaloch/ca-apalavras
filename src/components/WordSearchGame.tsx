@@ -121,9 +121,11 @@ export default function WordSearchGame(props: Props) {
   }, [done, puzzle]);
 
   function changeScale(delta: number) {
-    const next = Math.min(1.5, Math.max(0.8, Math.round((scale + delta) * 100) / 100));
-    setScale(next);
-    localStorage.setItem(FONT_KEY, String(next));
+    setScale((cur) => {
+      const next = Math.min(1.5, Math.max(0.8, Math.round((cur + delta) * 100) / 100));
+      localStorage.setItem(FONT_KEY, String(next));
+      return next;
+    });
   }
 
   function newGame(nextLevel = level, nextTheme = theme) {

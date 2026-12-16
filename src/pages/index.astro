@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Faq from '../components/Faq.astro';
 import AdSlot from '../components/AdSlot.astro';
 import WordSearchGame from '../components/WordSearchGame';
-import { THEMES, MIXED_POOL } from '../data/themes';
+import { THEMES, MIXED_POOL, themeLabel } from '../data/themes';
 import { levelPuzzle } from '../lib/static';
 import { gameSchema, websiteSchema } from '../lib/seo';
 
@@ -75,7 +75,7 @@ const faq = [
   <section>
     <h2>Temas populares</h2>
     <ul class="pill-list">
-      {THEMES.map((t) => <li><a href={`/temas/${t.slug}`}>Caça palavras de {t.name.toLowerCase()}</a></li>)}
+      {THEMES.map((t) => <li><a href={`/temas/${t.slug}`}>{themeLabel(t)}</a></li>)}
       <li><a href="/portugues">Caça palavras de português</a></li>
       <li><a href="/ingles">Caça palavras em inglês</a></li>
     </ul>
