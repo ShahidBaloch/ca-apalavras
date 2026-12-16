@@ -31,7 +31,7 @@ const sheets = levels.map((l, i) => ({
 const related = THEMES.filter((t) => t.slug !== theme.slug && t.group === theme.group).slice(0, 8);
 
 const faq = [
-  { q: 'Quantas palavras tem este caça palavras?', a: `A lista tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
+  { q: 'Quantas palavras tem este jogo?', a: `A lista tem ${theme.words.length} palavras. A cada novo jogo sorteamos de 8 a 14 delas, conforme o nível, então dá para jogar várias vezes sem repetir a grade.` },
   { q: 'Dá para imprimir?', a: 'Sim. Há três folhas prontas (fácil, médio e difícil), todas com gabarito. Para PDF, escolha “Salvar como PDF” na janela de impressão.' },
   ...(theme.season ? [{ q: 'Qual a melhor época para usar este tema?', a: `A melhor época é ${theme.when ?? theme.season.toLowerCase()}. As escolas costumam preparar as atividades algumas semanas antes da data.` }] : []),
 ];
@@ -42,7 +42,7 @@ import Figure from '../../components/Figure.astro';
   <p class="lead lead-game">{theme.intro}</p>
   {theme.season && <p class="no-print"><b>Época:</b> {theme.season} · <a href="/blog/calendario-caca-palavras-datas-comemorativas">ver o calendário de datas</a></p>}
 
-  <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel={`${label} para imprimir`} />
+  <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel="Folhas para imprimir" />
 
   <AdSlot />
 
@@ -51,9 +51,9 @@ import Figure from '../../components/Figure.astro';
 
   <section class="prose">
     <h2>Lista de palavras: {theme.name}</h2>
-    <Figure img={`tema-${theme.slug}`} caption={`${label}: exemplo já resolvido, com as palavras marcadas.`} />
+    <Figure img={`tema-${theme.slug}`} caption="Exemplo já resolvido, com as palavras marcadas." />
     <p>{theme.words.join(', ')}.</p>
-    <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador de caça-palavras</a>.</p>
+    <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador</a>.</p>
   </section>
 
   {related.length > 0 && (

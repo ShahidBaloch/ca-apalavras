@@ -6,6 +6,8 @@ image: '/images/blog/calendario-caca-palavras-datas-comemorativas.webp'
 imageAlt: 'Grade de caça-palavras com a palavra NATAL destacada e um calendário'
 date: 2026-12-01
 category: 'Educação'
+cardTitle: 'Calendário de datas comemorativas para o ano letivo'
+summary: 'Um tema para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
 related: { href: '/temas', label: 'Ver todos os temas' }
 ---
 
@@ -20,16 +22,16 @@ Dica de planejamento: separe as atividades **duas a quatro semanas antes** de ca
 
 ## Fevereiro: volta às aulas e Carnaval
 
-- **Volta às aulas:** um caça-palavras de [material escolar](/temas/material-escolar) quebra o gelo na primeira semana.
-- **Carnaval:** samba, frevo, confete e serpentina no [caça-palavras de Carnaval](/temas/carnaval).
+- **Volta às aulas:** uma grade de [material escolar](/temas/material-escolar) quebra o gelo na primeira semana.
+- **Carnaval:** samba, frevo, confete e serpentina no [tema Carnaval](/temas/carnaval).
 
 ## Março e abril: Páscoa
 
-O [caça-palavras de Páscoa](/temas/pascoa) traz coelho, ovos e colomba, além do significado cristão da data. Em abril, aproveite também o Dia dos Povos Indígenas (19 de abril) para trabalhar vocabulário com um caça-palavras criado no [gerador](/criar-caca-palavras).
+O [tema Páscoa](/temas/pascoa) traz coelho, ovos e colomba, além do significado cristão da data. Em abril, aproveite também o Dia dos Povos Indígenas (19 de abril) para trabalhar vocabulário com uma grade criada no [gerador](/criar-caca-palavras).
 
 ## Maio: Dia das Mães
 
-No segundo domingo de maio. O [caça-palavras do Dia das Mães](/temas/dia-das-maes) pode acompanhar o cartão feito pelas crianças.
+No segundo domingo de maio. O [tema Dia das Mães](/temas/dia-das-maes) pode acompanhar o cartão feito pelas crianças.
 
 ## Junho: Festa Junina
 
@@ -38,27 +40,27 @@ No segundo domingo de maio. O [caça-palavras do Dia das Mães](/temas/dia-das-m
   <figcaption>Carnaval, Festa Junina e Natal: três dos temas mais procurados.</figcaption>
 </figure>
 
-Fogueira, quadrilha, pamonha e quentão no [caça-palavras de Festa Junina](/temas/festa-junina). Funciona muito bem impresso, como atividade na semana do arraiá.
+Fogueira, quadrilha, pamonha e quentão no [tema Festa Junina](/temas/festa-junina). Funciona muito bem impresso, como atividade na semana do arraiá.
 
-Em anos de Copa do Mundo, junho e julho também pedem o [caça-palavras da Copa do Mundo](/temas/copa-do-mundo).
+Em anos de Copa do Mundo, junho e julho também pedem o [tema Copa do Mundo](/temas/copa-do-mundo).
 
 ## Agosto: Folclore
 
-O Dia do Folclore é em 22 de agosto. O [caça-palavras do Folclore](/temas/folclore) tem Saci, Curupira, Iara e Boitatá. Depois do jogo, peça que cada aluno conte a lenda de um dos personagens encontrados.
+O Dia do Folclore é em 22 de agosto. O [tema Folclore](/temas/folclore) tem Saci, Curupira, Iara e Boitatá. Depois do jogo, peça que cada aluno conte a lenda de um dos personagens encontrados.
 
 ## Agosto a outubro: datas para criar com o gerador
 
 - **Dia dos Pais** (segundo domingo de agosto)
 - **Semana da Pátria e Independência** (7 de setembro)
-- **Dia da Árvore** (21 de setembro): use o [caça-palavras de natureza](/temas/natureza)
+- **Dia da Árvore** (21 de setembro): use o [tema natureza](/temas/natureza)
 - **Dia das Crianças** (12 de outubro): use o tema de [brinquedos e brincadeiras](/temas/brinquedos)
 - **Dia do Professor** (15 de outubro)
 
-Para essas datas, o [gerador de caça-palavras](/criar-caca-palavras) permite montar uma atividade com o vocabulário que você preferir.
+Para essas datas, o [gerador](/criar-caca-palavras) permite montar uma atividade com o vocabulário que você preferir.
 
 ## Dezembro: Natal
 
-Papai Noel, presépio, panetone e ceia no [caça-palavras de Natal](/temas/natal). Ótimo para a última semana de aula e para distrair as crianças nas férias.
+Papai Noel, presépio, panetone e ceia no [tema Natal](/temas/natal). Ótimo para a última semana de aula e para distrair as crianças nas férias.
 
 ## Ano todo
 

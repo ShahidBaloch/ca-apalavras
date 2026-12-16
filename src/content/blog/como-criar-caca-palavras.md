@@ -6,10 +6,12 @@ image: '/images/blog/como-criar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra CRIAR destacada e uma tesoura'
 date: 2026-12-03
 category: 'Tutoriais'
-related: { href: '/criar-caca-palavras', label: 'Abrir o gerador de caça palavras' }
+cardTitle: 'Passo a passo para montar o seu, grátis'
+summary: 'Como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
+related: { href: '/criar-caca-palavras', label: 'Abrir o gerador' }
 ---
 
-Criar um caça-palavras à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como fazer um caça-palavras bem equilibrado.
+Criar um caça-palavras à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como montar uma grade bem equilibrada.
 
 ## 1. Escolha o tema e a lista de palavras
 
@@ -55,7 +57,7 @@ A grade precisa ser pelo menos do tamanho da maior palavra. Como referência:
 
 ## 4. Gere, confira e gere de novo se quiser
 
-No [gerador de caça-palavras](/criar-caca-palavras), a grade aparece na hora. Se alguma palavra não couber, o gerador avisa: aumente a grade ou ative mais direções. Não gostou da distribuição? Clique em **Gerar outra grade**.
+No [gerador](/criar-caca-palavras), a grade aparece na hora. Se alguma palavra não couber, o gerador avisa: aumente a grade ou ative mais direções. Não gostou da distribuição? Clique em **Gerar outra grade**.
 
 ## 5. Imprima com gabarito ou compartilhe
 

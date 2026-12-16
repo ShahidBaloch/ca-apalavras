@@ -15,6 +15,10 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     category: z.string(),
+    /** Short title for cards and the breadcrumb (keeps the keyword out of repeated lists). */
+    cardTitle: z.string(),
+    /** One-line summary for cards. */
+    summary: z.string(),
     /** Page on the site this article supports (internal link card). */
     related: z.object({ href: z.string(), label: z.string() }).optional(),
   }),

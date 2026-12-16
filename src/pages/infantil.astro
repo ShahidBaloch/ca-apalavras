@@ -24,8 +24,8 @@ const sheets = KIDS_THEMES.map((t, i) => ({
 }));
 
 const faq = [
-  { q: 'A partir de que idade a criança pode jogar caça palavras?', a: 'A partir dos 5 ou 6 anos, quando ela já reconhece as letras. Comece com grades pequenas e palavras curtas, e aumente a dificuldade aos poucos.' },
-  { q: 'Caça palavras ajuda na alfabetização?', a: 'Ajuda. A criança precisa reconhecer a sequência de letras de cada palavra, o que reforça a consciência fonológica, a ortografia e a atenção.' },
+  { q: 'A partir de que idade a criança pode jogar?', a: 'A partir dos 5 ou 6 anos, quando ela já reconhece as letras. Comece com grades pequenas e palavras curtas, e aumente a dificuldade aos poucos.' },
+  { q: 'O jogo ajuda na alfabetização?', a: 'Ajuda. A criança precisa reconhecer a sequência de letras de cada palavra, o que reforça a consciência fonológica, a ortografia e a atenção.' },
   { q: 'O jogo funciona no tablet?', a: 'Sim. A criança arrasta o dedo sobre a palavra ou toca na primeira e na última letra. Não há anúncios em pop-up nem cadastro.' },
 ];
 import Figure from '../components/Figure.astro';
@@ -46,7 +46,7 @@ import Figure from '../components/Figure.astro';
     <Figure img="infantil" caption="Grade 8×8 com animais: o tamanho certo para quem está aprendendo a ler." />
     <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa:</p>
     <ul class="pill-list">
-      {GRADES.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}
+      {GRADES.map((g) => <li><a href={`/${g.slug}`}>{g.name}</a></li>)}
     </ul>
     <h2>Dicas para pais e professores</h2>
     <ul>

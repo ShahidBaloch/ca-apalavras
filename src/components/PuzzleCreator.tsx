@@ -104,7 +104,7 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </label>
         <div class="creator-buttons">
           <a class="btn btn-primary mobile-only" href="#resultado">
-            Ver meu caça-palavras <span aria-hidden="true">↓</span>
+            Ver o resultado <span aria-hidden="true">↓</span>
           </a>
           <button type="button" class="btn btn-primary" onClick={() => setSeed(randomSeed())}>
             <span aria-hidden="true">🔀 </span>Gerar outra grade

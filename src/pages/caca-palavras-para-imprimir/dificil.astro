@@ -32,16 +32,16 @@ const hard18 = [
 });
 
 const faq = [
-  { q: 'O que torna um caça palavras difícil?', a: 'Grade grande (15×15 ou mais), muitas palavras, palavras escondidas nas diagonais e escritas de trás para frente, além de letras de preenchimento que formam combinações parecidas com as palavras procuradas.' },
+  { q: 'O que torna uma grade difícil?', a: 'Grade grande (15×15 ou mais), muitas palavras, palavras escondidas nas diagonais e escritas de trás para frente, além de letras de preenchimento que formam combinações parecidas com as palavras procuradas.' },
   { q: 'Tem gabarito?', a: 'Sim, cada folha tem gabarito. Use “Imprimir com gabarito” para imprimir as respostas em uma segunda página.' },
-  { q: 'Dá para jogar o difícil online?', a: 'Sim, no caça-palavras difícil online, com cronômetro e botão de dica.' },
+  { q: 'Dá para jogar o difícil online?', a: 'Sim, no nível difícil online, com cronômetro e botão de dica.' },
 ];
 import Figure from '../../components/Figure.astro';
 ---
 <Layout ogKey="imprimir-dificil" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: 'Difícil', href: '/caca-palavras-para-imprimir/dificil' }]}>
   <h1>Caça Palavras Difícil para Imprimir</h1>
-  <p class="lead">Para quem resolve caça-palavras de revista em minutos: grades grandes, 8 direções e palavras invertidas. Imprima em A4 ou salve em PDF.</p>
-  <p class="no-print">Prefere a tela? <a href="/dificil">Jogue o caça-palavras difícil online</a>.</p>
+  <p class="lead">Para quem resolve passatempos de revista em minutos: grades grandes, 8 direções e palavras invertidas. Imprima em A4 ou salve em PDF.</p>
+  <p class="no-print">Prefere a tela? <a href="/dificil">Jogue o nível difícil online</a>.</p>
 
   <h2>Nível difícil · 15×15</h2>
   <SheetsGrid items={hard15} printAll />
@@ -52,7 +52,7 @@ import Figure from '../../components/Figure.astro';
   <SheetsGrid items={hard18} printAll />
 
   <section class="prose">
-    <h2>Dicas para resolver caça palavras difíceis</h2>
+    <h2>Dicas para resolver as grades difíceis</h2>
     <Figure img="imprimir-dificil" caption="O gabarito sai em uma página separada, com as respostas marcadas." />
     <ul>
       <li>Procure primeiro as letras raras da palavra (Z, X, J, Q, K): elas aparecem pouco na grade.</li>

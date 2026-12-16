@@ -23,7 +23,7 @@ const sheets = ['paises', 'profissoes'].map((slug, i) => {
 });
 
 const faq = [
-  { q: 'Quantas palavras tem o caça palavras difícil?', a: 'São 14 palavras em uma grade 15×15, escondidas em qualquer uma das 8 direções: horizontal, vertical, diagonais e todas de trás para frente.' },
+  { q: 'Quantas palavras tem o nível difícil?', a: 'São 14 palavras em uma grade 15×15, escondidas em qualquer uma das 8 direções: horizontal, vertical, diagonais e todas de trás para frente.' },
   { q: 'Tem como pedir ajuda?', a: 'Sim, o botão Dica faz piscar a primeira letra de uma palavra que falta. O cronômetro continua contando, então use com moderação se quiser bater seu recorde.' },
   { q: 'Existe uma versão ainda mais difícil?', a: 'Sim: nas folhas para imprimir do nível difícil há grades 18×18 com 20 palavras.' },
 ];
@@ -31,9 +31,9 @@ import Figure from '../components/Figure.astro';
 ---
 <Layout ogKey="dificil" title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
   <h1>Caça Palavras Difícil</h1>
-  <p class="lead lead-game">Grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os caça-palavras de revista.</p>
+  <p class="lead lead-game">Grade 15×15, 14 palavras e oito direções, inclusive de trás para frente. Um desafio para quem já domina os passatempos de revista.</p>
 
-  <WordSearchGame client:load initial={initial} level="dificil" themes={themes} theme="todos" printHref="/caca-palavras-para-imprimir/dificil" printLabel="Caça palavras difícil para imprimir" />
+  <WordSearchGame client:load initial={initial} level="dificil" themes={themes} theme="todos" printHref="/caca-palavras-para-imprimir/dificil" printLabel="Folhas difíceis para imprimir" />
 
   <AdSlot />
 

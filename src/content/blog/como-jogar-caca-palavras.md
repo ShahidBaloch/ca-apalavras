@@ -6,12 +6,14 @@ image: '/images/blog/como-jogar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra DICAS destacada e uma lupa'
 date: 2026-12-10
 category: 'Dicas'
-related: { href: '/', label: 'Jogar caça palavras online' }
+cardTitle: 'Regras e 10 dicas para encontrar as palavras mais rápido'
+summary: 'As regras do jogo e 10 técnicas simples, do nível fácil ao difícil.'
+related: { href: '/', label: 'Jogar agora' }
 ---
 
 O caça-palavras é um dos passatempos mais populares do Brasil. As regras são simples, mas algumas técnicas fazem muita diferença na hora de encontrar as palavras, principalmente nos níveis mais difíceis.
 
-## As regras do caça palavras
+## As regras do jogo
 
 <figure class="post-fig">
   <img src="/images/blog/blog-direcoes.webp" srcset="/images/blog/blog-direcoes-480.webp 480w, /images/blog/blog-direcoes.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Diagrama com as 8 direções em que as palavras podem aparecer: direita, esquerda, cima, baixo e as quatro diagonais" loading="lazy" decoding="async" />
@@ -24,7 +26,7 @@ O caça-palavras é um dos passatempos mais populares do Brasil. As regras são 
 4. Acentos, cedilha e espaços não aparecem na grade: “Maçã” vira MACA e “Pão de queijo” vira PAODEQUEIJO.
 5. O jogo termina quando você encontra todas as palavras.
 
-No papel, você circula ou risca cada palavra encontrada. No [caça-palavras online](/), basta arrastar o dedo ou o mouse da primeira até a última letra.
+No papel, você circula ou risca cada palavra encontrada. No [jogo online](/), basta arrastar o dedo ou o mouse da primeira até a última letra.
 
 ## 10 dicas para encontrar as palavras mais rápido
 
@@ -61,7 +63,7 @@ Travou? Pule para a próxima. Muitas vezes você esbarra na palavra difícil enq
 Se a vista cansar, olhe para longe por alguns segundos. Voltar com os olhos descansados ajuda a enxergar o que estava “invisível”.
 
 ### 10. Suba de nível aos poucos
-Comece pelo [caça-palavras fácil](/facil), passe para o médio e só depois encare o [caça-palavras difícil](/dificil). A evolução é rápida.
+Comece pelo [nível fácil](/facil), passe para o médio e só depois encare o [nível difícil](/dificil). A evolução é rápida.
 
 <figure class="post-fig">
   <img src="/images/blog/blog-facil-dificil.webp" srcset="/images/blog/blog-facil-dificil-480.webp 480w, /images/blog/blog-facil-dificil.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Comparação entre um caça-palavras fácil 10×10 e um difícil 15×15 com palavras em todas as direções" loading="lazy" decoding="async" />
@@ -70,4 +72,4 @@ Comece pelo [caça-palavras fácil](/facil), passe para o médio e só depois en
 
 ## Prefere papel?
 
-Todas as dicas valem também para o [caça-palavras para imprimir](/caca-palavras-para-imprimir). Cada folha vem com gabarito para você conferir no final.
+Todas as dicas valem também para as [folhas para imprimir](/caca-palavras-para-imprimir). Cada folha vem com gabarito para você conferir no final.

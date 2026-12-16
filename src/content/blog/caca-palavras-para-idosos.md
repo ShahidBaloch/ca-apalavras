@@ -6,7 +6,9 @@ image: '/images/blog/caca-palavras-para-idosos.webp'
 imageAlt: 'Grade de caça-palavras com letras grandes, a palavra MENTE destacada e um par de óculos'
 date: 2026-12-05
 category: 'Bem-estar'
-related: { href: '/facil', label: 'Caça palavras fácil com letras grandes' }
+cardTitle: 'Para idosos: por que jogar e como deixar mais confortável'
+summary: 'Letra grande, nível certo e rotina: dicas práticas para jogar com conforto.'
+related: { href: '/facil', label: 'Nível fácil com letras grandes' }
 ---
 
 O caça-palavras acompanha muita gente há décadas, das revistas de banca aos aplicativos. Para pessoas mais velhas, ele é um passatempo tranquilo, que pode ser feito sozinho ou em companhia, no papel ou no celular.
@@ -19,7 +21,7 @@ O caça-palavras acompanha muita gente há décadas, das revistas de banca aos a
 - **Dá sensação de conquista.** Cada palavra encontrada é uma pequena vitória.
 - **Pode ser social.** Netos e avós podem resolver juntos, ou o grupo da igreja e do centro de convivência pode fazer a mesma folha.
 
-Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com atividade física, boa alimentação, sono e convívio social. O caça-palavras é uma forma prazerosa de incluir esse estímulo no dia. Ele não substitui acompanhamento médico. Em caso de queixas de memória, procure um profissional de saúde.
+Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com atividade física, boa alimentação, sono e convívio social. Procurar palavras é uma forma prazerosa de incluir esse estímulo no dia. Ele não substitui acompanhamento médico. Em caso de queixas de memória, procure um profissional de saúde.
 
 ## Como deixar o jogo mais confortável
 
@@ -29,10 +31,10 @@ Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com 
 </figure>
 
 ### Letras grandes
-No [caça-palavras online](/), use o botão **A+** para aumentar as letras. O site lembra o tamanho escolhido na próxima visita. No papel, imprima as folhas do nível fácil, que têm grade menor e letras maiores.
+No [jogo online](/), use o botão **A+** para aumentar as letras. O site lembra o tamanho escolhido na próxima visita. No papel, imprima as folhas do nível fácil, que têm grade menor e letras maiores.
 
 ### Comece pelo nível fácil
-O [caça-palavras fácil](/facil) tem grade 10×10 e palavras só na horizontal e na vertical. Quando ficar fácil demais, passe para o médio.
+O [nível fácil](/facil) tem grade 10×10 e palavras só na horizontal e na vertical. Quando ficar fácil demais, passe para o médio.
 
 ### Boa iluminação e pausas
 Jogue em um lugar bem iluminado e faça pausas a cada 15 ou 20 minutos para descansar os olhos.
@@ -41,7 +43,7 @@ Jogue em um lugar bem iluminado e faça pausas a cada 15 ou 20 minutos para desc
 No tablet, a grade fica maior. Para marcar uma palavra, arraste o dedo ou toque na primeira e depois na última letra, o que ajuda quem tem as mãos menos firmes.
 
 ### Papel e lápis
-Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de [caça-palavras para imprimir](/caca-palavras-para-imprimir) e monte um caderninho.
+Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de [folhas para imprimir](/caca-palavras-para-imprimir) e monte um caderninho.
 
 <figure class="post-fig">
   <img src="/images/blog/blog-folha-letra-grande.webp" srcset="/images/blog/blog-folha-letra-grande-480.webp 480w, /images/blog/blog-folha-letra-grande.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Folha A4 de caça-palavras com grade 8×8 e letras grandes, pronta para imprimir" loading="lazy" decoding="async" />
@@ -50,4 +52,4 @@ Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de
 
 ## Temas que agradam
 
-Temas com memória afetiva fazem sucesso: [comidas brasileiras](/temas/comidas-brasileiras), [festa junina](/temas/festa-junina), [natureza](/temas/natureza) e [bíblico](/temas/biblico). Você também pode [criar um caça-palavras](/criar-caca-palavras) com nomes da família.
+Temas com memória afetiva fazem sucesso: [comidas brasileiras](/temas/comidas-brasileiras), [festa junina](/temas/festa-junina), [natureza](/temas/natureza) e [bíblico](/temas/biblico). Você também pode [montar uma grade](/criar-caca-palavras) com nomes da família.

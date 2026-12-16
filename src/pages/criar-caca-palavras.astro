@@ -9,11 +9,11 @@ const description =
   'Criar caça palavras grátis: gerador e criador de caça palavras online. Digite suas palavras, imprima com gabarito ou compartilhe um link.';
 
 const faq = [
-  { q: 'Como criar um caça palavras?', a: 'Digite as palavras (uma por linha ou separadas por vírgula), escolha o tamanho da grade e as direções. A grade é gerada na hora. Clique em “Gerar outra grade” para embaralhar de novo.' },
-  { q: 'O gerador de caça palavras é grátis?', a: 'Sim, totalmente grátis e sem cadastro. Não colocamos marca d’água na folha, só o endereço do site no rodapé.' },
+  { q: 'Como montar a minha grade?', a: 'Digite as palavras (uma por linha ou separadas por vírgula), escolha o tamanho da grade e as direções. A grade é gerada na hora. Clique em “Gerar outra grade” para embaralhar de novo.' },
+  { q: 'O gerador é grátis?', a: 'Sim, totalmente grátis e sem cadastro. Não colocamos marca d’água na folha, só o endereço do site no rodapé.' },
   { q: 'Quantas palavras posso colocar?', a: 'Até 40 palavras. Se alguma não couber, o criador avisa: aumente a grade ou ative mais direções.' },
-  { q: 'Posso usar acentos e palavras compostas?', a: 'Pode. Na lista as palavras aparecem como você escreveu (com acento e espaço); na grade os acentos e espaços são removidos, como em qualquer caça-palavras.' },
-  { q: 'Como compartilhar o caça palavras que criei?', a: 'Clique em “Copiar link para jogar online”. Quem abrir o link joga exatamente a mesma grade no celular ou no computador, sem instalar nada.' },
+  { q: 'Posso usar acentos e palavras compostas?', a: 'Pode. Na lista as palavras aparecem como você escreveu (com acento e espaço); na grade os acentos e espaços são removidos, como em qualquer passatempo de revista.' },
+  { q: 'Como compartilhar o jogo que criei?', a: 'Clique em “Copiar link para jogar online”. Quem abrir o link joga exatamente a mesma grade no celular ou no computador, sem instalar nada.' },
 ];
 import Figure from '../components/Figure.astro';
 ---
@@ -21,11 +21,11 @@ import Figure from '../components/Figure.astro';
   <h1>Criar Caça Palavras</h1>
   <p class="lead">O criador de caça-palavras monta a grade com as suas palavras: para a aula de hoje, um aniversário, a escola dominical ou um evento. Imprima com gabarito ou envie o link para jogarem online.</p>
 
-  <h2 class="sr-only">Gerador de caça palavras</h2>
+  <h2 class="sr-only">Gerador</h2>
   <PuzzleCreator client:load initialSeed={20261216} />
 
   <section class="prose">
-    <h2>Como usar o gerador de caça palavras</h2>
+    <h2>Como usar o gerador</h2>
     <Figure img="criar" caption="Digite as palavras, uma por linha, e a grade é montada na hora." />
     <ol>
       <li><b>Título:</b> aparece no topo da folha (ex.: “Revisão de Ciências — 3º ano”).</li>
@@ -34,15 +34,15 @@ import Figure from '../components/Figure.astro';
       <li><b>Direções:</b> horizontal e vertical para iniciantes; diagonal e de trás para frente para deixar mais difícil.</li>
       <li><b>Imprimir:</b> use “Imprimir” ou “Imprimir com gabarito”. Para PDF, escolha “Salvar como PDF” na janela de impressão.</li>
     </ol>
-    <p>Quer dicas para escolher as palavras e o tamanho certo? Leia o <a href="/blog/como-criar-caca-palavras">passo a passo para criar um caça-palavras</a>.</p>
-    <h2>Ideias para usar seu caça palavras</h2>
+    <p>Quer dicas para escolher as palavras e o tamanho certo? Leia o <a href="/blog/como-criar-caca-palavras">passo a passo completo no blog</a>.</p>
+    <h2>Ideias para usar a sua grade</h2>
     <ul>
       <li>Professores: vocabulário da unidade, nomes dos alunos, revisão antes da prova.</li>
       <li>Festas: chá de bebê, chá de panela, aniversário infantil, casamento.</li>
       <li>Igrejas: personagens e livros da Bíblia para a escola dominical.</li>
       <li>Empresas: integração de novos colaboradores e dinâmicas de grupo.</li>
     </ul>
-    <p>Sem tempo para montar? Veja os <a href="/caca-palavras-para-imprimir">caça-palavras prontos para imprimir</a> ou os <a href="/temas">temas</a>.</p>
+    <p>Sem tempo para montar? Veja os <a href="/caca-palavras-para-imprimir">jogos prontos para imprimir</a> ou os <a href="/temas">temas</a>.</p>
   </section>
 
   <Faq items={faq} />

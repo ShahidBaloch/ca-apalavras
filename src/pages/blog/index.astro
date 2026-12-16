@@ -19,11 +19,24 @@ const description = 'Dicas para jogar caça palavras, ideias de atividades para 
           </div>
           <div>
           <p class="post-meta"><span>{p.data.category}</span> · <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time> · {readingMinutes(p.body ?? '')} min de leitura</p>
-          <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
-          <p>{p.data.description}</p>
+          <h2><a href={`/blog/${p.id}`}>{p.data.cardTitle}</a></h2>
+          <p>{p.data.summary}</p>
           </div>
         </article>
       </li>
     ))}
   </ul>
+
+  <section class="prose">
+    <h2>Sobre o que escrevemos</h2>
+    <p>Os artigos são curtos e práticos, pensados para quem joga por diversão e para quem usa a atividade com crianças, alunos ou familiares.</p>
+    <ul>
+      <li><b>Dicas:</b> técnicas para encontrar as palavras mais rápido, como começar pela primeira letra e procurar letras raras como J, X e Z.</li>
+      <li><b>Educação:</b> como usar as grades na alfabetização, quais palavras escolher em cada série e um calendário de temas para o ano letivo.</li>
+      <li><b>Bem-estar:</b> ideias para jogar com conforto, com letra grande e no nível certo, inclusive para pessoas mais velhas.</li>
+      <li><b>Tutoriais:</b> passo a passo para montar uma grade com as suas palavras e imprimir com gabarito.</li>
+    </ul>
+    <p>Todos os artigos levam a uma página onde dá para praticar na hora: o jogo online, as folhas para imprimir ou o gerador. A ideia é ler em poucos minutos e já colocar a dica em prática, na tela ou no papel.</p>
+    <p>Tem uma sugestão de assunto? Escreva pela página de <a href="/contato">contato</a>. Os pedidos de professores e famílias ajudam a escolher os próximos artigos.</p>
+  </section>
 </Layout>

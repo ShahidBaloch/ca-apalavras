@@ -31,7 +31,7 @@ const initial = staticPuzzle({ pool: grade.sets[0].words, ...spec, key: `${grade
 const others = GRADES.filter((g) => g.slug !== grade.slug);
 
 const faq = [
-  { q: `O caça palavras do ${grade.name} tem gabarito?`, a: 'Sim. Cada folha tem gabarito: clique em “Ver gabarito” para conferir na tela ou em “Imprimir com gabarito” para imprimir as respostas em outra página.' },
+  { q: `As folhas do ${grade.name} têm gabarito?`, a: 'Sim. Cada folha tem gabarito: clique em “Ver gabarito” para conferir na tela ou em “Imprimir com gabarito” para imprimir as respostas em outra página.' },
   { q: `Qual é o nível de dificuldade do ${grade.name}?`, a: `Grade ${grade.size}×${grade.size} com ${grade.count} palavras por folha, ${dirText}.` },
   { q: 'Posso imprimir para toda a turma?', a: 'Pode. As folhas são gratuitas para uso escolar. Imprima uma vez e tire cópias, ou salve em PDF para enviar aos pais.' },
 ];
@@ -41,30 +41,30 @@ import Figure from '../components/Figure.astro';
   <h1>Caça Palavras {titleName} para Imprimir</h1>
   <p class="lead">{grade.intro}</p>
 
-  <h2>Folhas de caça palavras {grade.name} com gabarito</h2>
+  <h2>Folhas do {grade.name} com gabarito</h2>
   <SheetsGrid items={sheets} printAll />
 
   <AdSlot />
 
-  <h2>Caça palavras {grade.name} online</h2>
+  <h2>Versão online para a lousa digital</h2>
   <p class="no-print">Os mesmos temas em versão interativa, para usar na lousa digital ou no tablet.</p>
   <WordSearchGame client:visible initial={initial} themes={themes} theme={grade.sets[0].slug} size={grade.size} count={grade.count} dirs={grade.dirs} big={grade.size <= 10} />
 
   <section class="prose no-print">
     <h2>O que a turma trabalha no {grade.name}</h2>
-    <Figure img={`serie-${grade.slug}`} caption={`Exemplo de caça-palavras do ${grade.name} com grade ${grade.size}×${grade.size}.`} />
+    <Figure img={`serie-${grade.slug}`} caption={`Exemplo de folha do ${grade.name} com grade ${grade.size}×${grade.size}.`} />
     <p><b>Habilidades trabalhadas:</b> {grade.skills.join(' · ')}.</p>
-    <p>Ideias para usar em sala: <a href="/blog/caca-palavras-na-alfabetizacao">caça-palavras na alfabetização, do 1º ao 4º ano</a>.</p>
+    <p>Ideias para usar em sala: <a href="/blog/caca-palavras-na-alfabetizacao">como usar o jogo na alfabetização, do 1º ao 4º ano</a>.</p>
   </section>
 
   <section class="prose">
     <h2>Outras séries</h2>
     <ul class="pill-list">
-      {others.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}
-      <li><a href="/infantil">Caça palavras infantil</a></li>
-      <li><a href="/portugues">Caça palavras de português</a></li>
+      {others.map((g) => <li><a href={`/${g.slug}`}>{g.name}</a></li>)}
+      <li><a href="/infantil">Infantil</a></li>
+      <li><a href="/portugues">Português</a></li>
     </ul>
-    <p>Quer usar o vocabulário da sua aula? <a href="/criar-caca-palavras">Crie um caça-palavras com suas palavras</a>.</p>
+    <p>Quer usar o vocabulário da sua aula? <a href="/criar-caca-palavras">Monte uma folha com as suas palavras</a>.</p>
   </section>
 
   <Faq items={faq} />

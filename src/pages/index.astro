@@ -18,11 +18,11 @@ const themes = [
 const initial = levelPuzzle(MIXED_POOL, 'medio', 'home', 'Todos os temas');
 
 const faq = [
-  { q: 'O caça palavras online é grátis?', a: 'Sim. Todos os jogos, folhas para imprimir e o gerador são 100% grátis e não pedem cadastro, e-mail ou download de aplicativo.' },
-  { q: 'Como jogar caça palavras no celular?', a: 'Arraste o dedo da primeira até a última letra da palavra. Se preferir, toque na primeira letra e depois na última. Use os botões A− e A+ para deixar as letras maiores.' },
+  { q: 'O jogo é grátis?', a: 'Sim. Todos os jogos, folhas para imprimir e o gerador são 100% grátis e não pedem cadastro, e-mail ou download de aplicativo.' },
+  { q: 'Como jogar no celular?', a: 'Arraste o dedo da primeira até a última letra da palavra. Se preferir, toque na primeira letra e depois na última. Use os botões A− e A+ para deixar as letras maiores.' },
   { q: 'Qual a diferença entre os níveis fácil, médio e difícil?', a: 'No fácil a grade é 10×10 e as palavras ficam só na horizontal e vertical. No médio a grade é 12×12 e entram as diagonais. No difícil a grade é 15×15, com 8 direções e palavras de trás para frente.' },
-  { q: 'Posso imprimir o caça palavras?', a: 'Sim. Na página Caça Palavras para Imprimir há folhas prontas em tamanho A4 com gabarito. Você também pode salvar em PDF pela janela de impressão do navegador.' },
-  { q: 'Posso criar um caça palavras com as minhas palavras?', a: 'Pode. No gerador de caça-palavras você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
+  { q: 'Posso imprimir?', a: 'Sim. Na página Caça Palavras para Imprimir há folhas prontas em tamanho A4 com gabarito. Você também pode salvar em PDF pela janela de impressão do navegador.' },
+  { q: 'Posso criar um jogo com as minhas palavras?', a: 'Pode. No gerador você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
 ];
 import Figure from '../components/Figure.astro';
 import { IMAGES } from '../data/images';
@@ -43,7 +43,7 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
     themes={themes}
     theme="todos"
     printHref="/caca-palavras-para-imprimir"
-    printLabel="Prefere papel? Caça palavras para imprimir"
+    printLabel="Prefere papel? Veja as folhas para imprimir"
   />
 
   <AdSlot />
@@ -52,7 +52,7 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
     <h2>Escolha como quer jogar</h2>
     <ul class="card-grid card-grid-3">
       <li><a class="card" href="/caca-palavras-para-imprimir"><b><span aria-hidden="true">🖨 </span>Para imprimir</b><span>Folhas A4 prontas com gabarito, para escola e para casa.</span></a></li>
-      <li><a class="card" href="/criar-caca-palavras"><b><span aria-hidden="true">✏️ </span>Criar caça palavras</b><span>Gerador grátis: digite suas palavras e imprima ou compartilhe.</span></a></li>
+      <li><a class="card" href="/criar-caca-palavras"><b><span aria-hidden="true">✏️ </span>Criar com suas palavras</b><span>Gerador grátis: digite suas palavras e imprima ou compartilhe.</span></a></li>
       <li><a class="card" href="/facil"><b><span aria-hidden="true">🙂 </span>Fácil</b><span>Grade menor, só horizontal e vertical. Ótimo para começar.</span></a></li>
       <li><a class="card" href="/dificil"><b><span aria-hidden="true">🔥 </span>Difícil</b><span>15×15, oito direções e palavras invertidas.</span></a></li>
       <li><a class="card" href="/infantil"><b><span aria-hidden="true">🧸 </span>Infantil</b><span>Animais, frutas, cores e brinquedos com letras grandes.</span></a></li>
@@ -70,13 +70,13 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
       <li>Travou? Use o botão <b>Dica</b> para ver onde começa uma palavra.</li>
       <li>Encontrou todas? Clique em <b>Jogar outro</b> para uma nova grade, ou suba para o próximo nível.</li>
     </ol>
-    <p>Acentos e espaços não aparecem na grade: “Pão de queijo” vira PAODEQUEIJO e “Maçã” vira MACA, como nas revistas de passatempo. Quer achar as palavras mais rápido? Veja <a href="/blog/como-jogar-caca-palavras">como jogar caça-palavras: regras e 10 dicas</a>.</p>
+    <p>Acentos e espaços não aparecem na grade: “Pão de queijo” vira PAODEQUEIJO e “Maçã” vira MACA, como nas revistas de passatempo. Quer achar as palavras mais rápido? Veja <a href="/blog/como-jogar-caca-palavras">as regras e 10 dicas do blog</a>.</p>
 
-    <h2>Caça palavras médio: o equilíbrio ideal</h2>
-    <p>O nível médio, que abre por padrão, usa uma grade de 12×12 com palavras na horizontal, vertical e diagonal. É o ponto certo para quem já passou do fácil, mas ainda não quer as palavras de trás para frente do <a href="/dificil">caça-palavras difícil</a>.</p>
+    <h2>Nível médio: o equilíbrio ideal</h2>
+    <p>O nível médio, que abre por padrão, usa uma grade de 12×12 com palavras na horizontal, vertical e diagonal. É o ponto certo para quem já passou do fácil, mas ainda não quer as palavras de trás para frente do <a href="/dificil">nível difícil</a>.</p>
 
-    <h2>Por que jogar caça palavras faz bem</h2>
-    <p>O caça-palavras exercita a atenção, a memória visual e o vocabulário. É um passatempo tranquilo para qualquer idade: ajuda crianças em fase de alfabetização e é um ótimo exercício mental para adultos e idosos. Partidas curtas de 5 a 10 minutos cabem em qualquer pausa do dia.</p>
+    <h2>Por que esse passatempo faz bem</h2>
+    <p>Procurar palavras exercita a atenção, a memória visual e o vocabulário. É um passatempo tranquilo para qualquer idade: ajuda crianças em fase de alfabetização e é um ótimo exercício mental para adultos e idosos. Partidas curtas de 5 a 10 minutos cabem em qualquer pausa do dia.</p>
   </section>
 
   <section>
@@ -91,7 +91,7 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
         </li>
       ))}
     </ul>
-    <p class="more-links">Veja também <a href="/temas">todos os 20 temas</a>, o <a href="/portugues">caça-palavras de português</a> e o <a href="/ingles">caça-palavras em inglês</a>.</p>
+    <p class="more-links">Veja também <a href="/temas">todos os 20 temas</a>, o <a href="/portugues">jogo de português</a> e o <a href="/ingles">jogo em inglês</a>.</p>
   </section>
 
   <Faq items={faq} />

@@ -6,12 +6,14 @@ image: '/images/blog/caca-palavras-na-alfabetizacao.webp'
 imageAlt: 'Grade de caça-palavras com a palavra ESCOLA destacada e um lápis'
 date: 2026-12-08
 category: 'Educação'
-related: { href: '/1-ano', label: 'Caça palavras 1º ano para imprimir' }
+cardTitle: 'Na alfabetização: como usar em sala do 1º ao 4º ano'
+summary: 'Atividades por série, como escolher as palavras e ideias para depois do jogo.'
+related: { href: '/1-ano', label: 'Folhas do 1º ano para imprimir' }
 ---
 
 O caça-palavras é uma atividade simples de preparar e que as crianças costumam adorar. Bem planejado, ele vai muito além de passar o tempo: ajuda a reconhecer letras, a perceber a sequência de letras de cada palavra e a fixar a ortografia.
 
-## Por que o caça palavras funciona na alfabetização
+## Por que a atividade funciona na alfabetização
 
 Para encontrar uma palavra, a criança precisa **guardar a sequência de letras na memória** e compará-la com o que vê na grade. Esse exercício reforça:
 
@@ -28,16 +30,16 @@ Para encontrar uma palavra, a criança precisa **guardar a sequência de letras 
 </figure>
 
 ### 1º ano: começar pequeno
-Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas horizontal e vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as folhas do [caça-palavras 1º ano](/1-ano).
+Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas horizontal e vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as [folhas do 1º ano](/1-ano).
 
 ### 2º ano: sílabas complexas
-Grade de **10×10** e palavras com **NH, LH, CH** e R ou S entre vogais. É uma boa forma de trabalhar dígrafos. Veja o [caça-palavras 2º ano](/2-ano).
+Grade de **10×10** e palavras com **NH, LH, CH** e R ou S entre vogais. É uma boa forma de trabalhar dígrafos. Veja as [folhas do 2º ano](/2-ano).
 
 ### 3º ano: conteúdo das disciplinas
-Grade de **12×12**, agora com diagonais. Use o vocabulário da unidade: planetas, partes da planta, estados do Brasil. Veja o [caça-palavras 3º ano](/3-ano).
+Grade de **12×12**, agora com diagonais. Use o vocabulário da unidade: planetas, partes da planta, estados do Brasil. Veja as [folhas do 3º ano](/3-ano).
 
 ### 4º ano: desafio
-Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo para revisar antes da prova. Veja o [caça-palavras 4º ano](/4-ano).
+Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo para revisar antes da prova. Veja as [folhas do 4º ano](/4-ano).
 
 ## Antes, durante e depois do jogo
 
@@ -50,7 +52,7 @@ Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo 
 
 **Durante:** peça que circulem cada palavra com uma cor diferente. Quem terminar pode ajudar um colega, sem dizer onde está a palavra, só dando pistas (“está na linha de cima”).
 
-**Depois:** o caça-palavras vira ponto de partida para outras atividades:
+**Depois:** a grade vira ponto de partida para outras atividades:
 
 - separar as palavras em sílabas;
 - colocar em ordem alfabética;
@@ -60,6 +62,6 @@ Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo 
 
 ## Faça um com as palavras da sua aula
 
-Com o [gerador de caça-palavras](/criar-caca-palavras) você digita as palavras da unidade, escolhe o tamanho da grade e imprime com gabarito em menos de um minuto. Também dá para compartilhar um link e projetar na lousa digital para a turma resolver junta.
+Com o [gerador](/criar-caca-palavras) você digita as palavras da unidade, escolhe o tamanho da grade e imprime com gabarito em menos de um minuto. Também dá para compartilhar um link e projetar na lousa digital para a turma resolver junta.
 
-Para conteúdos de língua portuguesa, há folhas prontas de substantivos, verbos, adjetivos e palavras com Ç na página de [caça-palavras de português](/portugues).
+Para conteúdos de língua portuguesa, há folhas prontas de substantivos, verbos, adjetivos e palavras com Ç na página de [atividades de português](/portugues).
