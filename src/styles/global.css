@@ -514,6 +514,8 @@ a.card:hover {
 
 .ws-side-title {
   font-size: 1.05rem;
+  font-weight: 700;
+  color: #13294b;
   margin: 0 0 8px;
 }
 .ws-words {
@@ -548,6 +550,9 @@ a.card:hover {
   margin-top: 12px;
   font-weight: 600;
 }
+.ws-print {
+  display: none;
+}
 .ws-help {
   font-size: 0.88rem;
   color: var(--muted);
@@ -574,9 +579,15 @@ a.card:hover {
     overflow: hidden;
   }
   .ws {
-    padding: 8px;
-    margin-left: -4px;
-    margin-right: -4px;
+    padding: 6px;
+    margin-left: -10px;
+    margin-right: -10px;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  .ws-cell {
+    font-size: calc(100cqw / var(--n) * 0.62 * var(--fs, 1));
   }
   .ws-toolbar {
     gap: 6px;
@@ -633,13 +644,16 @@ a.card:hover {
 .sheet-wrap {
   display: flex;
   flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 16px;
   box-shadow: var(--shadow);
 }
-.sheet-head h3 {
+.sheet-head h3,
+.sheet-head .sheet-title {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -815,6 +829,35 @@ a.card:hover {
   padding: 16px 18px;
   box-shadow: var(--shadow);
 }
+.post-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.fig {
+  margin: 4px 0 20px;
+}
+.fig img,
+.post-thumb img,
+.post-cover,
+.card-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.post-cover {
+  margin: 16px 0 4px;
+}
+.card-img img {
+  margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+  .post-card {
+    grid-template-columns: 1fr;
+  }
+}
 .post-card h2 {
   font-size: 1.25rem;
   margin: 4px 0 6px;
@@ -890,6 +933,7 @@ a.card:hover {
 @media print {
   .sheet-wrap {
     display: block;
+    content-visibility: visible;
   }
   body {
     background: #fff;
@@ -900,8 +944,22 @@ a.card:hover {
   .crumbs,
   .no-print,
   .ad-slot,
-  .ws,
+  .ws > :not(.ws-print),
   .skip {
+    display: none !important;
+  }
+  .ws {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ws-print {
+    display: block;
+  }
+  body.print-sheets .ws,
+  body.print-game .sheets,
+  body.print-game main > .sheet-wrap {
     display: none !important;
   }
   main.wrap {
@@ -922,7 +980,8 @@ a.card:hover {
     break-after: page;
     break-inside: avoid;
   }
-  .sheet-head h3 {
+  .sheet-head h3,
+.sheet-head .sheet-title {
     font-size: 18pt;
   }
   .sheet-name {
@@ -970,4 +1029,35 @@ a.card:hover {
   .creator {
     display: block;
   }
+}
+
+/* Page illustrations: full width on phones, beside the text on wide screens. */
+.prose {
+  display: flow-root;
+}
+.fig figcaption {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+@media (min-width: 801px) {
+  .prose .fig {
+    float: right;
+    width: 420px;
+    margin: 6px 0 16px 24px;
+  }
+}
+.prose figure.post-fig {
+  margin: 20px 0;
+}
+.prose figure.post-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.prose figure.post-fig figcaption {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
 }

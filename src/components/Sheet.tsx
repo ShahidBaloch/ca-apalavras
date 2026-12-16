@@ -11,7 +11,7 @@ interface Props {
   footer?: string;
 }
 
-function Grid({ puzzle, answers, lowercase }: { puzzle: Puzzle; answers?: Set<string>; lowercase?: boolean }) {
+export function Grid({ puzzle, answers, lowercase }: { puzzle: Puzzle; answers?: Set<string>; lowercase?: boolean }) {
   return (
     <div class="pgrid-wrap">
       <div
@@ -30,7 +30,7 @@ function Grid({ puzzle, answers, lowercase }: { puzzle: Puzzle; answers?: Set<st
   );
 }
 
-function Words({ puzzle, lowercase }: { puzzle: Puzzle; lowercase?: boolean }) {
+export function Words({ puzzle, lowercase }: { puzzle: Puzzle; lowercase?: boolean }) {
   return (
     <ul class="pwords">
       {puzzle.placements.map((p) => (

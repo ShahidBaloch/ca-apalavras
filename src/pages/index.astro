@@ -24,6 +24,7 @@ const faq = [
   { q: 'Posso imprimir o caça palavras?', a: 'Sim. Na página Caça Palavras para Imprimir há folhas prontas em tamanho A4 com gabarito. Você também pode salvar em PDF pela janela de impressão do navegador.' },
   { q: 'Posso criar um caça palavras com as minhas palavras?', a: 'Pode. No gerador de caça palavras você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} jsonLd={[websiteSchema(), gameSchema('Caça Palavras Online', description, '/')]}>
   <h1>Caça Palavras Online Grátis</h1>
@@ -56,6 +57,7 @@ const faq = [
 
   <section class="prose">
     <h2>Como jogar caça palavras</h2>
+    <Figure img="home" caption="Arraste o dedo ou o mouse sobre as letras para marcar cada palavra." />
     <ol>
       <li>Veja a lista de palavras ao lado (ou abaixo, no celular).</li>
       <li>Procure cada palavra na grade de letras. Elas podem estar na horizontal, vertical ou diagonal, dependendo do nível.</li>

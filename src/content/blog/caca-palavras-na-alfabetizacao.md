@@ -2,6 +2,8 @@
 title: 'Caça palavras na alfabetização: como usar em sala de aula do 1º ao 4º ano'
 seoTitle: 'Caça Palavras na Alfabetização: Como Usar do 1º ao 4º Ano'
 description: 'Como usar o caça palavras na alfabetização e nos anos iniciais: atividades por série, como escolher as palavras e ideias para depois do jogo.'
+image: '/images/blog/caca-palavras-na-alfabetizacao.webp'
+imageAlt: 'Grade de caça palavras com a palavra ESCOLA destacada e um lápis'
 date: 2026-12-08
 category: 'Educação'
 related: { href: '/1-ano', label: 'Caça palavras 1º ano para imprimir' }
@@ -20,6 +22,11 @@ Para encontrar uma palavra, a criança precisa **guardar a sequência de letras 
 
 ## Como adaptar para cada série
 
+<figure class="post-fig">
+  <img src="/images/blog/blog-grades-por-serie.webp" srcset="/images/blog/blog-grades-por-serie-480.webp 480w, /images/blog/blog-grades-por-serie.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Quatro grades de caça palavras lado a lado: 8×8 no 1º ano, 10×10 no 2º, 12×12 no 3º e 14×14 no 4º ano" loading="lazy" decoding="async" />
+  <figcaption>Uma grade que cresce junto com a turma: de 8×8 a 14×14.</figcaption>
+</figure>
+
 ### 1º ano: começar pequeno
 Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas horizontal e vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as folhas do [caça palavras 1º ano](/1-ano).
 
@@ -33,6 +40,11 @@ Grade de **12×12**, agora com diagonais. Use o vocabulário da unidade: planeta
 Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo para revisar antes da prova. Veja o [caça palavras 4º ano](/4-ano).
 
 ## Antes, durante e depois do jogo
+
+<figure class="post-fig">
+  <img src="/images/blog/blog-silabas.webp" srcset="/images/blog/blog-silabas-480.webp 480w, /images/blog/blog-silabas.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Caça palavras com palavras de duas sílabas e as mesmas palavras separadas em sílabas: BO-LA, CA-SA, PA-TO, SA-PO, DA-DO e GA-TO" loading="lazy" decoding="async" />
+  <figcaption>Depois de achar as palavras, a turma separa as sílabas.</figcaption>
+</figure>
 
 **Antes:** leia a lista de palavras com a turma. Pergunte o que cada palavra significa.
 

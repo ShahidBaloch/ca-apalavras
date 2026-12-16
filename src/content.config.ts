@@ -9,6 +9,9 @@ const blog = defineCollection({
     /** Shorter <title> for search results (≤ 62 chars). */
     seoTitle: z.string().max(62).optional(),
     description: z.string(),
+    /** Cover in public/images/blog (WebP, 1200×630, with a -480 version). */
+    image: z.string(),
+    imageAlt: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     category: z.string(),

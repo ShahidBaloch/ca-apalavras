@@ -27,6 +27,7 @@ const faq = [
   { q: 'Tem como pedir ajuda?', a: 'Sim, o botão Dica pisca a primeira letra de uma palavra que falta. O cronômetro continua contando, então use com moderação se quiser bater seu recorde.' },
   { q: 'Existe uma versão ainda mais difícil?', a: 'Sim: nas folhas para imprimir do nível difícil há grades 18×18 com 20 palavras.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Difícil', href: '/dificil' }]} jsonLd={[gameSchema('Caça Palavras Difícil', description, '/dificil')]}>
   <h1>Caça Palavras Difícil</h1>
@@ -38,6 +39,7 @@ const faq = [
 
   <section class="prose">
     <h2>Estratégias para o nível difícil</h2>
+    <Figure img="dificil" caption="No difícil as palavras podem estar nas 8 direções, até invertidas." />
     <ul>
       <li>Procure as letras menos comuns primeiro: Z, X, J, Q e K aparecem pouco.</li>
       <li>Comece pelas palavras mais longas, que têm menos lugares possíveis.</li>

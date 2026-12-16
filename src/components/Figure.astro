@@ -1,0 +1,27 @@
+---
+// Page illustration from scripts/make-images.ts (WebP, 960×504 with a 480px version).
+import { IMAGES } from '../data/images';
+
+interface Props {
+  img: string;
+  caption?: string;
+  /** Load right away (only for an image near the top of the page). */
+  eager?: boolean;
+}
+const { img, caption, eager = false } = Astro.props;
+const i = IMAGES[img];
+if (!i) throw new Error(`Imagem desconhecida: ${img}`);
+---
+<figure class="fig no-print">
+  <img
+    src={i.src}
+    srcset={`${i.small} 480w, ${i.src} 960w`}
+    sizes="(max-width: 800px) 100vw, 420px"
+    width="960"
+    height="504"
+    alt={i.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

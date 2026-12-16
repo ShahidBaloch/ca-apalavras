@@ -2,6 +2,8 @@
 title: 'Como jogar caça palavras: regras e 10 dicas para encontrar as palavras mais rápido'
 seoTitle: 'Como Jogar Caça Palavras: Regras e 10 Dicas'
 description: 'Aprenda as regras do caça palavras e 10 técnicas simples para achar as palavras mais rápido, do nível fácil ao difícil.'
+image: '/images/blog/como-jogar-caca-palavras.webp'
+imageAlt: 'Grade de caça palavras com a palavra DICAS destacada e uma lupa'
 date: 2026-12-10
 category: 'Dicas'
 related: { href: '/', label: 'Jogar caça palavras online' }
@@ -10,6 +12,11 @@ related: { href: '/', label: 'Jogar caça palavras online' }
 O caça palavras é um dos passatempos mais populares do Brasil. As regras são simples, mas algumas técnicas fazem muita diferença na hora de encontrar as palavras, principalmente nos níveis mais difíceis.
 
 ## As regras do caça palavras
+
+<figure class="post-fig">
+  <img src="/images/blog/blog-direcoes.webp" srcset="/images/blog/blog-direcoes-480.webp 480w, /images/blog/blog-direcoes.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Diagrama com as 8 direções em que as palavras podem aparecer: direita, esquerda, cima, baixo e as quatro diagonais" loading="lazy" decoding="async" />
+  <figcaption>As palavras podem estar em até 8 direções, dependendo do nível.</figcaption>
+</figure>
 
 1. Você recebe uma **grade de letras** e uma **lista de palavras**.
 2. Cada palavra da lista está escondida na grade, escrita em linha reta.
@@ -20,6 +27,11 @@ O caça palavras é um dos passatempos mais populares do Brasil. As regras são 
 No papel, você circula ou risca cada palavra encontrada. No [caça palavras online](/), basta arrastar o dedo ou o mouse da primeira até a última letra.
 
 ## 10 dicas para encontrar as palavras mais rápido
+
+<figure class="post-fig">
+  <img src="/images/blog/blog-primeira-letra.webp" srcset="/images/blog/blog-primeira-letra-480.webp 480w, /images/blog/blog-primeira-letra.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Grade de caça palavras com todas as letras J circuladas em vermelho e a palavra JABUTICABA encontrada a partir de uma delas" loading="lazy" decoding="async" />
+  <figcaption>Ache todas as ocorrências da primeira letra e confira as vizinhas.</figcaption>
+</figure>
 
 ### 1. Comece pelas palavras mais longas
 Palavras longas têm menos lugares possíveis na grade. Ache-as primeiro e a grade fica mais “limpa” para as curtas.
@@ -50,6 +62,11 @@ Se a vista cansar, olhe para longe por alguns segundos. Voltar com os olhos desc
 
 ### 10. Suba de nível aos poucos
 Comece pelo [caça palavras fácil](/facil), passe para o médio e só depois encare o [caça palavras difícil](/dificil). A evolução é rápida.
+
+<figure class="post-fig">
+  <img src="/images/blog/blog-facil-dificil.webp" srcset="/images/blog/blog-facil-dificil-480.webp 480w, /images/blog/blog-facil-dificil.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Comparação entre um caça palavras fácil 8×8 e um difícil 14×14 com palavras em todas as direções" loading="lazy" decoding="async" />
+  <figcaption>Grade maior e mais direções deixam o jogo bem mais difícil.</figcaption>
+</figure>
 
 ## Prefere papel?
 

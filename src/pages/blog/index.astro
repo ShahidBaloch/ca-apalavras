@@ -11,12 +11,17 @@ const description = 'Dicas para jogar caça palavras, ideias de atividades para 
   <h1>Blog do Caça Palavras</h1>
   <p class="lead">Dicas para jogar melhor, atividades para professores e ideias para cada época do ano.</p>
   <ul class="post-list">
-    {posts.map((p) => (
+    {posts.map((p, i) => (
       <li>
         <article class="post-card">
+          <div class="post-thumb">
+            <img src={p.data.image.replace('.webp', '-480.webp')} width="480" height="252" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          </div>
+          <div>
           <p class="post-meta"><span>{p.data.category}</span> · <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time> · {readingMinutes(p.body ?? '')} min de leitura</p>
           <h2><a href={`/blog/${p.id}`}>{p.data.title}</a></h2>
           <p>{p.data.description}</p>
+          </div>
         </article>
       </li>
     ))}

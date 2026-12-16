@@ -29,20 +29,22 @@ const faq = [
   { q: `Qual o nível de dificuldade para o ${grade.name}?`, a: `Grade ${grade.size}×${grade.size}, ${grade.count} palavras por folha, nas direções: ${dirText}.` },
   { q: 'Posso imprimir para toda a turma?', a: 'Pode. As folhas são gratuitas para uso escolar. Imprima uma vez e tire cópias, ou salve em PDF para enviar aos pais.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={grade.title} description={grade.description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }, { name: grade.name, href: `/${grade.slug}` }]} jsonLd={[gameSchema(`Caça Palavras ${grade.name}`, grade.description, `/${grade.slug}`)]}>
-  <h1>Caça Palavras {grade.name}</h1>
+  <h1>Caça Palavras {grade.name} para Imprimir</h1>
   <p class="lead">{grade.intro}</p>
   <section class="prose no-print">
+    <Figure img={`serie-${grade.slug}`} caption={`Exemplo de caça palavras do ${grade.name} com grade ${grade.size}×${grade.size}.`} />
     <p><b>Habilidades trabalhadas:</b> {grade.skills.join(' · ')}.</p>
   </section>
 
-  <h2>Folhas para imprimir · {grade.name}</h2>
+  <h2>Folhas de caça palavras {grade.name} com gabarito</h2>
   <SheetsGrid items={sheets} printAll />
 
   <AdSlot />
 
-  <h2>Jogar online</h2>
+  <h2>Caça palavras {grade.name} online</h2>
   <p class="no-print">Os mesmos temas em versão interativa, para usar na lousa digital ou no tablet.</p>
   <WordSearchGame client:visible initial={initial} themes={themes} theme={grade.sets[0].slug} size={grade.size} count={grade.count} dirs={grade.dirs} big={grade.size <= 10} />
 

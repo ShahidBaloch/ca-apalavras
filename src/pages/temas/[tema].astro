@@ -35,6 +35,7 @@ const faq = [
   { q: 'Dá para imprimir?', a: 'Sim. Há três folhas prontas (fácil, médio e difícil), todas com gabarito. Para PDF, escolha “Salvar como PDF” na janela de impressão.' },
   ...(theme.season ? [{ q: 'Qual a melhor época para usar este tema?', a: `A época ideal é ${theme.season.toLowerCase()}. Escolas costumam preparar as atividades algumas semanas antes da data.` }] : []),
 ];
+import Figure from '../../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(label, description, path)]}>
   <h1>{label}</h1>
@@ -49,7 +50,8 @@ const faq = [
   <SheetsGrid items={sheets} printAll />
 
   <section class="prose">
-    <h2>Palavras deste tema</h2>
+    <h2>Lista de palavras: {theme.name}</h2>
+    <Figure img={`tema-${theme.slug}`} caption={`${label}: exemplo já resolvido, com as palavras marcadas.`} />
     <p>{theme.words.join(', ')}.</p>
     <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador de caça palavras</a>.</p>
   </section>

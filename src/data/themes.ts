@@ -208,7 +208,7 @@ export const GROUP_LABEL: Record<ThemeGroup, string> = {
   geral: 'Temas gerais',
   infantil: 'Temas infantis',
   sazonal: 'Datas comemorativas',
-  religioso: 'Religioso',
+  religioso: 'Temas religiosos',
 };
 
 /** Mixed pool for the homepage "Todos os temas" option. */

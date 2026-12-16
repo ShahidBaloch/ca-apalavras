@@ -2,6 +2,8 @@
 title: 'Caça palavras para idosos: por que é um bom passatempo e como deixar mais confortável'
 seoTitle: 'Caça Palavras para Idosos: Por Que Jogar e Como Facilitar'
 description: 'Por que o caça palavras é um passatempo popular entre idosos e dicas práticas de letra grande, nível e rotina para jogar com conforto.'
+image: '/images/blog/caca-palavras-para-idosos.webp'
+imageAlt: 'Grade de caça palavras com letras grandes, a palavra MENTE destacada e um par de óculos'
 date: 2026-12-05
 category: 'Bem-estar'
 related: { href: '/facil', label: 'Caça palavras fácil com letras grandes' }
@@ -21,6 +23,11 @@ Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com 
 
 ## Como deixar o jogo mais confortável
 
+<figure class="post-fig">
+  <img src="/images/blog/blog-letra-grande.webp" srcset="/images/blog/blog-letra-grande-480.webp 480w, /images/blog/blog-letra-grande.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="A mesma grade de caça palavras com letra pequena e com letra grande em negrito, mostrando como a letra grande facilita a leitura" loading="lazy" decoding="async" />
+  <figcaption>Letra grande e em negrito cansa bem menos a vista.</figcaption>
+</figure>
+
 ### Letras grandes
 No [caça palavras online](/), use o botão **A+** para aumentar as letras. O site lembra o tamanho escolhido na próxima visita. No papel, imprima as folhas do nível fácil, que têm grade menor e letras maiores.
 
@@ -35,6 +42,11 @@ No tablet, a grade fica maior. Para marcar uma palavra, arraste o dedo ou toque 
 
 ### Papel e lápis
 Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de [caça palavras para imprimir](/caca-palavras-para-imprimir) e monte um caderninho.
+
+<figure class="post-fig">
+  <img src="/images/blog/blog-folha-letra-grande.webp" srcset="/images/blog/blog-folha-letra-grande-480.webp 480w, /images/blog/blog-folha-letra-grande.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Folha A4 de caça palavras com grade 8×8 e letras grandes, pronta para imprimir" loading="lazy" decoding="async" />
+  <figcaption>Grade 8×8 impressa em A4: letras grandes de verdade.</figcaption>
+</figure>
 
 ## Temas que agradam
 

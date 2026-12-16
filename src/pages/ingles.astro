@@ -27,12 +27,13 @@ const faq = [
   { q: 'Para qual nível de inglês?', a: 'Iniciante (beginner). O vocabulário é o das primeiras unidades dos livros didáticos: cores, números, animais, família, frutas, escola e dias da semana.' },
   { q: 'Como se diz caça palavras em inglês?', a: '“Word search” ou “word find”.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Inglês', href: '/ingles' }]} jsonLd={[gameSchema('Caça Palavras em Inglês', description, '/ingles')]}>
   <h1>Caça Palavras em Inglês</h1>
   <p class="lead">Vocabulário básico de inglês com tradução ao lado de cada palavra. Ótimo para aulas, cursinhos e para estudar em casa.</p>
 
-  <h2>Jogar online</h2>
+  <h2>Jogar caça palavras em inglês online</h2>
   <WordSearchGame client:load initial={initial} themes={themes} theme={INGLES_SETS[0].slug} size={spec.size} count={spec.count} dirs={spec.dirs} printHref="#imprimir" printLabel="Folhas em inglês para imprimir" />
 
   <AdSlot />
@@ -42,6 +43,7 @@ const faq = [
 
   <section class="prose">
     <h2>Como aproveitar o caça palavras para aprender inglês</h2>
+    <Figure img="ingles" caption="Cada palavra em inglês aparece com a tradução ao lado." />
     <ul>
       <li>Leia cada palavra em voz alta antes de procurar, para treinar a pronúncia.</li>
       <li>Cubra a tradução e tente lembrar o significado.</li>

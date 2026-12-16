@@ -24,17 +24,28 @@ const schema = {
   dateModified: (d.updated ?? d.date).toISOString(),
   inLanguage: 'pt-BR',
   mainEntityOfPage: SITE.url + path,
-  image: SITE.url + '/og.png',
+  image: SITE.url + d.image,
   author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
   publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/og.png' } },
 };
 ---
-<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: crumb, href: path }]} jsonLd={[schema]}>
+<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" ogImage={d.image} breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: crumb, href: path }]} jsonLd={[schema]}>
   <article class="prose post">
     <header>
       <p class="post-meta"><span>{d.category}</span> · <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time> · {readingMinutes(post.body ?? '')} min de leitura</p>
       <h1>{d.title}</h1>
       <p class="lead">{d.description}</p>
+      <img
+        class="post-cover"
+        src={d.image}
+        srcset={`${d.image.replace('.webp', '-480.webp')} 480w, ${d.image} 1200w`}
+        sizes="(max-width: 820px) 100vw, 780px"
+        width="1200"
+        height="630"
+        alt={d.imageAlt}
+        fetchpriority="high"
+        decoding="async"
+      />
     </header>
     <Content />
     {d.related && (
@@ -49,7 +60,12 @@ const schema = {
     <h2 id="mais-artigos">Leia também</h2>
     <ul class="card-grid">
       {others.map((p) => (
-        <li><a class="card" href={`/blog/${p.id}`}><b>{p.data.title}</b><span>{p.data.category}</span></a></li>
+        <li>
+          <a class="card card-img" href={`/blog/${p.id}`}>
+            <img src={p.data.image.replace('.webp', '-480.webp')} width="480" height="252" alt="" loading="lazy" decoding="async" />
+            <b>{p.data.title}</b><span>{p.data.category}</span>
+          </a>
+        </li>
       ))}
     </ul>
   </nav>

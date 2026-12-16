@@ -27,6 +27,7 @@ const faq = [
   { q: 'Os acentos aparecem na grade?', a: 'Não. Na grade as letras ficam sem acento e sem cedilha, como em todo caça palavras. Na lista as palavras aparecem com a grafia correta, o que ajuda a fixar a ortografia.' },
   { q: 'Para qual série servem estas folhas?', a: 'Do 2º ao 5º ano, principalmente. Para turmas em alfabetização, veja as folhas do 1º ano.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Português', href: '/portugues' }]} jsonLd={[gameSchema('Caça Palavras de Português', description, '/portugues')]}>
   <h1>Caça Palavras de Português</h1>
@@ -37,11 +38,12 @@ const faq = [
 
   <AdSlot />
 
-  <h2>Jogar online</h2>
+  <h2>Caça palavras de português online</h2>
   <WordSearchGame client:visible initial={initial} themes={themes} theme={PORTUGUES_SETS[0].slug} size={spec.size} count={spec.count} dirs={spec.dirs} />
 
   <section class="prose">
     <h2>Sugestões de atividade</h2>
+    <Figure img="portugues" caption="Exemplo com substantivos, um dos temas de português." />
     <ul>
       <li><b>Substantivos:</b> separe em comuns e próprios, concretos e abstratos.</li>
       <li><b>Verbos:</b> conjugue cada verbo encontrado no presente e no passado.</li>

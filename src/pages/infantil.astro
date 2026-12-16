@@ -28,6 +28,7 @@ const faq = [
   { q: 'Caça palavras ajuda na alfabetização?', a: 'Ajuda. A criança precisa reconhecer a sequência de letras de cada palavra, o que reforça a consciência fonológica, a ortografia e a atenção.' },
   { q: 'O jogo funciona no tablet?', a: 'Sim. A criança arrasta o dedo sobre a palavra ou toca na primeira e na última letra. Não há anúncios em pop-up nem cadastro.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Infantil', href: '/infantil' }]} jsonLd={[gameSchema('Caça Palavras Infantil', description, '/infantil')]}>
   <h1>Caça Palavras Infantil</h1>
@@ -42,6 +43,7 @@ const faq = [
 
   <section class="prose">
     <h2>Caça palavras por série</h2>
+    <Figure img="infantil" caption="Grade 8×8 com animais: o tamanho certo para quem está aprendendo a ler." />
     <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa:</p>
     <ul class="pill-list">
       {GRADES.map((g) => <li><a href={`/${g.slug}`}>Caça palavras {g.name}</a></li>)}

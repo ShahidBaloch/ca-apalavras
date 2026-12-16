@@ -15,6 +15,7 @@ const faq = [
   { q: 'Posso usar acentos e palavras compostas?', a: 'Pode. Na lista as palavras aparecem como você escreveu (com acento e espaço); na grade os acentos e espaços são removidos, como em qualquer caça palavras.' },
   { q: 'Como compartilhar o caça palavras que criei?', a: 'Clique em “Copiar link para jogar online”. Quem abrir o link joga exatamente a mesma grade no celular ou no computador, sem instalar nada.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
   <h1>Criar Caça Palavras</h1>
@@ -25,6 +26,7 @@ const faq = [
 
   <section class="prose">
     <h2>Como usar o gerador de caça palavras</h2>
+    <Figure img="criar" caption="Digite as palavras, uma por linha, e a grade é montada na hora." />
     <ol>
       <li><b>Título:</b> aparece no topo da folha (ex.: “Revisão de Ciências — 3º ano”).</li>
       <li><b>Palavras:</b> cole a sua lista. Palavras repetidas são ignoradas.</li>

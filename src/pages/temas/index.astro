@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { THEMES, GROUP_LABEL, type ThemeGroup } from '../../data/themes';
+import { IMAGES } from '../../data/images';
+import Figure from '../../components/Figure.astro';
 
 const title = 'Caça Palavras por Tema: Natal, Festa Junina, Animais e Mais';
 const description =
@@ -16,7 +18,8 @@ const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
       <ul class="card-grid">
         {THEMES.filter((t) => t.group === g).map((t) => (
           <li>
-            <a class="card" href={`/temas/${t.slug}`}>
+            <a class="card card-img" href={`/temas/${t.slug}`}>
+              <img src={IMAGES[`tema-${t.slug}`].small} width="480" height="252" alt="" loading="lazy" decoding="async" />
               <b>{t.name}</b>
               <span>{t.season ? `${t.season} · ` : ''}{t.blurb}</span>
             </a>
@@ -27,6 +30,7 @@ const groups: ThemeGroup[] = ['sazonal', 'infantil', 'geral', 'religioso'];
   ))}
   <section class="prose">
     <h2>Não achou o seu tema?</h2>
+    <Figure img="temas" caption="Natal, Festa Junina, Animais e Frutas: alguns dos 20 temas do site." />
     <p><a href="/criar-caca-palavras">Crie um caça palavras com as suas palavras</a> em menos de um minuto.</p>
   </section>
 </Layout>

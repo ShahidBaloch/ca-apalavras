@@ -7,6 +7,7 @@ import {
   type LevelKey,
   type Puzzle,
 } from '../lib/puzzle';
+import { Grid, Words } from './Sheet';
 
 export interface ThemeOption {
   slug: string;
@@ -94,6 +95,7 @@ export default function WordSearchGame(props: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [scale, setScale] = useState(props.big ? 1.15 : 1);
   const [announce, setAnnounce] = useState('');
+  const [doneHidden, setDoneHidden] = useState(false);
   const [cursor, setCursorState] = useState<Cell | null>(null);
   // Ref mirrors the cursor so fast key repeats always start from the latest cell.
   const cursorRef = useRef<Cell | null>(null);
@@ -165,6 +167,7 @@ export default function WordSearchGame(props: Props) {
     setAnchor(null);
     setHover(null);
     setHint(null);
+    setDoneHidden(false);
     setCursor(null);
     setElapsed(0);
     drag.current = { active: false, moved: false, anchor: null, tapMode: false };
@@ -277,6 +280,16 @@ export default function WordSearchGame(props: Props) {
       setHover(null);
       setAnnounce('Seleção cancelada.');
     }
+  }
+
+  function printGame() {
+    document.body.classList.add('print-game');
+    const cleanup = () => {
+      document.body.classList.remove('print-game');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
   }
 
   function showHint() {
@@ -405,7 +418,7 @@ export default function WordSearchGame(props: Props) {
               }),
             )}
           </div>
-          {done && (
+          {done && !doneHidden && (
             <div class="ws-done" role="status">
               <p class="ws-done-title">Parabéns! 🎉</p>
               <p>
@@ -413,6 +426,9 @@ export default function WordSearchGame(props: Props) {
               </p>
               <button type="button" class="btn btn-primary" onClick={() => newGame()}>
                 Jogar outro
+              </button>
+              <button type="button" class="btn" onClick={() => setDoneHidden(true)}>
+                Ver a grade
               </button>
               {levels.length > 1 && level !== 'dificil' && (
                 <button
@@ -441,8 +457,10 @@ export default function WordSearchGame(props: Props) {
         </div>
 
         <aside class="ws-side" aria-label="Lista de palavras e controles">
-          <h2 class="ws-side-title">{puzzle.title ? `Palavras · ${puzzle.title}` : 'Palavras'}</h2>
-          <ul class="ws-words">
+          <p class="ws-side-title" id={`ws-words-${puzzle.seed}`}>
+            {puzzle.title ? `Palavras · ${puzzle.title}` : 'Palavras'}
+          </p>
+          <ul class="ws-words" aria-labelledby={`ws-words-${puzzle.seed}`}>
             {puzzle.placements.map((p) => (
               <li class={foundSet.has(p.word) ? 'found' : ''}>
                 {p.display}
@@ -457,6 +475,9 @@ export default function WordSearchGame(props: Props) {
             </button>
             <button type="button" class="btn" onClick={showHint} disabled={done}>
               Dica
+            </button>
+            <button type="button" class="btn" onClick={printGame}>
+              <span aria-hidden="true">🖨 </span>Imprimir
             </button>
             <span class="ws-font" role="group" aria-label="Tamanho das letras">
               <button type="button" class="btn" onClick={() => changeScale(-0.1)} aria-label="Diminuir letras">
@@ -478,6 +499,15 @@ export default function WordSearchGame(props: Props) {
       <p class="sr-only" aria-live="polite">
         {announce}
       </p>
+      <div class="ws-print print-sheet" aria-hidden="true">
+        <header class="sheet-head">
+          <p class="sheet-title">{puzzle.title ? `Caça Palavras: ${puzzle.title}` : 'Caça Palavras'}</p>
+          <p class="sheet-name">Nome: ______________________ Data: ___/___/____</p>
+        </header>
+        <Grid puzzle={puzzle} />
+        <Words puzzle={puzzle} />
+        <p class="sheet-foot">cacapalavrasonline.com</p>
+      </div>
       <p class="ws-help">
         Arraste o dedo ou o mouse da primeira à última letra. Também funciona tocando na primeira e depois na última letra, ou pelo teclado com as setas e Enter.
       </p>

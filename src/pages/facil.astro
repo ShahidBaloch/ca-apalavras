@@ -24,6 +24,7 @@ const faq = [
   { q: 'As palavras ficam em quais direções?', a: 'Somente na horizontal (da esquerda para a direita) e na vertical (de cima para baixo). Sem diagonais e sem palavras invertidas.' },
   { q: 'Posso aumentar as letras?', a: 'Sim. Use o botão A+ ao lado do jogo. O tamanho escolhido fica salvo para a próxima visita.' },
 ];
+import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Fácil', href: '/facil' }]} jsonLd={[gameSchema('Caça Palavras Fácil', description, '/facil')]}>
   <h1>Caça Palavras Fácil</h1>
@@ -38,6 +39,7 @@ const faq = [
 
   <section class="prose">
     <h2>Quando estiver pronto, suba de nível</h2>
+    <Figure img="facil" caption="No nível fácil as palavras ficam só na horizontal e na vertical." />
     <p>Achou fácil demais? Experimente o <a href="/">nível médio</a> (com diagonais) ou o <a href="/dificil">caça palavras difícil</a>. Para crianças pequenas, veja também o <a href="/infantil">caça palavras infantil</a> e as folhas do <a href="/1-ano">1º ano</a>.</p>
   </section>
 

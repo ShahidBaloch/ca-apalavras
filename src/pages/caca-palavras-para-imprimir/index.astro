@@ -32,6 +32,7 @@ const faq = [
   { q: 'Posso usar as folhas em sala de aula?', a: 'Pode, à vontade. As folhas são gratuitas para uso em escolas, aulas particulares, igrejas, eventos e em casa.' },
   { q: 'Quero um caça palavras com as minhas palavras. É possível?', a: 'Sim, use o gerador de caça palavras: digite as palavras, escolha o tamanho da grade e imprima com gabarito.' },
 ];
+import Figure from '../../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Para imprimir', href: '/caca-palavras-para-imprimir' }]}>
   <h1>Caça Palavras para Imprimir</h1>
@@ -75,6 +76,7 @@ const faq = [
 
   <section class="prose">
     <h2>Caça palavras com gabarito</h2>
+    <Figure img="imprimir" caption="Cada folha sai em uma página A4, com nome, data e lista de palavras." />
     <p>Todas as folhas têm gabarito com as palavras destacadas. Professores podem imprimir o jogo para a turma e guardar a folha de respostas para a correção; em casa, as crianças conferem sozinhas.</p>
     <h2>Caça palavras para imprimir em PDF</h2>
     <p>Para guardar no computador ou mandar pelo WhatsApp, clique em <b>Imprimir</b> e escolha <b>Salvar como PDF</b>. A folha sai no tamanho A4, pronta para imprimir depois em qualquer impressora.</p>

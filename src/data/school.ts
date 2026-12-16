@@ -28,7 +28,7 @@ const ALL: DirOptions = { horizontal: true, vertical: true, diagonal: true, reve
 export const GRADES: Grade[] = [
   {
     slug: '1-ano',
-    name: '1º ano',
+    name: '1º Ano',
     size: 8,
     count: 6,
     dirs: HV,
@@ -49,7 +49,7 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '2-ano',
-    name: '2º ano',
+    name: '2º Ano',
     size: 10,
     count: 8,
     dirs: HV,
@@ -70,7 +70,7 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '3-ano',
-    name: '3º ano',
+    name: '3º Ano',
     size: 12,
     count: 10,
     dirs: HVD,
@@ -91,7 +91,7 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '4-ano',
-    name: '4º ano',
+    name: '4º Ano',
     size: 14,
     count: 12,
     dirs: ALL,
