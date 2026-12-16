@@ -32,7 +32,7 @@ export default function SharedGame() {
       <WordSearchGame initial={puzzle} fixedWords />
       <p class="no-print">
         <button type="button" class="btn" onClick={() => setShowSheet((v) => !v)}>
-          {showSheet ? 'Esconder versão para imprimir' : '🖨 Versão para imprimir'}
+          {showSheet ? 'Esconder versão para imprimir' : 'Versão para imprimir'}
         </button>
       </p>
       {showSheet && <Sheet puzzle={puzzle} heading={puzzle.title || 'Caça Palavras'} playLink={false} />}

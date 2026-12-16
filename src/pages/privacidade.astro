@@ -2,20 +2,63 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
-<Layout title="Política de Privacidade" description="Política de privacidade do Caça Palavras Online: quais dados coletamos, uso de cookies, anúncios e seus direitos pela LGPD." breadcrumbs={[{ name: 'Privacidade', href: '/privacidade' }]}>
-  <section class="prose">
+<Layout title="Política de Privacidade" description="Política de privacidade do Caça Palavras Online: quais dados coletamos, uso de cookies, anúncios do Google e seus direitos pela LGPD." breadcrumbs={[{ name: 'Privacidade', href: '/privacidade' }]}>
+  <article class="prose">
     <h1>Política de Privacidade</h1>
-    <p>Esta política explica como o {SITE.domain} trata informações dos visitantes, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
-    <h2>Dados que coletamos</h2>
-    <p>Não pedimos cadastro e não coletamos nome, e-mail ou outros dados pessoais. As palavras digitadas no gerador ficam no seu navegador; ao copiar um link de compartilhamento, a lista vai codificada no próprio link, e não é guardada em nosso servidor.</p>
-    <h2>Armazenamento local</h2>
-    <p>Guardamos no seu navegador (localStorage) apenas a preferência de tamanho das letras do jogo.</p>
-    <h2>Publicidade e cookies de terceiros</h2>
-    <p>Podemos exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode desativar a publicidade personalizada em <a href="https://adssettings.google.com" rel="nofollow noopener">Configurações de anúncios do Google</a>.</p>
-    <h2>Estatísticas</h2>
-    <p>Podemos usar ferramentas de análise de audiência que coletam dados agregados e anônimos de navegação (páginas visitadas, tipo de dispositivo) para melhorar o site.</p>
-    <h2>Seus direitos</h2>
-    <p>Você pode limpar os dados armazenados a qualquer momento nas configurações do seu navegador.</p>
-    <p><small>Última atualização: dezembro de 2026.</small></p>
-  </section>
+    <p><small>Última atualização: {SITE.legalUpdated}</small></p>
+    <p>Esta política explica como o {SITE.name} ({SITE.domain}) trata as informações de quem visita o site, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e, para visitantes de Portugal e da União Europeia, com o Regulamento Geral sobre a Proteção de Dados (RGPD).</p>
+
+    <h2>1. Resumo</h2>
+    <ul>
+      <li>Não pedimos cadastro, nome, e-mail ou telefone para jogar.</li>
+      <li>As palavras digitadas no gerador ficam no seu navegador e não são enviadas ao nosso servidor.</li>
+      <li>Anúncios de parceiros, como o Google, podem usar cookies. Você pode recusar a publicidade personalizada.</li>
+    </ul>
+
+    <h2>2. Dados que coletamos</h2>
+    <h3>Dados que você não precisa fornecer</h3>
+    <p>O site funciona sem login. Não coletamos dados pessoais para jogar, imprimir ou criar caça palavras.</p>
+    <h3>Gerador e links de compartilhamento</h3>
+    <p>Quando você cria um caça palavras e copia o link, a lista de palavras é codificada dentro do próprio endereço (depois do símbolo #). Essa parte do endereço não é enviada ao servidor. Quem recebe o link vê as mesmas palavras. Não inclua dados pessoais sensíveis nas palavras.</p>
+    <h3>Dados técnicos</h3>
+    <p>Como qualquer site, o servidor de hospedagem pode registrar automaticamente dados técnicos, como endereço IP, tipo de navegador, páginas acessadas e data e hora, para segurança e funcionamento. Esses registros são guardados pelo prazo exigido pelo Marco Civil da Internet (6 meses) e depois apagados.</p>
+    <h3>Contato por e-mail</h3>
+    <p>Se você nos escrever, usaremos seu e-mail apenas para responder.</p>
+
+    <h2>3. Cookies e armazenamento local</h2>
+    <p>Guardamos no seu navegador apenas a preferência de tamanho das letras do jogo. Detalhes sobre cookies de terceiros estão na <a href="/politica-de-cookies">Política de Cookies</a>.</p>
+
+    <h2>4. Publicidade do Google</h2>
+    <ul>
+      <li>Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base nas visitas anteriores do usuário a este site ou a outros sites.</li>
+      <li>Com o uso de cookies de publicidade, o Google e seus parceiros podem veicular anúncios para os usuários com base nas visitas feitas a este e/ou a outros sites na Internet.</li>
+      <li>Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com/" rel="noopener">Configurações de anúncios do Google</a>, ou desativar cookies de terceiros para publicidade personalizada em <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info</a>.</li>
+      <li>Saiba como o Google usa os dados em <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noopener">Como o Google usa informações de sites ou apps que usam nossos serviços</a>.</li>
+    </ul>
+
+    <h2>5. Para que usamos os dados e base legal</h2>
+    <ul>
+      <li><b>Funcionamento e segurança do site:</b> legítimo interesse (art. 7º, IX, LGPD).</li>
+      <li><b>Exibição de anúncios e estatísticas:</b> consentimento, quando exigido, ou legítimo interesse.</li>
+      <li><b>Responder mensagens:</b> execução do pedido que você nos fez.</li>
+    </ul>
+
+    <h2>6. Compartilhamento</h2>
+    <p>Não vendemos dados pessoais. Dados técnicos podem ser tratados por prestadores de serviço necessários ao site, como hospedagem e o Google (anúncios e estatísticas), que seguem suas próprias políticas de privacidade.</p>
+
+    <h2>7. Crianças</h2>
+    <p>Temos muito conteúdo infantil e escolar, por isso não pedimos nem coletamos intencionalmente dados pessoais de crianças. Recomendamos que crianças usem o site com acompanhamento de um adulto. Se você acredita que uma criança nos enviou dados pessoais, entre em contato e os apagaremos.</p>
+
+    <h2>8. Seus direitos (LGPD e RGPD)</h2>
+    <p>Você pode pedir a confirmação de que tratamos seus dados, acesso, correção, exclusão, portabilidade e informações sobre compartilhamento, além de revogar o consentimento a qualquer momento. Para isso, escreva para <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD) ou, em Portugal, à Comissão Nacional de Proteção de Dados (CNPD).</p>
+
+    <h2>9. Segurança</h2>
+    <p>O site usa conexão segura (HTTPS) e não guarda dados pessoais dos jogadores em banco de dados.</p>
+
+    <h2>10. Alterações desta política</h2>
+    <p>Podemos atualizar esta política. A data da última versão fica no topo da página.</p>
+
+    <h2>11. Contato</h2>
+    <p>Encarregado pelo tratamento de dados: equipe {SITE.name}, pelo e-mail <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> ou pela página de <a href="/contato">contato</a>.</p>
+  </article>
 </Layout>

@@ -14,7 +14,12 @@ interface Props {
 function Grid({ puzzle, answers, lowercase }: { puzzle: Puzzle; answers?: Set<string>; lowercase?: boolean }) {
   return (
     <div class="pgrid-wrap">
-      <div class="pgrid" style={{ '--n': String(puzzle.size) }}>
+      <div
+        class="pgrid"
+        style={{ '--n': String(puzzle.size) }}
+        role="img"
+        aria-label={`Grade de letras ${puzzle.size} por ${puzzle.size}${answers ? ', com as respostas destacadas' : ''}`}
+      >
         {puzzle.grid.map((row, r) =>
           row.split('').map((ch, c) => (
             <span class={answers?.has(`${r},${c}`) ? 'hl' : undefined}>{lowercase ? ch.toLowerCase() : ch}</span>
@@ -62,12 +67,12 @@ export default function Sheet({ puzzle, heading, subheading, lowercase, playLink
       </div>
       <div class="sheet-actions no-print">
         <button type="button" class="btn btn-primary" data-print="one">
-          🖨 Imprimir
+          <span aria-hidden="true">🖨 </span>Imprimir
         </button>
         <button type="button" class="btn" data-print="one" data-key="1" title="Imprimir com gabarito">
-          🖨 Com gabarito
+          <span aria-hidden="true">🖨 </span>Com gabarito
         </button>
-        <button type="button" class="btn" data-toggle-key>
+        <button type="button" class="btn" data-toggle-key aria-expanded="false">
           Ver gabarito
         </button>
         {playLink && (

@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+<Layout title="Termos de Uso" description="Termos de uso do Caça Palavras Online: regras para usar os jogos, as folhas para imprimir e o gerador de caça palavras." breadcrumbs={[{ name: 'Termos de Uso', href: '/termos-de-uso' }]}>
+  <article class="prose">
+    <h1>Termos de Uso</h1>
+    <p><small>Última atualização: {SITE.legalUpdated}</small></p>
+    <p>Bem-vindo ao {SITE.name} ({SITE.domain}). Ao acessar ou usar este site, você concorda com estes Termos de Uso. Se não concordar, por favor não utilize o site.</p>
+
+    <h2>1. O que oferecemos</h2>
+    <p>O site disponibiliza gratuitamente jogos de caça palavras online, folhas de caça palavras para imprimir e um gerador para criar caça palavras com suas próprias palavras. Não é necessário cadastro.</p>
+
+    <h2>2. Uso permitido</h2>
+    <ul>
+      <li>Você pode jogar, imprimir e salvar em PDF as folhas para uso pessoal, familiar, escolar, religioso ou em eventos sem fins lucrativos.</li>
+      <li>Professores e escolas podem imprimir e copiar as folhas para seus alunos.</li>
+      <li>Os caça palavras que você cria no gerador são seus: pode imprimir e compartilhar à vontade.</li>
+    </ul>
+
+    <h2>3. Uso não permitido</h2>
+    <ul>
+      <li>Revender as folhas ou o conteúdo do site, ou republicá-los em outro site, aplicativo, livro ou produto comercial sem autorização por escrito.</li>
+      <li>Copiar o site de forma automatizada (robôs, raspagem de dados) ou tentar prejudicar seu funcionamento.</li>
+      <li>Usar o gerador para criar conteúdo ilegal, ofensivo, discriminatório ou que viole direitos de terceiros. Você é responsável pelas palavras que digita e pelos links que compartilha.</li>
+    </ul>
+
+    <h2>4. Propriedade intelectual</h2>
+    <p>Os textos, o design, o código e a organização do site pertencem ao {SITE.name}. As listas de palavras comuns da língua portuguesa e o formato “caça palavras” são de domínio público; o que protegemos é a nossa forma de apresentá-los.</p>
+
+    <h2>5. Publicidade</h2>
+    <p>O site é mantido por anúncios, que podem ser exibidos por parceiros como o Google AdSense. Saiba mais na <a href="/privacidade">Política de Privacidade</a> e na <a href="/politica-de-cookies">Política de Cookies</a>.</p>
+
+    <h2>6. Links para outros sites</h2>
+    <p>Podemos incluir links para sites de terceiros. Não controlamos esses sites e não somos responsáveis pelo seu conteúdo ou pelas suas práticas de privacidade.</p>
+
+    <h2>7. Isenção de garantias</h2>
+    <p>O site é oferecido “no estado em que se encontra”. Fazemos o possível para mantê-lo disponível e sem erros, mas não garantimos funcionamento ininterrupto. Veja também o <a href="/aviso-legal">Aviso Legal</a>.</p>
+
+    <h2>8. Alterações</h2>
+    <p>Podemos atualizar estes termos a qualquer momento. A data da última atualização fica no topo desta página. O uso contínuo do site após uma alteração significa que você concorda com a nova versão.</p>
+
+    <h2>9. Lei aplicável</h2>
+    <p>Estes termos são regidos pelas leis da República Federativa do Brasil, incluindo o Código de Defesa do Consumidor e o Marco Civil da Internet (Lei nº 12.965/2014).</p>
+
+    <h2>10. Contato</h2>
+    <p>Dúvidas sobre estes termos? Fale com a gente pela página de <a href="/contato">contato</a>.</p>
+  </article>
+</Layout>

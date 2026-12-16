@@ -8,7 +8,7 @@ const { items, printAll = false } = Astro.props;
 ---
 {printAll && (
   <div class="toolbar-row no-print">
-    <button type="button" class="btn btn-primary" data-print="all">🖨 Imprimir todas ({items.length} folhas)</button>
+    <button type="button" class="btn btn-primary" data-print="all"><span aria-hidden="true">🖨 </span>Imprimir todas ({items.length} folhas)</button>
     <button type="button" class="btn" data-print="all" data-key="1">Imprimir todas com gabarito</button>
   </div>
 )}

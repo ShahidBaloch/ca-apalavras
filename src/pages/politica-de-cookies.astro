@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+<Layout title="Política de Cookies" description="Política de cookies do Caça Palavras Online: quais cookies e armazenamento local usamos, cookies de publicidade do Google e como desativá-los." breadcrumbs={[{ name: 'Política de Cookies', href: '/politica-de-cookies' }]}>
+  <article class="prose">
+    <h1>Política de Cookies</h1>
+    <p><small>Última atualização: {SITE.legalUpdated}</small></p>
+    <p>Cookies são pequenos arquivos que um site guarda no seu navegador. Esta página explica quais usamos no {SITE.domain} e como você pode controlá-los.</p>
+
+    <h2>Armazenamento local do próprio site</h2>
+    <p>O jogo guarda no seu navegador (localStorage) apenas o tamanho de letra que você escolheu com os botões A− e A+. Essa informação não sai do seu aparelho e não identifica você.</p>
+
+    <h2>Cookies de publicidade (terceiros)</h2>
+    <p>Quando os anúncios estão ativos, o Google e seus parceiros podem usar cookies para:</p>
+    <ul>
+      <li>exibir anúncios e limitar quantas vezes você vê o mesmo anúncio;</li>
+      <li>medir o desempenho dos anúncios;</li>
+      <li>mostrar anúncios personalizados com base em visitas anteriores a este e a outros sites (somente quando permitido).</li>
+    </ul>
+    <p>O uso do cookie de publicidade permite que o Google e seus parceiros veiculem anúncios com base nas suas visitas a este e a outros sites. Saiba mais em <a href="https://policies.google.com/technologies/ads?hl=pt-BR" rel="noopener">Como o Google usa cookies em publicidade</a>.</p>
+
+    <h2>Cookies de estatística</h2>
+    <p>Podemos usar ferramentas de análise que coletam dados agregados de navegação (páginas visitadas, tipo de aparelho, país) para entender quais jogos são mais usados.</p>
+
+    <h2>Como controlar os cookies</h2>
+    <ul>
+      <li>Desative anúncios personalizados em <a href="https://adssettings.google.com/" rel="noopener">Minha Central de Anúncios do Google</a>.</li>
+      <li>Saiba mais e desative cookies de vários anunciantes em <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info</a>.</li>
+      <li>Apague ou bloqueie cookies nas configurações do seu navegador. O jogo continua funcionando normalmente sem cookies.</li>
+    </ul>
+    <p>Visitantes do Espaço Econômico Europeu (incluindo Portugal) e do Reino Unido veem uma mensagem de consentimento antes de qualquer cookie de publicidade ser usado.</p>
+
+    <p>Veja também a <a href="/privacidade">Política de Privacidade</a>.</p>
+  </article>
+</Layout>

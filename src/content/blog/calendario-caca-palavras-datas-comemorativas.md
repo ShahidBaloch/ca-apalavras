@@ -1,0 +1,53 @@
+---
+title: 'Calendário de caça palavras: datas comemorativas para o ano letivo inteiro'
+seoTitle: 'Calendário de Caça Palavras: Datas Comemorativas do Ano'
+description: 'Calendário de datas comemorativas do ano letivo brasileiro com sugestões de caça palavras para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
+date: 2026-12-01
+category: 'Educação'
+related: { href: '/temas', label: 'Ver todos os temas' }
+---
+
+As datas comemorativas são uma ótima desculpa para levar o caça palavras para a sala de aula ou para a família. Montamos um calendário com as principais datas do ano letivo brasileiro e sugestões de temas para cada mês.
+
+Dica de planejamento: separe as atividades **duas a quatro semanas antes** de cada data. Assim dá tempo de imprimir e de combinar com outras atividades.
+
+## Fevereiro: volta às aulas e Carnaval
+
+- **Volta às aulas:** um caça palavras de [material escolar](/temas/material-escolar) quebra o gelo na primeira semana.
+- **Carnaval:** samba, frevo, confete e serpentina no [caça palavras de Carnaval](/temas/carnaval).
+
+## Março e abril: Páscoa
+
+O [caça palavras de Páscoa](/temas/pascoa) traz coelho, ovos e colomba, além do significado cristão da data. Em abril, aproveite também o Dia dos Povos Indígenas (19 de abril) para trabalhar vocabulário com um caça palavras criado no [gerador](/criar-caca-palavras).
+
+## Maio: Dia das Mães
+
+No segundo domingo de maio. O [caça palavras do Dia das Mães](/temas/dia-das-maes) pode acompanhar o cartão feito pelas crianças.
+
+## Junho: Festa Junina
+
+Fogueira, quadrilha, pamonha e quentão no [caça palavras de Festa Junina](/temas/festa-junina). Funciona muito bem impresso, como atividade na semana do arraiá.
+
+Em anos de Copa do Mundo, junho e julho também pedem o [caça palavras da Copa do Mundo](/temas/copa-do-mundo).
+
+## Agosto: Folclore
+
+O Dia do Folclore é em 22 de agosto. O [caça palavras do Folclore](/temas/folclore) tem Saci, Curupira, Iara e Boitatá. Depois do jogo, peça que cada aluno conte a lenda de um dos personagens encontrados.
+
+## Agosto a outubro: datas para criar com o gerador
+
+- **Dia dos Pais** (segundo domingo de agosto)
+- **Semana da Pátria e Independência** (7 de setembro)
+- **Dia da Árvore** (21 de setembro): use o [caça palavras de natureza](/temas/natureza)
+- **Dia das Crianças** (12 de outubro): use o tema de [brinquedos e brincadeiras](/temas/brinquedos)
+- **Dia do Professor** (15 de outubro)
+
+Para essas datas, o [gerador de caça palavras](/criar-caca-palavras) permite montar uma atividade com o vocabulário que você preferir.
+
+## Dezembro: Natal
+
+Papai Noel, presépio, panetone e ceia no [caça palavras de Natal](/temas/natal). Ótimo para a última semana de aula e para distrair as crianças nas férias.
+
+## Ano todo
+
+Para os outros dias do ano, há folhas prontas por [série escolar](/caca-palavras-para-imprimir#series), por disciplina ([português](/portugues) e [inglês](/ingles)) e por nível de dificuldade.

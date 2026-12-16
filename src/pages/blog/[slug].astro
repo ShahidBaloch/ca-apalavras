@@ -1,0 +1,56 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../data/site';
+import { fmtDate, readingMinutes } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const d = post.data;
+const path = `/blog/${post.id}`;
+const crumb = d.title.length > 42 ? d.title.slice(0, 40).replace(/\s+\S*$/, '') + '…' : d.title;
+const others = (await getCollection('blog')).filter((p) => p.id !== post.id).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  inLanguage: 'pt-BR',
+  mainEntityOfPage: SITE.url + path,
+  image: SITE.url + '/og.png',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/og.png' } },
+};
+---
+<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: crumb, href: path }]} jsonLd={[schema]}>
+  <article class="prose post">
+    <header>
+      <p class="post-meta"><span>{d.category}</span> · <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time> · {readingMinutes(post.body ?? '')} min de leitura</p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+    </header>
+    <Content />
+    {d.related && (
+      <aside class="cta-box" aria-label="Experimente">
+        <p>Pronto para praticar?</p>
+        <a class="btn btn-primary" href={d.related.href}>{d.related.label} →</a>
+      </aside>
+    )}
+  </article>
+
+  <nav aria-labelledby="mais-artigos" class="more-posts">
+    <h2 id="mais-artigos">Leia também</h2>
+    <ul class="card-grid">
+      {others.map((p) => (
+        <li><a class="card" href={`/blog/${p.id}`}><b>{p.data.title}</b><span>{p.data.category}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</Layout>

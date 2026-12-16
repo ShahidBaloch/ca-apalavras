@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+<Layout title="Contato" description="Fale com o Caça Palavras Online: sugestões de temas, correções de palavras, parcerias e dúvidas sobre privacidade." breadcrumbs={[{ name: 'Contato', href: '/contato' }]}>
+  <article class="prose">
+    <h1>Contato</h1>
+    <p>Quer sugerir um tema, avisar sobre uma palavra errada ou tirar uma dúvida? Escreva para:</p>
+    <p class="contact-mail"><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+    <p>Respondemos em até 5 dias úteis.</p>
+
+    <h2>Sobre o que você pode falar com a gente</h2>
+    <ul>
+      <li><b>Sugestões de temas:</b> datas comemorativas, conteúdos escolares, temas para igreja ou eventos.</li>
+      <li><b>Correções:</b> palavra escrita errado, gabarito com problema, folha que não imprimiu bem.</li>
+      <li><b>Escolas e professores:</b> ideias de atividades por série ou disciplina.</li>
+      <li><b>Privacidade:</b> pedidos relacionados à LGPD (veja a <a href="/privacidade">Política de Privacidade</a>).</li>
+    </ul>
+    <p>Dica: ao relatar um problema, informe o endereço da página e o aparelho que você usa (celular, tablet ou computador).</p>
+  </article>
+</Layout>

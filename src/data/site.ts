@@ -3,6 +3,10 @@ export const SITE = {
   url: 'https://cacapalavrasonline.com',
   domain: 'cacapalavrasonline.com',
   locale: 'pt_BR',
+  /** Public contact address. Create this mailbox on the domain before launch. */
+  contactEmail: 'contato@cacapalavrasonline.com',
+  /** Date shown on the legal pages. */
+  legalUpdated: '16 de dezembro de 2026',
 };
 
 export const NAV = [
@@ -13,4 +17,14 @@ export const NAV = [
   { href: '/dificil', label: 'Difícil' },
   { href: '/infantil', label: 'Infantil' },
   { href: '/temas', label: 'Temas' },
+  { href: '/blog', label: 'Blog' },
+];
+
+export const LEGAL = [
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/contato', label: 'Contato' },
+  { href: '/privacidade', label: 'Política de Privacidade' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
+  { href: '/politica-de-cookies', label: 'Política de Cookies' },
+  { href: '/aviso-legal', label: 'Aviso Legal' },
 ];

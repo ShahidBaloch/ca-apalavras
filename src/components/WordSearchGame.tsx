@@ -94,6 +94,13 @@ export default function WordSearchGame(props: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [scale, setScale] = useState(props.big ? 1.15 : 1);
   const [announce, setAnnounce] = useState('');
+  const [cursor, setCursorState] = useState<Cell | null>(null);
+  // Ref mirrors the cursor so fast key repeats always start from the latest cell.
+  const cursorRef = useRef<Cell | null>(null);
+  const setCursor = (c: Cell | null) => {
+    cursorRef.current = c;
+    setCursorState(c);
+  };
 
   const gridRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ active: boolean; moved: boolean; anchor: Cell | null; tapMode: boolean }>({
@@ -158,6 +165,7 @@ export default function WordSearchGame(props: Props) {
     setAnchor(null);
     setHover(null);
     setHint(null);
+    setCursor(null);
     setElapsed(0);
     drag.current = { active: false, moved: false, anchor: null, tapMode: false };
   }
@@ -194,6 +202,7 @@ export default function WordSearchGame(props: Props) {
       );
     } else {
       setWrong(true);
+      setAnnounce('Não é uma palavra da lista. Tente de novo.');
       setTimeout(() => setWrong(false), 350);
     }
   }
@@ -236,12 +245,47 @@ export default function WordSearchGame(props: Props) {
     }
   }
 
+  function onKeyDown(e: KeyboardEvent) {
+    if (done) return;
+    const moves: Record<string, Cell> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+    const cur = cursorRef.current ?? [0, 0];
+    if (moves[e.key]) {
+      e.preventDefault();
+      const [dr, dc] = moves[e.key];
+      const next: Cell = [Math.min(n - 1, Math.max(0, cur[0] + dr)), Math.min(n - 1, Math.max(0, cur[1] + dc))];
+      setCursor(next);
+      if (drag.current.anchor) setHover(snap(drag.current.anchor, next, n));
+      setAnnounce(`Linha ${next[0] + 1}, coluna ${next[1] + 1}: ${puzzle.grid[next[0]][next[1]]}`);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (!cursorRef.current) {
+        setCursor(cur);
+        setAnnounce(`Linha 1, coluna 1: ${puzzle.grid[0][0]}`);
+        return;
+      }
+      if (!drag.current.anchor) {
+        drag.current = { active: false, moved: false, anchor: cur, tapMode: true };
+        setAnchor(cur);
+        setHover(cur);
+        setAnnounce(`Início marcado na letra ${puzzle.grid[cur[0]][cur[1]]}. Vá até a última letra e aperte Enter.`);
+      } else {
+        finish(drag.current.anchor, cur);
+      }
+    } else if (e.key === 'Escape' && drag.current.anchor) {
+      drag.current = { active: false, moved: false, anchor: null, tapMode: false };
+      setAnchor(null);
+      setHover(null);
+      setAnnounce('Seleção cancelada.');
+    }
+  }
+
   function showHint() {
     const foundWords = new Set(found.map((f) => f.word));
     const left = puzzle.placements.filter((p) => !foundWords.has(p.word));
     if (!left.length) return;
     const p = left[Math.floor(Math.random() * left.length)];
     setHint([p.r, p.c]);
+    setAnnounce(`Dica: uma palavra começa na linha ${p.r + 1}, coluna ${p.c + 1}, letra ${puzzle.grid[p.r][p.c]}.`);
     setTimeout(() => setHint(null), 2500);
   }
 
@@ -289,9 +333,15 @@ export default function WordSearchGame(props: Props) {
           </label>
         )}
         <div class="ws-stats" aria-live="off">
-          <span title="Tempo">⏱ {fmt(elapsed)}</span>
-          <span title="Palavras encontradas">
-            ✔ {found.length}/{total}
+          <span>
+            <span aria-hidden="true">⏱ </span>
+            <span class="sr-only">Tempo: </span>
+            {fmt(elapsed)}
+          </span>
+          <span>
+            <span aria-hidden="true">✔ </span>
+            <span class="sr-only">Palavras encontradas: </span>
+            {found.length}/{total}
           </span>
         </div>
       </div>
@@ -327,8 +377,10 @@ export default function WordSearchGame(props: Props) {
           <div
             ref={gridRef}
             class="ws-grid"
-            role="grid"
-            aria-label={`Grade de caça palavras ${n} por ${n}`}
+            role="application"
+            tabIndex={0}
+            aria-label={`Grade de caça palavras ${n} por ${n}. Use as setas para andar pelas letras, Enter na primeira letra e Enter na última letra da palavra. Esc cancela.`}
+            onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
@@ -344,8 +396,9 @@ export default function WordSearchGame(props: Props) {
                 const cls = ['ws-cell'];
                 if (selCells.has(key)) cls.push('sel');
                 if (hint && hint[0] === r && hint[1] === c) cls.push('hint');
+                if (cursor && cursor[0] === r && cursor[1] === c) cls.push('cur');
                 return (
-                  <span class={cls.join(' ')} key={key}>
+                  <span class={cls.join(' ')} key={key} aria-hidden="true">
                     {ch}
                   </span>
                 );
@@ -378,12 +431,22 @@ export default function WordSearchGame(props: Props) {
           )}
         </div>
 
-        <aside class="ws-side">
+        <div class="sr-only">
+          <p>Letras da grade, linha por linha:</p>
+          <ol>
+            {puzzle.grid.map((row) => (
+              <li>{row.split('').join(' ')}</li>
+            ))}
+          </ol>
+        </div>
+
+        <aside class="ws-side" aria-label="Lista de palavras e controles">
           <h2 class="ws-side-title">{puzzle.title ? `Palavras · ${puzzle.title}` : 'Palavras'}</h2>
           <ul class="ws-words">
             {puzzle.placements.map((p) => (
               <li class={foundSet.has(p.word) ? 'found' : ''}>
                 {p.display}
+                {foundSet.has(p.word) && <span class="sr-only"> (encontrada)</span>}
                 {puzzle.hints?.[p.display] && <small> · {puzzle.hints[p.display]}</small>}
               </li>
             ))}
@@ -406,7 +469,8 @@ export default function WordSearchGame(props: Props) {
           </div>
           {props.printHref && (
             <a class="ws-print-link" href={props.printHref}>
-              🖨 {props.printLabel ?? 'Versão para imprimir'}
+              <span aria-hidden="true">🖨 </span>
+              {props.printLabel ?? 'Versão para imprimir'}
             </a>
           )}
         </aside>
@@ -415,7 +479,7 @@ export default function WordSearchGame(props: Props) {
         {announce}
       </p>
       <p class="ws-help">
-        Arraste o dedo ou o mouse da primeira à última letra. Também funciona tocando na primeira e depois na última letra.
+        Arraste o dedo ou o mouse da primeira à última letra. Também funciona tocando na primeira e depois na última letra, ou pelo teclado com as setas e Enter.
       </p>
     </div>
   );

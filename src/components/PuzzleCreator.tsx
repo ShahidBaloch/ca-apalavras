@@ -60,7 +60,7 @@ export default function PuzzleCreator({ initialSeed }: Props) {
           </span>
           <textarea rows={9} value={text} onInput={(e) => setText(e.currentTarget.value)} />
         </label>
-        <p class="field-note">
+        <p class="field-note" aria-live="polite">
           {words.length} palavra{words.length === 1 ? '' : 's'}
           {longest > 20 ? (
             <b class="warn"> · palavras com mais de 20 letras não cabem em nenhuma grade</b>
@@ -94,23 +94,23 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </label>
         <div class="creator-buttons">
           <a class="btn btn-primary mobile-only" href="#resultado">
-            Ver meu caça palavras ↓
+            Ver meu caça palavras <span aria-hidden="true">↓</span>
           </a>
           <button type="button" class="btn btn-primary" onClick={() => setSeed(randomSeed())}>
-            🔀 Gerar outra grade
+            <span aria-hidden="true">🔀 </span>Gerar outra grade
           </button>
           <button type="button" class="btn" onClick={copyLink} disabled={!puzzle.placements.length}>
-            {copied ? 'Link copiado ✔' : '🔗 Copiar link para jogar online'}
+            {copied ? 'Link copiado!' : 'Copiar link para jogar online'}
           </button>
         </div>
       </form>
 
       <div class="creator-preview" id="resultado">
         <div class="ws-seg no-print" role="group" aria-label="Modo">
-          <button type="button" class={mode === 'print' ? 'on' : ''} onClick={() => setMode('print')}>
+          <button type="button" class={mode === 'print' ? 'on' : ''} aria-pressed={mode === 'print'} onClick={() => setMode('print')}>
             Folha para imprimir
           </button>
-          <button type="button" class={mode === 'play' ? 'on' : ''} onClick={() => setMode('play')}>
+          <button type="button" class={mode === 'play' ? 'on' : ''} aria-pressed={mode === 'play'} onClick={() => setMode('play')}>
             Jogar online
           </button>
         </div>
