@@ -26,7 +26,12 @@ const faq = [
   { q: 'Posso criar um jogo com as minhas palavras?', a: 'Pode. No gerador você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
 ];
 import Figure from '../components/Figure.astro';
+import { getCollection } from 'astro:content';
 import { IMAGES } from '../data/images';
+
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 
 const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblico', 'folclore', 'profissoes'].map(
   (slug) => THEMES.find((t) => t.slug === slug)!,
@@ -97,6 +102,16 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
       ))}
     </ul>
     <p class="more-links">Veja também <a href="/temas">todos os 20 temas</a>, o <a href="/portugues">jogo de português</a> e o <a href="/ingles">jogo em inglês</a>.</p>
+  </section>
+
+  <section>
+    <h2>Do blog</h2>
+    <ul class="card-grid card-grid-3">
+      {latestPosts.map((p) => (
+        <li><a class="card" href={`/blog/${p.id}`}><b>{p.data.cardTitle}</b><span>{p.data.summary}</span></a></li>
+      ))}
+    </ul>
+    <p class="more-links"><a href="/blog">Ver todos os artigos do blog</a>: regras, atividades para professores e ideias para cada data do ano.</p>
   </section>
 
   <Faq items={faq} />
