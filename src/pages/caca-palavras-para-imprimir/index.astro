@@ -26,11 +26,11 @@ const facil = pick(['animais', 'frutas', 'cores', 'transportes'], 'facil');
 const medio = pick(['paises', 'comidas-brasileiras', 'profissoes', 'corpo-humano', 'esportes', 'natureza'], 'medio');
 
 const faq = [
-  { q: 'Como imprimir o caça palavras?', a: 'Clique em “Imprimir” abaixo da folha escolhida. Para imprimir várias de uma vez, use “Imprimir todas”. Cada caça palavras sai em uma folha A4 com espaço para nome e data.' },
+  { q: 'Como imprimir o caça palavras?', a: 'Clique em “Imprimir” abaixo da folha escolhida. Para imprimir várias de uma vez, use “Imprimir todas”. Cada caça-palavras sai em uma folha A4 com espaço para nome e data.' },
   { q: 'Os caça palavras têm gabarito?', a: 'Sim. Clique em “Ver gabarito” para conferir na tela ou em “Imprimir com gabarito” para imprimir a folha de respostas logo depois do jogo.' },
   { q: 'Como baixar o caça palavras em PDF?', a: 'Clique em “Imprimir” e, na janela de impressão, escolha “Salvar como PDF” no lugar da impressora. Funciona no Chrome, Edge, Firefox, Safari e no celular.' },
   { q: 'Posso usar as folhas em sala de aula?', a: 'Pode, à vontade. As folhas são gratuitas para uso em escolas, aulas particulares, igrejas, eventos e em casa.' },
-  { q: 'Quero um caça palavras com as minhas palavras. É possível?', a: 'Sim, use o gerador de caça palavras: digite as palavras, escolha o tamanho da grade e imprima com gabarito.' },
+  { q: 'Quero um caça palavras com as minhas palavras. É possível?', a: 'Sim, use o gerador de caça-palavras: digite as palavras, escolha o tamanho da grade e imprima com gabarito.' },
 ];
 import Figure from '../../components/Figure.astro';
 ---
@@ -53,7 +53,7 @@ import Figure from '../../components/Figure.astro';
   <AdSlot />
 
   <h2 id="medio">Caça palavras médio para imprimir</h2>
-  <p class="no-print">{LEVELS.medio.description} O nível de revista de passatempo.</p>
+  <p class="no-print">{LEVELS.medio.description} É o nível das revistas de passatempo.</p>
   <SheetsGrid items={medio} printAll />
 
   <h2>Caça palavras difícil para imprimir</h2>

@@ -201,7 +201,7 @@ export default function WordSearchGame(props: Props) {
       setAnnounce(
         next.length === total
           ? `Parabéns! Você encontrou todas as ${total} palavras.`
-          : `Encontrou ${match.display}. Faltam ${total - next.length}.`,
+          : `Encontrou ${match.display}. ${total - next.length === 1 ? 'Falta 1' : `Faltam ${total - next.length}`}.`,
       );
     } else {
       setWrong(true);
@@ -392,7 +392,7 @@ export default function WordSearchGame(props: Props) {
             class="ws-grid"
             role="application"
             tabIndex={0}
-            aria-label={`Grade de caça palavras ${n} por ${n}. Use as setas para andar pelas letras, Enter na primeira letra e Enter na última letra da palavra. Esc cancela.`}
+            aria-label={`Grade de caça-palavras ${n} por ${n}. Use as setas para andar pelas letras, Enter na primeira letra e Enter na última letra da palavra. Esc cancela.`}
             onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

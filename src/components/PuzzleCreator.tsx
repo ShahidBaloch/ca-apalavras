@@ -94,7 +94,7 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </label>
         <div class="creator-buttons">
           <a class="btn btn-primary mobile-only" href="#resultado">
-            Ver meu caça palavras <span aria-hidden="true">↓</span>
+            Ver meu caça-palavras <span aria-hidden="true">↓</span>
           </a>
           <button type="button" class="btn btn-primary" onClick={() => setSeed(randomSeed())}>
             <span aria-hidden="true">🔀 </span>Gerar outra grade
@@ -116,7 +116,7 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </div>
         {puzzle.unplaced.length > 0 && (
           <p class="warn-box no-print">
-            Não couberam na grade: <b>{puzzle.unplaced.join(', ')}</b>. Aumente o tamanho, ative mais direções ou clique em
+            {puzzle.unplaced.length === 1 ? 'Não coube na grade' : 'Não couberam na grade'}: <b>{puzzle.unplaced.join(', ')}</b>. Aumente o tamanho, ative mais direções ou clique em
             “Gerar outra grade”.
           </p>
         )}

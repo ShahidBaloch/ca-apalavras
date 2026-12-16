@@ -3,18 +3,18 @@ title: 'Como criar um caça palavras passo a passo (grátis, para imprimir ou jo
 seoTitle: 'Como Criar um Caça Palavras Passo a Passo (Grátis)'
 description: 'Passo a passo para criar um caça palavras com suas próprias palavras: como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
 image: '/images/blog/como-criar-caca-palavras.webp'
-imageAlt: 'Grade de caça palavras com a palavra CRIAR destacada e uma tesoura'
+imageAlt: 'Grade de caça-palavras com a palavra CRIAR destacada e uma tesoura'
 date: 2026-12-03
 category: 'Tutoriais'
 related: { href: '/criar-caca-palavras', label: 'Abrir o gerador de caça palavras' }
 ---
 
-Criar um caça palavras à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como fazer um caça palavras bem equilibrado.
+Criar um caça-palavras à mão dá trabalho: é preciso encaixar as palavras sem que uma atrapalhe a outra e depois preencher os espaços. Com um gerador, isso leva menos de um minuto. Veja como fazer um caça-palavras bem equilibrado.
 
 ## 1. Escolha o tema e a lista de palavras
 
 <figure class="post-fig">
-  <img src="/images/blog/blog-lista-para-grade.webp" srcset="/images/blog/blog-lista-para-grade-480.webp 480w, /images/blog/blog-lista-para-grade.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Uma lista com seis planetas digitada no gerador vira uma grade de caça palavras 9×9 com as palavras escondidas" loading="lazy" decoding="async" />
+  <img src="/images/blog/blog-lista-para-grade.webp" srcset="/images/blog/blog-lista-para-grade-480.webp 480w, /images/blog/blog-lista-para-grade.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Uma lista com seis planetas digitada no gerador vira uma grade de caça-palavras 9×9 com as palavras escondidas" loading="lazy" decoding="async" />
   <figcaption>Uma palavra por linha: o gerador monta a grade sozinho.</figcaption>
 </figure>
 
@@ -55,12 +55,12 @@ A grade precisa ser pelo menos do tamanho da maior palavra. Como referência:
 
 ## 4. Gere, confira e gere de novo se quiser
 
-No [gerador de caça palavras](/criar-caca-palavras), a grade aparece na hora. Se alguma palavra não couber, o gerador avisa: aumente a grade ou ative mais direções. Não gostou da distribuição? Clique em **Gerar outra grade**.
+No [gerador de caça-palavras](/criar-caca-palavras), a grade aparece na hora. Se alguma palavra não couber, o gerador avisa: aumente a grade ou ative mais direções. Não gostou da distribuição? Clique em **Gerar outra grade**.
 
 ## 5. Imprima com gabarito ou compartilhe
 
 <figure class="post-fig">
-  <img src="/images/blog/blog-folha-e-gabarito.webp" srcset="/images/blog/blog-folha-e-gabarito-480.webp 480w, /images/blog/blog-folha-e-gabarito.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Folha de caça palavras dos planetas para imprimir e, ao lado, o gabarito com as respostas marcadas" loading="lazy" decoding="async" />
+  <img src="/images/blog/blog-folha-e-gabarito.webp" srcset="/images/blog/blog-folha-e-gabarito-480.webp 480w, /images/blog/blog-folha-e-gabarito.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Folha de caça-palavras dos planetas para imprimir e, ao lado, o gabarito com as respostas marcadas" loading="lazy" decoding="async" />
   <figcaption>A folha e o gabarito saem em páginas separadas.</figcaption>
 </figure>
 

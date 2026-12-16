@@ -28,7 +28,7 @@ const ALL: DirOptions = { horizontal: true, vertical: true, diagonal: true, reve
 export const GRADES: Grade[] = [
   {
     slug: '1-ano',
-    name: '1º Ano',
+    name: '1º ano',
     size: 8,
     count: 6,
     dirs: HV,
@@ -36,8 +36,8 @@ export const GRADES: Grade[] = [
     description:
       'Caça palavras 1º ano para alfabetização: palavras curtas, letras grandes e gabarito. Imprima grátis ou jogue online.',
     intro:
-      'Atividades de caça palavras pensadas para a alfabetização: grade 8×8, apenas horizontal e vertical, letras maiúsculas grandes e palavras de 2 ou 3 sílabas. Cada folha vem com gabarito.',
-    skills: ['Reconhecimento das letras do alfabeto', 'Leitura de palavras simples (sílabas canônicas)', 'Atenção e coordenação visual'],
+      'Atividades de caça-palavras pensadas para a alfabetização: grade 8×8, apenas horizontal e vertical, letras maiúsculas grandes e palavras curtas, quase todas de uma a três sílabas. Cada folha vem com gabarito.',
+    skills: ['Reconhecimento das letras do alfabeto', 'Leitura de palavras simples e curtas', 'Atenção e coordenação visual'],
     sets: [
       { slug: 'animais', name: 'Animais', words: ['Gato', 'Pato', 'Sapo', 'Rato', 'Vaca', 'Boi', 'Urso', 'Leão', 'Peixe', 'Galo', 'Bode', 'Foca', 'Lobo', 'Mico'] },
       { slug: 'familia', name: 'Família', words: ['Pai', 'Mãe', 'Avó', 'Avô', 'Tia', 'Tio', 'Irmão', 'Bebê', 'Primo', 'Prima', 'Filho', 'Filha'] },
@@ -49,16 +49,16 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '2-ano',
-    name: '2º Ano',
+    name: '2º ano',
     size: 10,
     count: 8,
     dirs: HV,
     title: 'Caça Palavras 2º Ano para Imprimir com Gabarito',
     description:
-      'Caça palavras 2º ano: sílabas complexas, NH, LH, CH e vocabulário da BNCC. Folhas grátis para imprimir com gabarito.',
+      'Caça palavras 2º ano: dígrafos NH, LH e CH, escola, corpo humano e alimentos. Folhas grátis para imprimir com gabarito.',
     intro:
-      'Para o 2º ano, as palavras ficam um pouco mais longas e entram as sílabas complexas (NH, LH, CH, R e S entre vogais). A grade é 10×10, ainda só na horizontal e vertical.',
-    skills: ['Leitura de sílabas complexas (NH, LH, CH)', 'Ampliação de vocabulário', 'Escrita ortográfica'],
+      'Para o 2º ano, as palavras ficam um pouco mais longas e entram os dígrafos NH, LH e CH. A grade é 10×10, ainda só na horizontal e na vertical.',
+    skills: ['Leitura de palavras com dígrafos (NH, LH, CH)', 'Ampliação de vocabulário', 'Escrita ortográfica'],
     sets: [
       { slug: 'nh-lh-ch', name: 'Palavras com NH, LH e CH', words: ['Ninho', 'Galinha', 'Minhoca', 'Banho', 'Sonho', 'Unha', 'Olho', 'Folha', 'Abelha', 'Coelho', 'Milho', 'Chuva', 'Chave', 'Bicho', 'Chinelo', 'Mochila'] },
       { slug: 'escola', name: 'Escola', words: ['Lápis', 'Caderno', 'Borracha', 'Régua', 'Livro', 'Mochila', 'Estojo', 'Tesoura', 'Recreio', 'Lanche', 'Aluno', 'Quadro'] },
@@ -70,7 +70,7 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '3-ano',
-    name: '3º Ano',
+    name: '3º ano',
     size: 12,
     count: 10,
     dirs: HVD,
@@ -78,7 +78,7 @@ export const GRADES: Grade[] = [
     description:
       'Caça palavras 3º ano com temas de ciências, geografia e português. Grade 12×12 com diagonais e gabarito. Grátis para imprimir.',
     intro:
-      'No 3º ano, o caça palavras vira ferramenta para revisar conteúdo: planetas, partes da planta, estados do Brasil e classes de palavras. Grade 12×12, agora também na diagonal.',
+      'No 3º ano, o caça-palavras vira ferramenta para revisar conteúdo: planetas, partes da planta, estados do Brasil e classes de palavras. Grade 12×12, agora também na diagonal.',
     skills: ['Vocabulário de ciências e geografia', 'Classes de palavras (verbos e adjetivos)', 'Busca visual em várias direções'],
     sets: [
       { slug: 'sistema-solar', name: 'Sistema solar', words: ['Mercúrio', 'Vênus', 'Terra', 'Marte', 'Júpiter', 'Saturno', 'Urano', 'Netuno', 'Sol', 'Lua', 'Estrela', 'Cometa', 'Órbita', 'Galáxia', 'Planeta'] },
@@ -91,7 +91,7 @@ export const GRADES: Grade[] = [
   },
   {
     slug: '4-ano',
-    name: '4º Ano',
+    name: '4º ano',
     size: 14,
     count: 12,
     dirs: ALL,
@@ -103,7 +103,7 @@ export const GRADES: Grade[] = [
     skills: ['Vocabulário específico das disciplinas', 'Ortografia de palavras longas', 'Concentração e estratégia de busca'],
     sets: [
       { slug: 'capitais', name: 'Capitais do Brasil', words: ['Brasília', 'Salvador', 'Recife', 'Fortaleza', 'Manaus', 'Belém', 'Curitiba', 'Goiânia', 'Natal', 'Maceió', 'Aracaju', 'Teresina', 'Palmas', 'Macapá', 'Cuiabá', 'Vitória'] },
-      { slug: 'ciclo-da-agua', name: 'Ciclo da água', words: ['Evaporação', 'Condensação', 'Precipitação', 'Nuvem', 'Chuva', 'Vapor', 'Oceano', 'Rio', 'Geleira', 'Orvalho', 'Granizo', 'Lençol', 'Infiltração', 'Neblina'] },
+      { slug: 'ciclo-da-agua', name: 'Ciclo da água', words: ['Evaporação', 'Condensação', 'Precipitação', 'Nuvem', 'Chuva', 'Vapor', 'Oceano', 'Rio', 'Geleira', 'Orvalho', 'Granizo', 'Aquífero', 'Infiltração', 'Neblina'] },
       { slug: 'matematica', name: 'Matemática', words: ['Adição', 'Subtração', 'Divisão', 'Fração', 'Numerador', 'Denominador', 'Dezena', 'Centena', 'Milhar', 'Resto', 'Produto', 'Dobro', 'Metade', 'Triângulo', 'Quadrado'] },
       { slug: 'historia', name: 'História do Brasil', words: ['Cabral', 'Indígenas', 'Caravela', 'Colônia', 'Império', 'República', 'Independência', 'Quilombo', 'Bandeirantes', 'Engenho', 'Ouro', 'Tiradentes', 'Abolição', 'Capitania'] },
       { slug: 'corpo-orgaos', name: 'Órgãos do corpo', words: ['Coração', 'Pulmão', 'Cérebro', 'Estômago', 'Fígado', 'Rim', 'Intestino', 'Esqueleto', 'Músculo', 'Sangue', 'Veia', 'Artéria', 'Esôfago', 'Pâncreas'] },
@@ -136,8 +136,8 @@ export const INGLES_SETS: WordSet[] = [
   en([['Red', 'vermelho'], ['Blue', 'azul'], ['Green', 'verde'], ['Yellow', 'amarelo'], ['Black', 'preto'], ['White', 'branco'], ['Pink', 'rosa'], ['Purple', 'roxo'], ['Orange', 'laranja'], ['Brown', 'marrom'], ['Gray', 'cinza'], ['Gold', 'dourado'], ['Silver', 'prateado']], 'colors', 'Cores (colors)'),
   en([['One', 'um'], ['Two', 'dois'], ['Three', 'três'], ['Four', 'quatro'], ['Five', 'cinco'], ['Six', 'seis'], ['Seven', 'sete'], ['Eight', 'oito'], ['Nine', 'nove'], ['Ten', 'dez'], ['Eleven', 'onze'], ['Twelve', 'doze'], ['Twenty', 'vinte']], 'numbers', 'Números (numbers)'),
   en([['Dog', 'cachorro'], ['Cat', 'gato'], ['Horse', 'cavalo'], ['Cow', 'vaca'], ['Pig', 'porco'], ['Bird', 'pássaro'], ['Fish', 'peixe'], ['Lion', 'leão'], ['Tiger', 'tigre'], ['Monkey', 'macaco'], ['Rabbit', 'coelho'], ['Duck', 'pato'], ['Bear', 'urso'], ['Snake', 'cobra']], 'animals', 'Animais (animals)'),
-  en([['Mother', 'mãe'], ['Father', 'pai'], ['Sister', 'irmã'], ['Brother', 'irmão'], ['Grandma', 'avó'], ['Grandpa', 'avô'], ['Aunt', 'tia'], ['Uncle', 'tio'], ['Cousin', 'primo(a)'], ['Baby', 'bebê'], ['Son', 'filho'], ['Daughter', 'filha']], 'family', 'Família (family)'),
+  en([['Mother', 'mãe'], ['Father', 'pai'], ['Sister', 'irmã'], ['Brother', 'irmão'], ['Grandma', 'avó'], ['Grandpa', 'avô'], ['Aunt', 'tia'], ['Uncle', 'tio'], ['Cousin', 'primo/prima'], ['Baby', 'bebê'], ['Son', 'filho'], ['Daughter', 'filha']], 'family', 'Família (family)'),
   en([['Apple', 'maçã'], ['Banana', 'banana'], ['Grape', 'uva'], ['Orange', 'laranja'], ['Lemon', 'limão'], ['Mango', 'manga'], ['Peach', 'pêssego'], ['Pear', 'pera'], ['Cherry', 'cereja'], ['Coconut', 'coco'], ['Pineapple', 'abacaxi'], ['Strawberry', 'morango'], ['Watermelon', 'melancia']], 'fruits', 'Frutas (fruits)'),
-  en([['Pencil', 'lápis'], ['Pen', 'caneta'], ['Book', 'livro'], ['Eraser', 'borracha'], ['Ruler', 'régua'], ['Notebook', 'caderno'], ['Desk', 'carteira'], ['Chair', 'cadeira'], ['Teacher', 'professor(a)'], ['Student', 'aluno(a)'], ['Scissors', 'tesoura'], ['Glue', 'cola'], ['Backpack', 'mochila']], 'school', 'Escola (school)'),
+  en([['Pencil', 'lápis'], ['Pen', 'caneta'], ['Book', 'livro'], ['Eraser', 'borracha'], ['Ruler', 'régua'], ['Notebook', 'caderno'], ['Desk', 'carteira'], ['Chair', 'cadeira'], ['Teacher', 'professor/professora'], ['Student', 'aluno/aluna'], ['Scissors', 'tesoura'], ['Glue', 'cola'], ['Backpack', 'mochila']], 'school', 'Escola (school)'),
   en([['Monday', 'segunda-feira'], ['Tuesday', 'terça-feira'], ['Wednesday', 'quarta-feira'], ['Thursday', 'quinta-feira'], ['Friday', 'sexta-feira'], ['Saturday', 'sábado'], ['Sunday', 'domingo'], ['Week', 'semana'], ['Today', 'hoje'], ['Tomorrow', 'amanhã']], 'days', 'Dias da semana (days of the week)'),
 ];

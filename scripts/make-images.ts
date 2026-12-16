@@ -141,7 +141,7 @@ for (const t of THEMES) {
     key: 'tema-' + t.slug,
     dir: 'temas',
     page: true,
-    alt: `Caça palavras ${label} resolvido, com as palavras ${p.placements.map((x) => x.display).join(', ')} marcadas na grade`,
+    alt: `Caça-palavras ${label} resolvido, com as palavras ${p.placements.map((x) => x.display).join(', ')} marcadas na grade`,
     svg: frame({
       bg: [b1, b2],
       accent: ac,
@@ -163,7 +163,7 @@ GRADES.forEach((g, i) => {
     key: 'serie-' + g.slug,
     dir: 'paginas',
     page: true,
-    alt: `Caça palavras do ${g.name} com grade ${g.size}×${g.size} e o tema ${set.name}, com as respostas destacadas`,
+    alt: `Caça-palavras do ${g.name} com grade ${g.size}×${g.size} e o tema ${set.name}, com as respostas destacadas`,
     svg: frame({
       bg: [['#1f7a5a', '#2d6fc0', '#c05621', '#6b46c1'][i], ['#38a169', '#4a8fe0', '#dd6b20', '#8b6be0'][i]],
       accent: '#ffe58a',
@@ -184,7 +184,7 @@ GRADES.forEach((g, i) => {
     key: 'portugues',
     dir: 'paginas',
     page: true,
-    alt: `Caça palavras de português com ${set.name.toLowerCase()} como ${p.placements.slice(0, 3).map((x) => x.display).join(', ')}, com as respostas marcadas`,
+    alt: `Caça-palavras de português com ${set.name.toLowerCase()} como ${p.placements.slice(0, 3).map((x) => x.display).join(', ')}, com as respostas marcadas`,
     svg: frame({ bg: ['#9b2c2c', '#c53030'], accent: '#ffe58a', kicker: 'Português', title: 'Gramática e ortografia', sub: `Exemplo: ${set.name}`, body: `<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }),
   });
 }
@@ -196,7 +196,7 @@ GRADES.forEach((g, i) => {
     key: 'ingles',
     dir: 'paginas',
     page: true,
-    alt: `Caça palavras em inglês de cores com tradução: ${p.placements.slice(0, 5).map((pl) => `${pl.display} = ${set.hints?.[pl.display] ?? ''}`).join(', ')}`,
+    alt: `Caça-palavras em inglês de cores com tradução: ${p.placements.slice(0, 5).map((pl) => `${pl.display} = ${set.hints?.[pl.display] ?? ''}`).join(', ')}`,
     svg: frame({ bg: ['#234e8c', '#c53030'], accent: '#ffe58a', kicker: 'Inglês', title: 'Palavras com tradução', lift: 60, body: `${pairs}<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }),
   });
 }
@@ -205,16 +205,16 @@ GRADES.forEach((g, i) => {
 const animals = THEMES.find((t) => t.slug === 'animais')!;
 const mixed = THEMES.flatMap((t) => t.words.slice(0, 4));
 {
-  const p = puzzle(animals.words, 8, HV, 'img-facil', 6);
-  add({ key: 'facil', dir: 'paginas', page: true, alt: 'Caça palavras fácil 8×8 com letras grandes e palavras de animais na horizontal e na vertical', svg: frame({ bg: ['#1f7a5a', '#38a169'], accent: '#ffe58a', kicker: 'Nível fácil', title: 'Letras grandes', sub: 'Palavras só na horizontal e na vertical', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }) });
+  const p = puzzle(animals.words, 10, HV, 'img-facil', 8);
+  add({ key: 'facil', dir: 'paginas', page: true, alt: 'Caça-palavras fácil 10×10 com letras grandes e palavras de animais na horizontal e na vertical', svg: frame({ bg: ['#1f7a5a', '#38a169'], accent: '#ffe58a', kicker: 'Nível fácil', title: 'Letras grandes', sub: 'Palavras só na horizontal e na vertical', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }) });
 }
 {
   const p = puzzle(mixed, 15, ALL, 'img-dificil', 14);
-  add({ key: 'dificil', dir: 'paginas', page: true, alt: 'Caça palavras difícil 15×15 com palavras nas 8 direções, inclusive de trás para frente, com as respostas marcadas', svg: frame({ bg: ['#1a202c', '#2d3748'], accent: '#f6ad55', kicker: 'Nível difícil', title: '8 direções, 15×15', sub: 'Diagonais e palavras de trás para frente', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }) });
+  add({ key: 'dificil', dir: 'paginas', page: true, alt: 'Caça-palavras difícil 15×15 com palavras nas 8 direções, inclusive de trás para frente, com as respostas marcadas', svg: frame({ bg: ['#1a202c', '#2d3748'], accent: '#f6ad55', kicker: 'Nível difícil', title: '8 direções, 15×15', sub: 'Diagonais e palavras de trás para frente', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460)}</g>` }) });
 }
 {
   const p = puzzle(animals.words, 8, HV, 'img-infantil', 6);
-  add({ key: 'infantil', dir: 'paginas', page: true, alt: 'Caça palavras infantil 8×8 com animais e cores alegres, com as palavras encontradas marcadas', svg: frame({ bg: ['#dd6b20', '#ed8936'], accent: '#fffbd6', kicker: 'Para crianças', title: 'Caça palavras infantil', sub: 'Grades pequenas e temas que as crianças conhecem', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460, { paper: '#fffbea' })}</g>` }) });
+  add({ key: 'infantil', dir: 'paginas', page: true, alt: 'Caça-palavras infantil 8×8 com animais e cores alegres, com as palavras encontradas marcadas', svg: frame({ bg: ['#dd6b20', '#ed8936'], accent: '#fffbd6', kicker: 'Para crianças', title: 'Caça palavras infantil', sub: 'Grades pequenas e temas que as crianças conhecem', body: `<g filter="url(#sh)">${grid(p, 680, 85, 460, { paper: '#fffbea' })}</g>` }) });
 }
 
 // 5) printable pages: A4 sheet mockups
@@ -222,11 +222,11 @@ const mixed = THEMES.flatMap((t) => t.words.slice(0, 4));
   const natal = THEMES.find((t) => t.slug === 'natal')!;
   const a = puzzle(natal.words, 10, HVD, 'img-print-a', 9);
   const b = puzzle(animals.words, 10, HV, 'img-print-b', 9);
-  add({ key: 'imprimir', dir: 'paginas', page: true, alt: 'Duas folhas A4 de caça palavras para imprimir, uma de Natal e uma de animais, com espaço para nome e data', svg: frame({ bg: ['#1e4e8c', '#2d6fc0'], accent: '#ffd27a', kicker: 'PDF A4 grátis', title: 'Folhas para imprimir', sub: 'Com nome, data e gabarito', body: sheet(b, 820, 70, 290, { title: 'Animais', rotate: 6 }) + sheet(a, 640, 110, 290, { title: 'Natal', rotate: -5 }) }) });
+  add({ key: 'imprimir', dir: 'paginas', page: true, alt: 'Duas folhas A4 de caça-palavras para imprimir, uma de Natal e uma de animais, com espaço para nome e data', svg: frame({ bg: ['#1e4e8c', '#2d6fc0'], accent: '#ffd27a', kicker: 'PDF A4 grátis', title: 'Folhas para imprimir', sub: 'Com nome, data e gabarito', body: sheet(b, 820, 70, 290, { title: 'Animais', rotate: 6 }) + sheet(a, 640, 110, 290, { title: 'Natal', rotate: -5 }) }) });
 }
 {
   const p = puzzle(mixed, 15, ALL, 'img-print-dificil', 12);
-  add({ key: 'imprimir-dificil', dir: 'paginas', page: true, alt: 'Folha de caça palavras difícil para imprimir ao lado do gabarito com todas as respostas marcadas', svg: frame({ bg: ['#1a202c', '#2d3748'], accent: '#f6ad55', kicker: 'Imprimir', title: 'Difícil com gabarito', sub: 'A folha e as respostas em páginas separadas', body: sheet(p, 640, 100, 285, { title: 'Difícil', rotate: -4 }) + sheet(p, 860, 80, 285, { title: 'Difícil', answers: true, rotate: 4 }) }) });
+  add({ key: 'imprimir-dificil', dir: 'paginas', page: true, alt: 'Folha de caça-palavras difícil para imprimir ao lado do gabarito com todas as respostas marcadas', svg: frame({ bg: ['#1a202c', '#2d3748'], accent: '#f6ad55', kicker: 'Imprimir', title: 'Difícil com gabarito', sub: 'A folha e as respostas em páginas separadas', body: sheet(p, 640, 100, 285, { title: 'Difícil', rotate: -4 }) + sheet(p, 860, 80, 285, { title: 'Difícil', answers: true, rotate: 4 }) }) });
 }
 
 // 6) generator page: word list -> grid
@@ -238,7 +238,7 @@ const mixed = THEMES.flatMap((t) => t.words.slice(0, 4));
     key: 'criar',
     dir: 'paginas',
     page: true,
-    alt: 'Gerador de caça palavras: uma lista de palavras de material escolar vira uma grade pronta com as respostas marcadas',
+    alt: 'Gerador de caça-palavras: uma lista de palavras de material escolar vira uma grade pronta com as respostas marcadas',
     svg: frame({
       bg: ['#c05621', '#dd6b20'],
       accent: '#fffbd6',
@@ -261,7 +261,7 @@ const mixed = THEMES.flatMap((t) => t.words.slice(0, 4));
     const y = 50 + Math.floor(i / 2) * 275;
     body += `<g filter="url(#sh)">${grid(puzzle(t.words, 7, HV, 'img-idx-' + t.slug, 4), x, y, 225)}</g>${chip(x + 10, y + 228, t.name, { fs: 18, fill: '#13294b', ink: '#fff' })}`;
   });
-  add({ key: 'temas', dir: 'paginas', page: true, alt: 'Quatro caça palavras de temas diferentes: Natal, Festa Junina, Animais e Frutas', svg: frame({ bg: ['#2c5282', '#2b6cb0'], accent: '#ffd27a', kicker: '20 temas', title: 'Um tema para cada ocasião', sub: 'Datas comemorativas, escola e diversão', body }) });
+  add({ key: 'temas', dir: 'paginas', page: true, alt: 'Quatro caça-palavras de temas diferentes: Natal, Festa Junina, Animais e Frutas', svg: frame({ bg: ['#2c5282', '#2b6cb0'], accent: '#ffd27a', kicker: '20 temas', title: 'Um tema para cada ocasião', sub: 'Datas comemorativas, escola e diversão', body }) });
 }
 
 // 8) home: game in progress
@@ -269,7 +269,7 @@ const mixed = THEMES.flatMap((t) => t.words.slice(0, 4));
   const p = puzzle(mixed, 10, HVD, 'img-home', 8);
   const done = 5;
   const stats = `${chip(680, 50, '0:42', { fs: 22 })}${chip(800, 50, `${done}/${p.placements.length} palavras`, { fs: 22 })}`;
-  add({ key: 'home', dir: 'paginas', page: true, alt: `Partida de caça palavras online em andamento: ${done} de ${p.placements.length} palavras encontradas em 42 segundos`, svg: frame({ bg: ['#1e4e8c', '#2d6fc0'], accent: '#ffd27a', kicker: 'Jogue online', title: 'Arraste e encontre', sub: 'No celular, no tablet ou no computador', body: `${stats}<g filter="url(#sh)">${grid(p, 680, 120, 440, { found: done })}</g>` }) });
+  add({ key: 'home', dir: 'paginas', page: true, alt: `Partida de caça-palavras online em andamento: ${done} de ${p.placements.length} palavras encontradas em 42 segundos`, svg: frame({ bg: ['#1e4e8c', '#2d6fc0'], accent: '#ffd27a', kicker: 'Jogue online', title: 'Arraste e encontre', sub: 'No celular, no tablet ou no computador', body: `${stats}<g filter="url(#sh)">${grid(p, 680, 120, 440, { found: done })}</g>` }) });
 }
 
 // 9) about
@@ -327,14 +327,14 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
   let rings = '';
   p.grid.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === 'J') rings += `<circle cx="${600 + pad + c * cell + cell / 2}" cy="${90 + pad + r * cell + cell / 2}" r="${cell * 0.46}" fill="none" stroke="#e53e3e" stroke-width="4"/>`; }));
   const s = `<g filter="url(#sh)">${grid(p, 600, 90, 460, { found: 1 })}</g>${rings}` + caption(70, 220, 'Procure a', { fs: 40, anchor: 'start' }) + caption(70, 272, 'primeira letra', { fs: 40, anchor: 'start', fill: '#c53030' }) + caption(70, 330, 'Ache todos os J e veja', { fs: 26, anchor: 'start', weight: 400, fill: '#4a5672' }) + caption(70, 366, 'qual deles começa JABUTICABA.', { fs: 26, anchor: 'start', weight: 400, fill: '#4a5672' });
-  add({ key: 'blog-primeira-letra', dir: 'blog', alt: 'Grade de caça palavras com todas as letras J circuladas em vermelho e a palavra JABUTICABA encontrada a partir de uma delas', svg: plain(s) });
+  add({ key: 'blog-primeira-letra', dir: 'blog', alt: 'Grade de caça-palavras com todas as letras J circuladas em vermelho e a palavra JABUTICABA encontrada a partir de uma delas', svg: plain(s) });
 }
 // como jogar: easy vs hard
 {
-  const a = puzzle(animals.words, 8, HV, 'img-cmp-a', 5);
-  const b = puzzle(mixed, 14, ALL, 'img-cmp-b', 12);
-  const s = `<g filter="url(#sh)">${grid(a, 110, 120, 420)}</g><g filter="url(#sh)">${grid(b, 670, 120, 420)}</g>` + caption(320, 80, 'Fácil · 8×8', { fs: 30 }) + caption(880, 80, 'Difícil · 14×14', { fs: 30 }) + caption(320, 590, '→ e ↓ apenas', { fs: 24, weight: 400, fill: '#4a5672' }) + caption(880, 590, '8 direções e palavras invertidas', { fs: 24, weight: 400, fill: '#4a5672' });
-  add({ key: 'blog-facil-dificil', dir: 'blog', alt: 'Comparação entre um caça palavras fácil 8×8 e um difícil 14×14 com palavras em todas as direções', svg: plain(s) });
+  const a = puzzle(animals.words, 10, HV, 'img-cmp-a', 7);
+  const b = puzzle(mixed, 15, ALL, 'img-cmp-b', 14);
+  const s = `<g filter="url(#sh)">${grid(a, 110, 120, 420)}</g><g filter="url(#sh)">${grid(b, 670, 120, 420)}</g>` + caption(320, 80, 'Fácil · 10×10', { fs: 30 }) + caption(880, 80, 'Difícil · 15×15', { fs: 30 }) + caption(320, 590, 'Só horizontal e vertical', { fs: 24, weight: 400, fill: '#4a5672' }) + caption(880, 590, '8 direções e palavras invertidas', { fs: 24, weight: 400, fill: '#4a5672' });
+  add({ key: 'blog-facil-dificil', dir: 'blog', alt: 'Comparação entre um caça-palavras fácil 10×10 e um difícil 15×15 com palavras em todas as direções', svg: plain(s) });
 }
 // alfabetização: grid size per grade
 {
@@ -346,7 +346,7 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
     const p = generatePuzzle({ words: g.sets[0].words.slice(0, g.count), size: g.size, dirs: g.dirs, seed: hashString('img-alfa-' + g.slug) });
     s += `<g filter="url(#sh)">${grid(p, x, y, box, { found: 0 })}</g>` + caption(x + box / 2, 540, g.name, { fs: 28 }) + caption(x + box / 2, 575, `${g.size}×${g.size}`, { fs: 22, weight: 400, fill: '#4a5672' });
   });
-  add({ key: 'blog-grades-por-serie', dir: 'blog', alt: 'Quatro grades de caça palavras lado a lado: 8×8 no 1º ano, 10×10 no 2º, 12×12 no 3º e 14×14 no 4º ano', svg: plain(s) });
+  add({ key: 'blog-grades-por-serie', dir: 'blog', alt: 'Quatro grades de caça-palavras lado a lado: 8×8 no 1º ano, 10×10 no 2º, 12×12 no 3º e 14×14 no 4º ano', svg: plain(s) });
 }
 // alfabetização: syllables activity
 {
@@ -355,19 +355,19 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
   const p = puzzle(words, 8, HV, 'img-silabas');
   const chips = syl.map((t, i) => chip(70 + (i % 2) * 190, 250 + Math.floor(i / 2) * 70, t, { fs: 26, fill: HL[i] })).join('');
   const s = caption(70, 120, 'Depois do jogo:', { fs: 36, anchor: 'start' }) + caption(70, 170, 'separe as sílabas', { fs: 36, anchor: 'start', fill: '#2f855a' }) + chips + `<g filter="url(#sh)">${grid(p, 640, 90, 460)}</g>`;
-  add({ key: 'blog-silabas', dir: 'blog', alt: 'Caça palavras com palavras de duas sílabas e as mesmas palavras separadas em sílabas: BO-LA, CA-SA, PA-TO, SA-PO, DA-DO e GA-TO', svg: plain(s) });
+  add({ key: 'blog-silabas', dir: 'blog', alt: 'Caça-palavras com palavras de duas sílabas e as mesmas palavras separadas em sílabas: BO-LA, CA-SA, PA-TO, SA-PO, DA-DO e GA-TO', svg: plain(s) });
 }
 // idosos: small vs large letters
 {
   const p = puzzle(mixed, 8, HV, 'img-idoso', 5);
   const s = `<g filter="url(#sh)">${grid(p, 120, 210, 260, { found: 0, bold: false })}</g><g filter="url(#sh)">${grid(p, 600, 80, 480, { found: 0 })}</g>` + caption(250, 170, 'Letra pequena', { fs: 28, fill: '#718096' }) + caption(840, 600, 'Letra grande e em negrito: muito mais fácil', { fs: 26 }) + `<path d="M410 340 h140 m-20 -20 l20 20 l-20 20" stroke="#6b46c1" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  add({ key: 'blog-letra-grande', dir: 'blog', alt: 'A mesma grade de caça palavras com letra pequena e com letra grande em negrito, mostrando como a letra grande facilita a leitura', svg: plain(s) });
+  add({ key: 'blog-letra-grande', dir: 'blog', alt: 'A mesma grade de caça-palavras com letra pequena e com letra grande em negrito, mostrando como a letra grande facilita a leitura', svg: plain(s) });
 }
 // idosos: printed large-print sheet
 {
   const p = puzzle(mixed, 8, HV, 'img-idoso-folha', 8);
   const s = sheet(p, 650, 40, 380, { title: 'Letras grandes' }) + caption(70, 220, 'Imprima em A4', { fs: 40, anchor: 'start' }) + caption(70, 272, 'grade pequena,', { fs: 40, anchor: 'start', fill: '#6b46c1' }) + caption(70, 324, 'letra grande', { fs: 40, anchor: 'start', fill: '#6b46c1' }) + caption(70, 380, 'Use o nível fácil ou crie uma grade 8×8.', { fs: 24, anchor: 'start', weight: 400, fill: '#4a5672' });
-  add({ key: 'blog-folha-letra-grande', dir: 'blog', alt: 'Folha A4 de caça palavras com grade 8×8 e letras grandes, pronta para imprimir', svg: plain(s) });
+  add({ key: 'blog-folha-letra-grande', dir: 'blog', alt: 'Folha A4 de caça-palavras com grade 8×8 e letras grandes, pronta para imprimir', svg: plain(s) });
 }
 // criar: step 1 list -> grid
 {
@@ -375,7 +375,7 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
   const p = puzzle(words, 9, HVD, 'img-passo1');
   const list = words.map((w, i) => `<text x="130" y="${210 + i * 52}" font-family="${FONT}" font-size="30" fill="#22304a">${esc(w)}</text>`).join('');
   const s = `<g filter="url(#sh)"><rect x="100" y="110" width="320" height="460" rx="18" fill="#fff"/></g>${caption(130, 160, 'Suas palavras', { fs: 24, anchor: 'start', fill: '#6b7790' })}${list}<path d="M460 340 h110 m-22 -22 l22 22 l-22 22" stroke="#dd6b20" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g filter="url(#sh)">${grid(p, 620, 110, 460)}</g>${caption(600, 70, 'Digite a lista e a grade fica pronta', { fs: 32 })}`;
-  add({ key: 'blog-lista-para-grade', dir: 'blog', alt: 'Uma lista com seis planetas digitada no gerador vira uma grade de caça palavras 9×9 com as palavras escondidas', svg: plain(s) });
+  add({ key: 'blog-lista-para-grade', dir: 'blog', alt: 'Uma lista com seis planetas digitada no gerador vira uma grade de caça-palavras 9×9 com as palavras escondidas', svg: plain(s) });
 }
 // criar: direction options
 {
@@ -389,7 +389,7 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
 {
   const p = puzzle(['Sol', 'Lua', 'Terra', 'Marte', 'Vênus', 'Saturno', 'Júpiter'], 10, HVD, 'img-passo5');
   const s = sheet(p, 230, 40, 360, { title: 'Planetas', rotate: -3 }) + sheet(p, 630, 40, 360, { title: 'Planetas', answers: true, rotate: 3 });
-  add({ key: 'blog-folha-e-gabarito', dir: 'blog', alt: 'Folha de caça palavras dos planetas para imprimir e, ao lado, o gabarito com as respostas marcadas', svg: plain(s, '#fdf3ea') });
+  add({ key: 'blog-folha-e-gabarito', dir: 'blog', alt: 'Folha de caça-palavras dos planetas para imprimir e, ao lado, o gabarito com as respostas marcadas', svg: plain(s, '#fdf3ea') });
 }
 // calendário: months
 {
@@ -403,7 +403,7 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
     s += `<g filter="url(#sh)"><rect x="${x}" y="${y}" width="150" height="200" rx="16" fill="${on ? '#d53f8c' : '#fff'}"/></g>${caption(x + 75, y + 60, m, { fs: 36, fill: on ? '#fff' : '#a0aec0' })}`;
     if (on) wrap(ev[i], 10).forEach((l, k) => (s += caption(x + 75, y + 120 + k * 30, l, { fs: 22, fill: '#fff' })));
   });
-  add({ key: 'blog-calendario', dir: 'blog', alt: 'Calendário com os meses que têm caça palavras temático: fevereiro Carnaval, abril Páscoa, maio Dia das Mães, junho Festa Junina, agosto Folclore e dezembro Natal', svg: plain(s) });
+  add({ key: 'blog-calendario', dir: 'blog', alt: 'Calendário com os meses que têm caça-palavras temático: fevereiro Carnaval, abril Páscoa, maio Dia das Mães, junho Festa Junina, agosto Folclore e dezembro Natal', svg: plain(s) });
 }
 // calendário: three seasonal grids
 {
@@ -413,7 +413,7 @@ const caption = (x: number, y: number, t: string, o: { fs?: number; fill?: strin
     const x = 70 + i * 370;
     s += `<g filter="url(#sh)">${grid(puzzle(t.words, 9, HV, 'img-cal-' + t.slug, 5), x, 90, 320)}</g>` + caption(x + 160, 470, t.name, { fs: 30 }) + caption(x + 160, 506, t.season ?? '', { fs: 20, weight: 400, fill: '#4a5672' });
   });
-  add({ key: 'blog-temas-sazonais', dir: 'blog', alt: 'Três caça palavras temáticos lado a lado: Carnaval, Festa Junina e Natal', svg: plain(s, '#fdf0f6') });
+  add({ key: 'blog-temas-sazonais', dir: 'blog', alt: 'Três caça-palavras temáticos lado a lado: Carnaval, Festa Junina e Natal', svg: plain(s, '#fdf0f6') });
 }
 
 // ---------- render ----------

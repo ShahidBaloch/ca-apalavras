@@ -12,14 +12,14 @@ const faq = [
   { q: 'Como criar um caça palavras?', a: 'Digite as palavras (uma por linha ou separadas por vírgula), escolha o tamanho da grade e as direções. A grade é gerada na hora. Clique em “Gerar outra grade” para embaralhar de novo.' },
   { q: 'O gerador de caça palavras é grátis?', a: 'Sim, totalmente grátis e sem cadastro. Não colocamos marca d’água na folha, só o endereço do site no rodapé.' },
   { q: 'Quantas palavras posso colocar?', a: 'Até 40 palavras. Se alguma não couber, o criador avisa: aumente a grade ou ative mais direções.' },
-  { q: 'Posso usar acentos e palavras compostas?', a: 'Pode. Na lista as palavras aparecem como você escreveu (com acento e espaço); na grade os acentos e espaços são removidos, como em qualquer caça palavras.' },
+  { q: 'Posso usar acentos e palavras compostas?', a: 'Pode. Na lista as palavras aparecem como você escreveu (com acento e espaço); na grade os acentos e espaços são removidos, como em qualquer caça-palavras.' },
   { q: 'Como compartilhar o caça palavras que criei?', a: 'Clique em “Copiar link para jogar online”. Quem abrir o link joga exatamente a mesma grade no celular ou no computador, sem instalar nada.' },
 ];
 import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Criar caça palavras', href: '/criar-caca-palavras' }]} jsonLd={[gameSchema('Gerador de Caça Palavras', description, '/criar-caca-palavras')]}>
   <h1>Criar Caça Palavras</h1>
-  <p class="lead">O criador de caça palavras monta a grade com as suas palavras: para a aula de hoje, um aniversário, a escola dominical ou um evento. Imprima com gabarito ou envie o link para jogarem online.</p>
+  <p class="lead">O criador de caça-palavras monta a grade com as suas palavras: para a aula de hoje, um aniversário, a escola dominical ou um evento. Imprima com gabarito ou envie o link para jogarem online.</p>
 
   <h2 class="sr-only">Gerador de caça palavras</h2>
   <PuzzleCreator client:load initialSeed={20261216} />
@@ -41,7 +41,7 @@ import Figure from '../components/Figure.astro';
       <li>Igrejas: personagens e livros da Bíblia para a escola dominical.</li>
       <li>Empresas: integração de novos colaboradores e dinâmicas de grupo.</li>
     </ul>
-    <p>Sem tempo para montar? Veja os <a href="/caca-palavras-para-imprimir">caça palavras prontos para imprimir</a> ou os <a href="/temas">temas</a>.</p>
+    <p>Sem tempo para montar? Veja os <a href="/caca-palavras-para-imprimir">caça-palavras prontos para imprimir</a> ou os <a href="/temas">temas</a>.</p>
   </section>
 
   <Faq items={faq} />

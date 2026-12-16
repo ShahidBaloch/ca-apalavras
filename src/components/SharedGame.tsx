@@ -19,9 +19,9 @@ export default function SharedGame() {
   if (!puzzle || !puzzle.placements.length)
     return (
       <div class="warn-box">
-        <p>Este link não contém um caça palavras válido.</p>
+        <p>Este link não contém um caça-palavras válido.</p>
         <p>
-          <a href="/">Jogar um caça palavras agora</a> ou <a href="/criar-caca-palavras">criar o seu</a>.
+          <a href="/">Jogar um caça-palavras agora</a> ou <a href="/criar-caca-palavras">criar o seu</a>.
         </p>
       </div>
     );

@@ -62,7 +62,7 @@ export interface Puzzle {
   hints?: Record<string, string>;
 }
 
-/** Strip accents, spaces and punctuation: "Pão de Queijo" -> "PAODEQUEIJO". */
+/** Strip accents, spaces and punctuation: "Pão de queijo" -> "PAODEQUEIJO". */
 export function normalizeWord(w: string): string {
   return w
     .normalize('NFD')

@@ -23,15 +23,15 @@ const themes = PORTUGUES_SETS.map((s) => ({ slug: s.slug, name: s.name, words: s
 const initial = staticPuzzle({ pool: PORTUGUES_SETS[0].words, ...spec, key: 'portugues-online', title: PORTUGUES_SETS[0].name });
 
 const faq = [
-  { q: 'Como usar o caça palavras nas aulas de português?', a: 'Depois de encontrar as palavras, peça aos alunos que as classifiquem (substantivo, verbo, adjetivo), separem as sílabas ou escrevam frases com elas. O caça palavras vira o ponto de partida da atividade.' },
-  { q: 'Os acentos aparecem na grade?', a: 'Não. Na grade as letras ficam sem acento e sem cedilha, como em todo caça palavras. Na lista as palavras aparecem com a grafia correta, o que ajuda a fixar a ortografia.' },
+  { q: 'Como usar o caça palavras nas aulas de português?', a: 'Depois de encontrar as palavras, peça aos alunos que as classifiquem (substantivo, verbo, adjetivo), separem as sílabas ou escrevam frases com elas. O caça-palavras vira o ponto de partida da atividade.' },
+  { q: 'Os acentos aparecem na grade?', a: 'Não. Na grade as letras ficam sem acento e sem cedilha, como em todo caça-palavras. Na lista as palavras aparecem com a grafia correta, o que ajuda a fixar a ortografia.' },
   { q: 'Para qual série servem estas folhas?', a: 'Do 2º ao 5º ano, principalmente. Para turmas em alfabetização, veja as folhas do 1º ano.' },
 ];
 import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Português', href: '/portugues' }]} jsonLd={[gameSchema('Caça Palavras de Português', description, '/portugues')]}>
   <h1>Caça Palavras de Português</h1>
-  <p class="lead">Atividades de língua portuguesa em forma de caça palavras: classes de palavras, ortografia (Ç, NH, LH, CH) e acentuação. Prontas para imprimir, com gabarito.</p>
+  <p class="lead">Atividades de língua portuguesa em forma de caça-palavras: classes de palavras, ortografia (Ç, NH, LH, CH) e acentuação. Prontas para imprimir, com gabarito.</p>
 
   <h2>Folhas de português para imprimir</h2>
   <SheetsGrid items={sheets} printAll />
@@ -50,7 +50,7 @@ import Figure from '../components/Figure.astro';
       <li><b>Adjetivos:</b> escreva o antônimo de cada um.</li>
       <li><b>Ç e dígrafos:</b> separe as sílabas e circule o dígrafo.</li>
     </ul>
-    <p>Veja também: <a href="/3-ano">caça palavras 3º ano</a>, <a href="/2-ano">2º ano</a> e o <a href="/criar-caca-palavras">gerador</a> para montar sua própria lista.</p>
+    <p>Veja também: <a href="/3-ano">caça-palavras 3º ano</a>, <a href="/2-ano">2º ano</a> e o <a href="/criar-caca-palavras">gerador</a> para montar sua própria lista.</p>
   </section>
 
   <Faq items={faq} />
