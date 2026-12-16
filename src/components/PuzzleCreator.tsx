@@ -5,12 +5,20 @@ import WordSearchGame from './WordSearchGame';
 
 const EXAMPLE = 'Professora\nEscola\nAmizade\nLeitura\nCaderno\nRecreio\nAlegria\nLápis\nMochila\nAprender';
 
+const MAX_WORDS = 40;
+
+/** Words typed by the user, without repeats ("Gato" and "GATO" count once). */
 function parseWords(text: string): string[] {
+  const seen = new Set<string>();
   return text
     .split(/[\n,;]+/)
     .map((w) => w.trim())
-    .filter((w) => normalizeWord(w).length >= 2)
-    .slice(0, 40);
+    .filter((w) => {
+      const key = normalizeWord(w);
+      if (key.length < 2 || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 }
 
 interface Props {
@@ -27,7 +35,8 @@ export default function PuzzleCreator({ initialSeed }: Props) {
   const [mode, setMode] = useState<'print' | 'play'>('print');
   const [copied, setCopied] = useState(false);
 
-  const words = useMemo(() => parseWords(text), [text]);
+  const allWords = useMemo(() => parseWords(text), [text]);
+  const words = allWords.slice(0, MAX_WORDS);
   const longest = words.reduce((m, w) => Math.max(m, normalizeWord(w).length), 0);
   const puzzle = useMemo(
     () => generatePuzzle({ words, size, dirs, seed, title: title.trim() || undefined }),
@@ -56,12 +65,13 @@ export default function PuzzleCreator({ initialSeed }: Props) {
         </label>
         <label class="field">
           <span>
-            Palavras <small>(uma por linha ou separadas por vírgula, até 40)</small>
+            Palavras <small>(uma por linha ou separadas por vírgula, até {MAX_WORDS})</small>
           </span>
           <textarea rows={9} value={text} onInput={(e) => setText(e.currentTarget.value)} />
         </label>
         <p class="field-note" aria-live="polite">
           {words.length} palavra{words.length === 1 ? '' : 's'}
+          {allWords.length > MAX_WORDS && <b class="warn"> · o limite é {MAX_WORDS}: as {allWords.length - MAX_WORDS} últimas ficaram de fora</b>}
           {longest > 20 ? (
             <b class="warn"> · palavras com mais de 20 letras não cabem em nenhuma grade</b>
           ) : (

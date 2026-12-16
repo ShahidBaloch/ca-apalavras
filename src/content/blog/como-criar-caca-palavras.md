@@ -1,7 +1,7 @@
 ---
 title: 'Como criar um caça palavras passo a passo (grátis, para imprimir ou jogar online)'
 seoTitle: 'Como Criar um Caça Palavras Passo a Passo (Grátis)'
-description: 'Passo a passo para criar um caça palavras com suas próprias palavras: como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
+description: 'Passo a passo para criar um caça-palavras com suas próprias palavras: como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
 image: '/images/blog/como-criar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra CRIAR destacada e uma tesoura'
 date: 2026-12-03

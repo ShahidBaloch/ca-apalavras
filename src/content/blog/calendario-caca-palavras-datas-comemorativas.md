@@ -1,7 +1,7 @@
 ---
 title: 'Calendário de caça palavras: datas comemorativas para o ano letivo inteiro'
 seoTitle: 'Calendário de Caça Palavras: Datas Comemorativas do Ano'
-description: 'Calendário de datas comemorativas do ano letivo brasileiro com sugestões de caça palavras para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
+description: 'Calendário de datas comemorativas do ano letivo brasileiro com sugestões de caça-palavras para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
 image: '/images/blog/calendario-caca-palavras-datas-comemorativas.webp'
 imageAlt: 'Grade de caça-palavras com a palavra NATAL destacada e um calendário'
 date: 2026-12-01

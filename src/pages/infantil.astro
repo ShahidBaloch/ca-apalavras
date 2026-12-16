@@ -32,7 +32,7 @@ import Figure from '../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Infantil', href: '/infantil' }]} jsonLd={[gameSchema('Caça Palavras Infantil', description, '/infantil')]}>
   <h1>Caça Palavras Infantil</h1>
-  <p class="lead">Palavras simples, letras grandes e temas que as crianças adoram. Jogue no tablet ou imprima para colorir e circular.</p>
+  <p class="lead lead-game">Palavras simples, letras grandes e temas que as crianças adoram. Jogue no tablet ou imprima para colorir e circular.</p>
 
   <WordSearchGame client:load initial={initial} themes={themes} theme={KIDS_THEMES[0].slug} size={KID.size} count={KID.count} dirs={KID.dirs} big printHref="#imprimir" printLabel="Folhas infantis para imprimir" />
 

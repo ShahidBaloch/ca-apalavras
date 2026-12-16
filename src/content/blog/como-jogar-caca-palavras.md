@@ -1,7 +1,7 @@
 ---
 title: 'Como jogar caça palavras: regras e 10 dicas para encontrar as palavras mais rápido'
 seoTitle: 'Como Jogar Caça Palavras: Regras e 10 Dicas'
-description: 'Aprenda as regras do caça palavras e 10 técnicas simples para achar as palavras mais rápido, do nível fácil ao difícil.'
+description: 'Aprenda as regras do caça-palavras e 10 técnicas simples para achar as palavras mais rápido, do nível fácil ao difícil.'
 image: '/images/blog/como-jogar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra DICAS destacada e uma lupa'
 date: 2026-12-10

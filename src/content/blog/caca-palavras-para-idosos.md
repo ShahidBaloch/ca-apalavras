@@ -1,7 +1,7 @@
 ---
 title: 'Caça palavras para idosos: por que é um bom passatempo e como deixar mais confortável'
 seoTitle: 'Caça Palavras para Idosos: Por Que Jogar e Como Facilitar'
-description: 'Por que o caça palavras é um passatempo popular entre idosos e dicas práticas de letra grande, nível e rotina para jogar com conforto.'
+description: 'Por que o caça-palavras é um passatempo popular entre idosos e dicas práticas de letra grande, nível e rotina para jogar com conforto.'
 image: '/images/blog/caca-palavras-para-idosos.webp'
 imageAlt: 'Grade de caça-palavras com letras grandes, a palavra MENTE destacada e um par de óculos'
 date: 2026-12-05

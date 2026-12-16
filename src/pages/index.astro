@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Faq from '../components/Faq.astro';
 import AdSlot from '../components/AdSlot.astro';
 import WordSearchGame from '../components/WordSearchGame';
-import { THEMES, MIXED_POOL, themeLabel } from '../data/themes';
+import { THEMES, MIXED_POOL } from '../data/themes';
 import { levelPuzzle } from '../lib/static';
 import { gameSchema, websiteSchema } from '../lib/seo';
 
@@ -25,10 +25,15 @@ const faq = [
   { q: 'Posso criar um caça palavras com as minhas palavras?', a: 'Pode. No gerador de caça-palavras você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
 ];
 import Figure from '../components/Figure.astro';
+import { IMAGES } from '../data/images';
+
+const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblico', 'folclore', 'profissoes'].map(
+  (slug) => THEMES.find((t) => t.slug === slug)!,
+);
 ---
 <Layout title={title} description={description} faq={faq} jsonLd={[websiteSchema(), gameSchema('Caça Palavras Online', description, '/')]}>
   <h1>Caça Palavras Online Grátis</h1>
-  <p class="lead">Jogue agora no navegador: sem cadastro, sem baixar app e com letras grandes. Escolha o nível e o tema e encontre todas as palavras.</p>
+  <p class="lead lead-game">Jogue agora no navegador: sem cadastro, sem baixar app e com letras grandes. Escolha o nível e o tema e encontre todas as palavras.</p>
 
   <WordSearchGame
     client:load
@@ -45,7 +50,7 @@ import Figure from '../components/Figure.astro';
 
   <section>
     <h2>Escolha como quer jogar</h2>
-    <ul class="card-grid">
+    <ul class="card-grid card-grid-3">
       <li><a class="card" href="/caca-palavras-para-imprimir"><b><span aria-hidden="true">🖨 </span>Para imprimir</b><span>Folhas A4 prontas com gabarito, para escola e para casa.</span></a></li>
       <li><a class="card" href="/criar-caca-palavras"><b><span aria-hidden="true">✏️ </span>Criar caça palavras</b><span>Gerador grátis: digite suas palavras e imprima ou compartilhe.</span></a></li>
       <li><a class="card" href="/facil"><b><span aria-hidden="true">🙂 </span>Fácil</b><span>Grade menor, só horizontal e vertical. Ótimo para começar.</span></a></li>
@@ -76,11 +81,17 @@ import Figure from '../components/Figure.astro';
 
   <section>
     <h2>Temas populares</h2>
-    <ul class="pill-list">
-      {THEMES.map((t) => <li><a href={`/temas/${t.slug}`}>{themeLabel(t)}</a></li>)}
-      <li><a href="/portugues">Caça palavras de português</a></li>
-      <li><a href="/ingles">Caça palavras em inglês</a></li>
+    <ul class="card-grid">
+      {POPULAR.map((t) => (
+        <li>
+          <a class="card card-img" href={`/temas/${t.slug}`}>
+            <img src={IMAGES[`tema-${t.slug}`].small} width="480" height="252" alt="" loading="lazy" decoding="async" />
+            <b>{t.name}</b>
+          </a>
+        </li>
+      ))}
     </ul>
+    <p class="more-links">Veja também <a href="/temas">todos os 20 temas</a>, o <a href="/portugues">caça-palavras de português</a> e o <a href="/ingles">caça-palavras em inglês</a>.</p>
   </section>
 
   <Faq items={faq} />

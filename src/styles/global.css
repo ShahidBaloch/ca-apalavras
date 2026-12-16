@@ -144,8 +144,12 @@ h2 {
     margin: 0;
     padding: 0 0 8px;
     width: 100%;
-    flex-wrap: wrap;
-    overflow: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 28px;
+    /* Fade at the right edge shows the menu continues when swiped. */
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
   .main-nav a {
     padding: 5px 9px;
@@ -571,8 +575,8 @@ a.card:hover {
   .lead {
     font-size: 0.95rem;
   }
-  /* Only on pages with a game: keep the intro short so the grid is on screen. */
-  main:has(.ws) > .lead {
+  /* Pages that open with the game: keep the intro short so the grid is on screen. */
+  .lead-game {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -677,18 +681,26 @@ a.card:hover {
   aspect-ratio: 1;
   border: 2px solid #333;
   border-radius: 6px;
+  position: relative;
 }
 .pgrid span {
+  position: relative; /* letters above the answer strokes */
   display: grid;
   place-items: center;
   font-weight: 700;
   font-size: calc(100cqw / var(--n) * 0.55);
   line-height: 1;
-  font-family: 'Courier New', ui-monospace, monospace;
 }
-.pgrid span.hl {
-  background: #ffe08a;
-  border-radius: 4px;
+.pgrid-key {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pgrid-key line {
+  stroke-width: 0.74;
+  stroke-linecap: round;
+  opacity: 0.8;
 }
 .pwords {
   list-style: none;
@@ -992,8 +1004,7 @@ a.card:hover {
     max-width: 165mm;
     margin: 6mm auto;
   }
-  .pgrid span.hl {
-    background: #ddd !important;
+  .pgrid-key {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -1060,4 +1071,69 @@ a.card:hover {
   margin-top: 6px;
   font-size: 0.88rem;
   color: var(--muted);
+}
+
+/* Six entry cards: three per row on wide screens, so no row is left half empty. */
+.card-grid-3 {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.more-links {
+  margin-top: 4px;
+}
+
+/* Text sections with an illustration: the text keeps a comfortable line length
+   and the picture sits in the free space on the right. */
+@media (min-width: 801px) {
+  .prose:has(> .fig) {
+    max-width: none;
+  }
+  .prose:has(> .fig) > :not(.fig) {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Picture cards two per row on phones, so lists of themes stay short. */
+  .card-grid:has(.card-img) {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card-img {
+    padding: 10px;
+  }
+  .card-img img {
+    margin-bottom: 6px;
+    border-radius: 8px;
+  }
+  .card-img b {
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+  .card-img span {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  /* Levels and timer on the first row, the theme menu full width below it,
+     so long theme names like "Todos os temas" are never cut. */
+  .ws-toolbar:has(.ws-seg) .ws-theme {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .ws-toolbar:has(.ws-seg) .ws-stats {
+    width: auto;
+    margin-left: auto;
+  }
+  /* Theme menu only (no level buttons): menu and timer share one row. */
+  .ws-toolbar:not(:has(.ws-seg)) .ws-stats {
+    width: auto;
+  }
+}
+
+/* Cards in the same row share one height. */
+.card-grid > li {
+  display: flex;
+}
+.card-grid > li > .card {
+  flex: 1;
 }

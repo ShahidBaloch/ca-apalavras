@@ -39,7 +39,7 @@ import Figure from '../../components/Figure.astro';
 ---
 <Layout title={title} description={description} faq={faq} breadcrumbs={[{ name: 'Temas', href: '/temas' }, { name: theme.name, href: path }]} jsonLd={[gameSchema(label, description, path)]}>
   <h1>{label}</h1>
-  <p class="lead">{theme.intro}</p>
+  <p class="lead lead-game">{theme.intro}</p>
   {theme.season && <p class="no-print"><b>Época:</b> {theme.season}</p>}
 
   <WordSearchGame client:load initial={initial} level={startLevel} levels={levels} themes={[{ slug: theme.slug, name: theme.name, words: theme.words }]} theme={theme.slug} big={theme.group === 'infantil'} printHref="#imprimir" printLabel={`${label} para imprimir`} />

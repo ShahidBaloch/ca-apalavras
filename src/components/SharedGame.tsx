@@ -36,6 +36,9 @@ export default function SharedGame() {
         </button>
       </p>
       {showSheet && <Sheet puzzle={puzzle} heading={puzzle.title || 'Caça Palavras'} playLink={false} />}
+      <p class="no-print">
+        Quer fazer o seu? <a href="/criar-caca-palavras">Crie um caça-palavras grátis</a>.
+      </p>
     </div>
   );
 }
