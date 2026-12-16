@@ -26,7 +26,7 @@ interface Props {
 }
 
 export default function PuzzleCreator({ initialSeed }: Props) {
-  const [title, setTitle] = useState('Meu Caça Palavras');
+  const [title, setTitle] = useState('Volta às aulas');
   const [text, setText] = useState(EXAMPLE);
   const [size, setSize] = useState(12);
   const [dirs, setDirs] = useState<DirOptions>({ horizontal: true, vertical: true, diagonal: true, reverse: false });

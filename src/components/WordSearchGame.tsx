@@ -509,7 +509,7 @@ export default function WordSearchGame(props: Props) {
       </p>
       <div class="ws-print print-sheet" aria-hidden="true">
         <div class="sheet-head">
-          <p class="sheet-title">{puzzle.title ? `Caça Palavras: ${puzzle.title}` : 'Caça Palavras'}</p>
+          <p class="sheet-title">{puzzle.title || 'Caça-palavras'}</p>
           <p class="sheet-name">Nome: ______________________ Data: ___/___/____</p>
         </div>
         <Grid puzzle={puzzle} />

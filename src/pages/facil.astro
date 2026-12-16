@@ -16,7 +16,7 @@ const themes = THEMES.filter((t) => t.group !== 'sazonal').map((t) => ({ slug: t
 const initial = levelPuzzle(themeBySlug('animais')!.words, 'facil', 'facil-online', 'Animais');
 const sheets = ['frutas', 'cores', 'brinquedos', 'natureza'].map((slug, i) => {
   const t = themeBySlug(slug)!;
-  return { puzzle: levelPuzzle(t.words, 'facil', `facil-sheet-${slug}-${i}`, t.name), heading: `Caça Palavras Fácil: ${t.name}`, sub: 'Fácil · 10×10' };
+  return { puzzle: levelPuzzle(t.words, 'facil', `facil-sheet-${slug}-${i}`, t.name), heading: t.name, sub: 'Fácil · 10×10' };
 });
 
 const faq = [

@@ -13,7 +13,7 @@ const description =
 
 const hard15 = ['paises', 'profissoes', 'corpo-humano', 'comidas-brasileiras'].map((slug, i) => {
   const t = themeBySlug(slug)!;
-  return { puzzle: levelPuzzle(t.words, 'dificil', `dificil-imp-15-${slug}-${i}`, t.name), heading: `Caça Palavras Difícil: ${t.name}`, sub: 'Difícil · 15×15 · 8 direções' };
+  return { puzzle: levelPuzzle(t.words, 'dificil', `dificil-imp-15-${slug}-${i}`, t.name), heading: t.name, sub: 'Difícil · 15×15 · 8 direções' };
 });
 
 const hard18 = [

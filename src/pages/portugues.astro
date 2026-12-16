@@ -16,7 +16,7 @@ const description =
 const spec = { size: 12, count: 10, dirs: LEVELS.medio.dirs };
 const sheets = PORTUGUES_SETS.map((s, i) => ({
   puzzle: staticPuzzle({ pool: s.words, ...spec, key: `portugues-${s.slug}-${i}`, title: s.name }),
-  heading: `Caça Palavras de Português: ${s.name}`,
+  heading: s.name,
   sub: '12×12 · com diagonais',
 }));
 const themes = PORTUGUES_SETS.map((s) => ({ slug: s.slug, name: s.name, words: s.words }));

@@ -25,7 +25,7 @@ const initial = levelPuzzle(theme.words, startLevel, `${theme.slug}-online`, the
 const levels: LevelKey[] = ['facil', 'medio', 'dificil'];
 const sheets = levels.map((l, i) => ({
   puzzle: levelPuzzle(theme.words, l, `${theme.slug}-sheet-${l}-${i}`, theme.name),
-  heading: label,
+  heading: theme.name,
   sub: `${LEVELS[l].label} · ${LEVELS[l].size}×${LEVELS[l].size}`,
 }));
 const related = THEMES.filter((t) => t.slug !== theme.slug && t.group === theme.group).slice(0, 8);
@@ -60,7 +60,7 @@ import Figure from '../../components/Figure.astro';
     <section>
       <h2>Temas parecidos</h2>
       <ul class="pill-list">
-        {related.map((t) => <li><a href={`/temas/${t.slug}`}>{themeLabel(t)}</a></li>)}
+        {related.map((t) => <li><a href={`/temas/${t.slug}`}>{t.name}</a></li>)}
         <li><a href="/temas">Todos os temas</a></li>
       </ul>
     </section>

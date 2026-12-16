@@ -19,7 +19,7 @@ const KID = { size: 9, count: 7, dirs: LEVELS.facil.dirs };
 const initial = staticPuzzle({ pool: KIDS_THEMES[0].words, ...KID, key: 'infantil-online', title: KIDS_THEMES[0].name });
 const sheets = KIDS_THEMES.map((t, i) => ({
   puzzle: staticPuzzle({ pool: t.words, size: 9, count: 7, dirs: LEVELS.facil.dirs, key: `infantil-sheet-${t.slug}-${i}`, title: t.name }),
-  heading: `Caça Palavras Infantil: ${t.name}`,
+  heading: t.name,
   sub: '9×9 · horizontal e vertical',
 }));
 
@@ -42,7 +42,7 @@ import Figure from '../components/Figure.astro';
   <SheetsGrid items={sheets} printAll />
 
   <section class="prose">
-    <h2>Caça palavras por série</h2>
+    <h2>Folhas por série escolar</h2>
     <Figure img="infantil" caption="Grade 8×8 com animais: o tamanho certo para quem está aprendendo a ler." />
     <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa:</p>
     <ul class="pill-list">
