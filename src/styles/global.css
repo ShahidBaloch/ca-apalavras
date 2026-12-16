@@ -140,19 +140,24 @@ h2 {
     gap: 6px;
     padding-top: 8px;
   }
+  /* All eight sections visible on phones, two rows of four, no hidden swipe. */
   .main-nav {
     margin: 0;
     padding: 0 0 8px;
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-right: 28px;
-    /* Fade at the right edge shows the menu continues when swiped. */
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    overflow: visible;
   }
   .main-nav a {
-    padding: 5px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 2px;
+    font-size: 0.95rem;
+    background: rgb(255 255 255 / 6%);
   }
 }
 
@@ -192,11 +197,13 @@ h2 {
   color: #fff;
   text-decoration: underline;
 }
-.site-footer div > h2 + a {
-  margin-top: 0;
+.site-footer ul + h2 {
+  margin-top: 22px;
 }
-.site-footer div a + h2 {
-  margin-top: 16px;
+@media (max-width: 600px) {
+  .site-footer a {
+    padding: 9px 0;
+  }
 }
 .footer-legal {
   display: flex;
@@ -259,6 +266,12 @@ h2 {
 .btn-ghost {
   background: transparent;
 }
+/* Toggle buttons (e.g. Desafio do dia) show when they are on. */
+.btn[aria-pressed="true"] {
+  background: var(--blue-soft);
+  border-color: var(--blue-2);
+  color: #13294b;
+}
 
 .card-grid {
   display: grid;
@@ -302,15 +315,18 @@ a.card:hover {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 12px 16px;
   margin: 8px 0;
 }
+/* The whole row is the tap target, not only the question text. */
 .faq summary {
   font-weight: 600;
   cursor: pointer;
+  padding: 12px 16px;
+  min-height: 44px;
+  box-sizing: border-box;
 }
-.faq details p {
-  margin: 8px 0 0;
+.faq details > :not(summary) {
+  margin: 0 16px 12px;
 }
 
 .warn-box {
@@ -339,8 +355,10 @@ a.card:hover {
   list-style: none;
 }
 .pill-list a {
-  display: inline-block;
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--blue-soft);
   text-decoration: none;
@@ -550,8 +568,10 @@ a.card:hover {
   gap: 4px;
 }
 .ws-print-link {
-  display: inline-block;
-  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
   font-weight: 600;
 }
 .ws-print {
@@ -750,7 +770,7 @@ a.card:hover {
 }
 @media (max-width: 860px) {
   .creator {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .creator-form {
@@ -1093,6 +1113,21 @@ a.card:hover {
 }
 
 @media (max-width: 600px) {
+  /* Short option cards two per row on phones. */
+  .card-grid-compact {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .card-grid-compact .card {
+    padding: 12px;
+  }
+  .card-grid-compact .card b {
+    font-size: 1rem;
+  }
+  .card-grid-compact .card span {
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
   /* Picture cards two per row on phones, so lists of themes stay short. */
   .card-grid:has(.card-img) {
     grid-template-columns: 1fr 1fr;

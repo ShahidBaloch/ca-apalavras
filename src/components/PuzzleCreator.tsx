@@ -124,12 +124,24 @@ export default function PuzzleCreator({ initialSeed }: Props) {
             Jogar online
           </button>
         </div>
-        {puzzle.unplaced.length > 0 && (
-          <p class="warn-box no-print">
-            {puzzle.unplaced.length === 1 ? 'Não coube na grade' : 'Não couberam na grade'}: <b>{puzzle.unplaced.join(', ')}</b>. Aumente o tamanho, ative mais direções ou clique em
-            “Gerar outra grade”.
-          </p>
-        )}
+        {puzzle.unplaced.length > 0 && (() => {
+          const tooLong = puzzle.unplaced.filter((w) => normalizeWord(w).length > 20);
+          const others = puzzle.unplaced.filter((w) => normalizeWord(w).length <= 20);
+          return (
+            <p class="warn-box no-print">
+              {tooLong.length > 0 && (
+                <>
+                  {tooLong.length === 1 ? 'Grande demais para qualquer grade' : 'Grandes demais para qualquer grade'}: <b>{tooLong.join(', ')}</b>. O máximo é 20 letras: encurte ou divida em duas palavras.{' '}
+                </>
+              )}
+              {others.length > 0 && (
+                <>
+                  {others.length === 1 ? 'Não coube na grade' : 'Não couberam na grade'}: <b>{others.join(', ')}</b>. Aumente o tamanho, ative mais direções ou clique em “Gerar outra grade”.
+                </>
+              )}
+            </p>
+          );
+        })()}
         {!puzzle.placements.length ? (
           <p class="warn-box">Digite pelo menos uma palavra com 2 letras ou mais.</p>
         ) : mode === 'print' ? (
