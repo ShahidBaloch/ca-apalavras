@@ -33,6 +33,9 @@ const title = pageTitle.length < 35 && !pageTitle.includes(SITE.name) ? `${pageT
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
 const canonical = SITE.url + (path === '/' ? '/' : path.replace(/\/$/, ''));
 const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+// Google Analytics 4: only in the production build, and the browser loads it only on the live domain
+// (never on localhost, `npm run preview` or *.pages.dev previews).
+const gaId = import.meta.env.PROD ? SITE.gaId : '';
 
 const schemas: Record<string, unknown>[] = [...jsonLd];
 if (path === '/') {
@@ -104,6 +107,24 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="twitter:card" content="summary_large_image" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     {adClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
+    {gaId && (
+      <script is:inline define:vars={{ gaId, host: SITE.domain }}>
+        if (location.hostname === host) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+          var loadGa = function () {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            document.head.appendChild(s);
+          };
+          if (document.readyState === 'complete') loadGa();
+          else addEventListener('load', loadGa, { once: true });
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>

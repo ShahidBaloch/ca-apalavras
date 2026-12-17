@@ -5,6 +5,8 @@ export const SITE = {
   locale: 'pt_BR',
   /** Public contact address. Create this mailbox on the domain before launch. */
   contactEmail: 'contato@cacapalavrasonline.com',
+  /** Google Analytics 4 measurement ID. Loaded only on the live domain (see Layout.astro). */
+  gaId: 'G-8BC1RLWP5E',
   /** Date shown on the legal pages. */
   legalUpdated: '17 de dezembro de 2026',
 };
