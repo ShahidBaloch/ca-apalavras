@@ -98,7 +98,7 @@ import Figure from '../../components/Figure.astro';
     <p>{theme.ideas}</p>
     {ref && <p>Quer contar mais sobre o tema para a turma ou para a família? O verbete <a href={ref[0]} rel="noopener">{ref[1]}</a> da Wikipédia traz mais informações e algumas curiosidades.</p>}
     <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador</a>.</p>
-    <p>Outras formas de jogar: o <a href="/facil">nível fácil</a> para começar, o <a href="/dificil">nível difícil</a> para quem já é craque ou as <a href="/caca-palavras-para-imprimir/dificil">folhas difíceis de 15×15 e 18×18</a>.{['natal', 'pascoa'].includes(theme.slug) && <> Para a catequese ou a escola dominical, veja também o <a href="/temas/biblico">tema bíblico</a>.</>}{theme.slug === 'biblico' && <> Nas datas cristãs, combine com os temas <a href="/temas/natal">Natal</a> e <a href="/temas/pascoa">Páscoa</a>.</>}</p>
+    <p>Outras formas de jogar: o <a href="/facil">nível fácil</a> para começar, o <a href="/dificil">nível difícil</a> para quem já é craque ou as <a href="/caca-palavras-para-imprimir/dificil">folhas difíceis de 15×15 e 18×18</a>. Folhas de outros temas e séries estão na página de <a href="/caca-palavras-para-imprimir">caça-palavras para imprimir</a>.{['natal', 'pascoa'].includes(theme.slug) && <> Para a catequese ou a escola dominical, veja também o <a href="/temas/biblico">tema bíblico</a>.</>}{theme.slug === 'biblico' && <> Nas datas cristãs, combine com os temas <a href="/temas/natal">Natal</a> e <a href="/temas/pascoa">Páscoa</a>.</>}</p>
   </section>
 
   {related.length > 0 && (

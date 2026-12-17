@@ -573,11 +573,11 @@ export default function WordSearchGame(props: Props) {
               <span aria-hidden="true">🖨 </span>Imprimir
             </button>
             <span class="ws-font" role="group" aria-label="Tamanho das letras">
-              <button type="button" class="btn" onClick={() => changeScale(-0.1)} aria-label="Diminuir letras">
-                A−
+              <button type="button" class="btn" onClick={() => changeScale(-0.1)} title="Diminuir letras">
+                A−<span class="sr-only"> (diminuir letras)</span>
               </button>
-              <button type="button" class="btn" onClick={() => changeScale(0.1)} aria-label="Aumentar letras">
-                A+
+              <button type="button" class="btn" onClick={() => changeScale(0.1)} title="Aumentar letras">
+                A+<span class="sr-only"> (aumentar letras)</span>
               </button>
             </span>
           </div>

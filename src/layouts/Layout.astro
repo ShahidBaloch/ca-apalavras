@@ -26,8 +26,8 @@ interface Props {
 }
 
 const { title: pageTitle, description, jsonLd = [], breadcrumbs, faq, noindex = false, ogType = 'website', ogImage: ogImageProp, ogKey } = Astro.props;
-const ogImage = ogKey ? IMAGES[ogKey].src : (ogImageProp ?? '/og.png');
-const [ogW, ogH] = ogKey ? [960, 504] : [1200, 630];
+const ogImage = ogKey ? (IMAGES[ogKey].og ?? IMAGES[ogKey].src) : (ogImageProp ?? '/og.png');
+const [ogW, ogH] = ogKey && !IMAGES[ogKey].og ? [960, 504] : [1200, 630];
 // Short titles (legal pages, contact) get the brand so results show whose page it is.
 const title = pageTitle.length < 35 && !pageTitle.includes(SITE.name) ? `${pageTitle} | ${SITE.name}` : pageTitle;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
@@ -81,12 +81,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <>
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="pt" href={canonical} />
+        <link rel="alternate" hreflang="pt-BR" href={canonical} />
         <link rel="alternate" hreflang="x-default" href={canonical} />
       </>
     )}
     <meta name="theme-color" content="#1e4e8c" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={ogType} />
@@ -107,7 +109,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="/" class="logo" aria-label={`${SITE.name} — início`}>
+        <a href="/" class="logo">
           <span class="logo-mark" aria-hidden="true">CP</span>
           <span>Caça Palavras <b>Online</b></span>
         </a>

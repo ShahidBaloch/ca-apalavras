@@ -31,7 +31,7 @@ const schema = {
   publisher: { '@type': 'Organization', '@id': SITE.url + '/#organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512, ...licenseFields() } },
 };
 ---
-<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" ogImage={d.image} breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: d.title, label: d.cardTitle, href: path }]} jsonLd={[schema]}>
+<Layout title={d.seoTitle ?? d.title} description={d.description} ogType="article" ogImage={d.image.replace(/^\/images\/blog\/(.+)\.webp$/, '/og/$1.jpg')} breadcrumbs={[{ name: 'Blog', href: '/blog' }, { name: d.title, label: d.cardTitle, href: path }]} jsonLd={[schema]}>
   <article class="prose post">
     <header>
       <p class="post-meta"><span>{d.category}</span> · <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time>{d.updated && d.updated.getTime() !== d.date.getTime() && <> · atualizado em <time datetime={d.updated.toISOString().slice(0, 10)}>{fmtDate(d.updated)}</time></>} · {readingMinutes(post.body ?? '')} min de leitura</p>

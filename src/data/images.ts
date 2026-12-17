@@ -2,6 +2,7 @@
 export interface SiteImage {
   src: string;
   small: string;
+  og?: string;
   alt: string;
 }
 
@@ -9,176 +10,211 @@ export const IMAGES: Record<string, SiteImage> = {
   "tema-animais": {
     "src": "/images/temas/tema-animais.webp",
     "small": "/images/temas/tema-animais-480.webp",
+    "og": "/og/tema-animais.jpg",
     "alt": "Caça-palavras de Animais resolvido, com as palavras Cachorro, Cavalo, Galinha, Gato, Pato, Porco, Vaca marcadas na grade"
   },
   "tema-frutas": {
     "src": "/images/temas/tema-frutas.webp",
     "small": "/images/temas/tema-frutas-480.webp",
+    "og": "/og/tema-frutas.jpg",
     "alt": "Caça-palavras de Frutas resolvido, com as palavras Abacaxi, Banana, Laranja, Maçã, Manga, Melancia, Uva marcadas na grade"
   },
   "tema-cores": {
     "src": "/images/temas/tema-cores.webp",
     "small": "/images/temas/tema-cores-480.webp",
+    "og": "/og/tema-cores.jpg",
     "alt": "Caça-palavras de Cores resolvido, com as palavras Amarelo, Azul, Laranja, Rosa, Roxo, Verde, Vermelho marcadas na grade"
   },
   "tema-brinquedos": {
     "src": "/images/temas/tema-brinquedos.webp",
     "small": "/images/temas/tema-brinquedos-480.webp",
+    "og": "/og/tema-brinquedos.jpg",
     "alt": "Caça-palavras de Brinquedos e Brincadeiras resolvido, com as palavras Bola, Boneca, Carrinho, Ioiô, Peteca, Pião, Pipa marcadas na grade"
   },
   "tema-material-escolar": {
     "src": "/images/temas/tema-material-escolar.webp",
     "small": "/images/temas/tema-material-escolar-480.webp",
+    "og": "/og/tema-material-escolar.jpg",
     "alt": "Caça-palavras de Material Escolar resolvido, com as palavras Borracha, Caderno, Caneta, Lápis, Livro, Régua, Tesoura marcadas na grade"
   },
   "tema-corpo-humano": {
     "src": "/images/temas/tema-corpo-humano.webp",
     "small": "/images/temas/tema-corpo-humano-480.webp",
+    "og": "/og/tema-corpo-humano.jpg",
     "alt": "Caça-palavras do Corpo Humano resolvido, com as palavras Boca, Cabeça, Nariz, Olho, Ombro, Orelha, Pescoço marcadas na grade"
   },
   "tema-profissoes": {
     "src": "/images/temas/tema-profissoes.webp",
     "small": "/images/temas/tema-profissoes-480.webp",
+    "og": "/og/tema-profissoes.jpg",
     "alt": "Caça-palavras de Profissões resolvido, com as palavras Advogado, Bombeiro, Dentista, Engenheiro, Médico, Policial, Professor marcadas na grade"
   },
   "tema-paises": {
     "src": "/images/temas/tema-paises.webp",
     "small": "/images/temas/tema-paises-480.webp",
+    "og": "/og/tema-paises.jpg",
     "alt": "Caça-palavras de Países resolvido, com as palavras Argentina, Brasil, Chile, Paraguai, Peru, Portugal, Uruguai marcadas na grade"
   },
   "tema-comidas-brasileiras": {
     "src": "/images/temas/tema-comidas-brasileiras.webp",
     "small": "/images/temas/tema-comidas-brasileiras-480.webp",
+    "og": "/og/tema-comidas-brasileiras.jpg",
     "alt": "Caça-palavras de Comidas Brasileiras resolvido, com as palavras Arroz, Coxinha, Farofa, Feijão, Feijoada, Pastel marcadas na grade"
   },
   "tema-esportes": {
     "src": "/images/temas/tema-esportes.webp",
     "small": "/images/temas/tema-esportes-480.webp",
+    "og": "/og/tema-esportes.jpg",
     "alt": "Caça-palavras de Esportes resolvido, com as palavras Basquete, Ciclismo, Corrida, Futebol, Natação, Tênis, Vôlei marcadas na grade"
   },
   "tema-natureza": {
     "src": "/images/temas/tema-natureza.webp",
     "small": "/images/temas/tema-natureza-480.webp",
+    "og": "/og/tema-natureza.jpg",
     "alt": "Caça-palavras de Natureza resolvido, com as palavras Árvore, Flor, Floresta, Folha, Mar, Montanha, Rio marcadas na grade"
   },
   "tema-transportes": {
     "src": "/images/temas/tema-transportes.webp",
     "small": "/images/temas/tema-transportes-480.webp",
+    "og": "/og/tema-transportes.jpg",
     "alt": "Caça-palavras de Meios de Transporte resolvido, com as palavras Avião, Barco, Bicicleta, Carro, Navio, Ônibus, Trem marcadas na grade"
   },
   "tema-biblico": {
     "src": "/images/temas/tema-biblico.webp",
     "small": "/images/temas/tema-biblico-480.webp",
+    "og": "/og/tema-biblico.jpg",
     "alt": "Caça-palavras Bíblico resolvido, com as palavras Abraão, Davi, Golias, Jesus, José, Maria, Moisés marcadas na grade"
   },
   "tema-natal": {
     "src": "/images/temas/tema-natal.webp",
     "small": "/images/temas/tema-natal-480.webp",
+    "og": "/og/tema-natal.jpg",
     "alt": "Caça-palavras de Natal resolvido, com as palavras Árvore, Estrela, Natal, Papai Noel, Presente, Rena, Trenó marcadas na grade"
   },
   "tema-copa-do-mundo": {
     "src": "/images/temas/tema-copa-do-mundo.webp",
     "small": "/images/temas/tema-copa-do-mundo-480.webp",
+    "og": "/og/tema-copa-do-mundo.jpg",
     "alt": "Caça-palavras da Copa do Mundo resolvido, com as palavras Bola, Camisa, Copa, Futebol, Gol, Seleção, Taça marcadas na grade"
   },
   "tema-pascoa": {
     "src": "/images/temas/tema-pascoa.webp",
     "small": "/images/temas/tema-pascoa-480.webp",
+    "og": "/og/tema-pascoa.jpg",
     "alt": "Caça-palavras de Páscoa resolvido, com as palavras Cenoura, Cesta, Chocolate, Coelho, Ovo, Páscoa marcadas na grade"
   },
   "tema-dia-das-maes": {
     "src": "/images/temas/tema-dia-das-maes.webp",
     "small": "/images/temas/tema-dia-das-maes-480.webp",
+    "og": "/og/tema-dia-das-maes.jpg",
     "alt": "Caça-palavras do Dia das Mães resolvido, com as palavras Abraço, Amor, Beijo, Carinho, Flor, Mãe, Rosa marcadas na grade"
   },
   "tema-festa-junina": {
     "src": "/images/temas/tema-festa-junina.webp",
     "small": "/images/temas/tema-festa-junina-480.webp",
+    "og": "/og/tema-festa-junina.jpg",
     "alt": "Caça-palavras de Festa Junina resolvido, com as palavras Balão, Canjica, Fogueira, Pamonha, Pipoca, Quadrilha marcadas na grade"
   },
   "tema-folclore": {
     "src": "/images/temas/tema-folclore.webp",
     "small": "/images/temas/tema-folclore-480.webp",
+    "og": "/og/tema-folclore.jpg",
     "alt": "Caça-palavras do Folclore resolvido, com as palavras Boitatá, Boto, Curupira, Iara, Lobisomem, Saci marcadas na grade"
   },
   "tema-carnaval": {
     "src": "/images/temas/tema-carnaval.webp",
     "small": "/images/temas/tema-carnaval-480.webp",
+    "og": "/og/tema-carnaval.jpg",
     "alt": "Caça-palavras de Carnaval resolvido, com as palavras Carnaval, Confete, Fantasia, Frevo, Marchinha, Máscara, Samba marcadas na grade"
   },
   "serie-1-ano": {
     "src": "/images/paginas/serie-1-ano.webp",
     "small": "/images/paginas/serie-1-ano-480.webp",
+    "og": "/og/serie-1-ano.jpg",
     "alt": "Caça-palavras do 1º ano com grade 8×8 e o tema Animais, com as respostas destacadas"
   },
   "serie-2-ano": {
     "src": "/images/paginas/serie-2-ano.webp",
     "small": "/images/paginas/serie-2-ano-480.webp",
+    "og": "/og/serie-2-ano.jpg",
     "alt": "Caça-palavras do 2º ano com grade 10×10 e o tema Palavras com NH, LH e CH, com as respostas destacadas"
   },
   "serie-3-ano": {
     "src": "/images/paginas/serie-3-ano.webp",
     "small": "/images/paginas/serie-3-ano-480.webp",
+    "og": "/og/serie-3-ano.jpg",
     "alt": "Caça-palavras do 3º ano com grade 12×12 e o tema Sistema solar, com as respostas destacadas"
   },
   "serie-4-ano": {
     "src": "/images/paginas/serie-4-ano.webp",
     "small": "/images/paginas/serie-4-ano-480.webp",
+    "og": "/og/serie-4-ano.jpg",
     "alt": "Caça-palavras do 4º ano com grade 14×14 e o tema Capitais do Brasil, com as respostas destacadas"
   },
   "portugues": {
     "src": "/images/paginas/portugues.webp",
     "small": "/images/paginas/portugues-480.webp",
+    "og": "/og/portugues.jpg",
     "alt": "Caça-palavras de português com substantivos como Árvore, Cachorro, Caminho, com as respostas marcadas"
   },
   "ingles": {
     "src": "/images/paginas/ingles.webp",
     "small": "/images/paginas/ingles-480.webp",
+    "og": "/og/ingles.jpg",
     "alt": "Caça-palavras em inglês de cores com tradução: Black = preto, Blue = azul, Green = verde, Pink = rosa, Red = vermelho"
   },
   "facil": {
     "src": "/images/paginas/facil.webp",
     "small": "/images/paginas/facil-480.webp",
+    "og": "/og/facil.jpg",
     "alt": "Caça-palavras fácil 10×10 com letras grandes e palavras de animais na horizontal e na vertical"
   },
   "dificil": {
     "src": "/images/paginas/dificil.webp",
     "small": "/images/paginas/dificil-480.webp",
+    "og": "/og/dificil.jpg",
     "alt": "Caça-palavras difícil 15×15 com palavras nas 8 direções, inclusive de trás para frente, com as respostas marcadas"
   },
   "infantil": {
     "src": "/images/paginas/infantil.webp",
     "small": "/images/paginas/infantil-480.webp",
+    "og": "/og/infantil.jpg",
     "alt": "Caça-palavras infantil 8×8 com animais e cores alegres, com as palavras encontradas marcadas"
   },
   "imprimir": {
     "src": "/images/paginas/imprimir.webp",
     "small": "/images/paginas/imprimir-480.webp",
+    "og": "/og/imprimir.jpg",
     "alt": "Duas folhas A4 de caça-palavras para imprimir, uma de Natal e uma de animais, com espaço para nome e data"
   },
   "imprimir-dificil": {
     "src": "/images/paginas/imprimir-dificil.webp",
     "small": "/images/paginas/imprimir-dificil-480.webp",
+    "og": "/og/imprimir-dificil.jpg",
     "alt": "Folha de caça-palavras difícil para imprimir ao lado do gabarito com todas as respostas marcadas"
   },
   "criar": {
     "src": "/images/paginas/criar.webp",
     "small": "/images/paginas/criar-480.webp",
+    "og": "/og/criar.jpg",
     "alt": "Gerador de caça-palavras: uma lista de palavras de material escolar vira uma grade pronta com as respostas marcadas"
   },
   "temas": {
     "src": "/images/paginas/temas.webp",
     "small": "/images/paginas/temas-480.webp",
+    "og": "/og/temas.jpg",
     "alt": "Quatro caça-palavras de temas diferentes: Natal, Festa Junina, Animais e Frutas"
   },
   "home": {
     "src": "/images/paginas/home.webp",
     "small": "/images/paginas/home-480.webp",
+    "og": "/og/home.jpg",
     "alt": "Partida de caça-palavras online em andamento: 5 de 8 palavras encontradas em 42 segundos"
   },
   "sobre": {
     "src": "/images/paginas/sobre.webp",
     "small": "/images/paginas/sobre-480.webp",
+    "og": "/og/sobre.jpg",
     "alt": "Ícones de grátis, impressão e celular: o Caça Palavras Online funciona sem cadastro em qualquer aparelho"
   }
 };

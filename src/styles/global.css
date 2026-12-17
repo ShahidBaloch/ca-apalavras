@@ -455,6 +455,12 @@ a.card:hover {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Tablet portrait: the list sits below the grid, so keep the grid short enough to show the start of the list. */
+@media (min-width: 600px) and (max-width: 820px) and (orientation: portrait) {
+  .ws-board {
+    max-width: min(680px, 62vh);
+  }
+}
 .ws-board.wrong {
   animation: shake 0.3s;
 }

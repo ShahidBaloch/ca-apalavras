@@ -34,11 +34,11 @@ export const GRADES: Grade[] = [
     size: 8,
     count: 6,
     dirs: HV,
-    title: 'Caça Palavras 1º Ano para Imprimir (Alfabetização)',
+    title: 'Caça Palavras 1º Ano para Imprimir em Letra Bastão',
     description:
       'Caça palavras 1º ano para alfabetização: palavras curtas, letras grandes e gabarito. Imprima as folhas grátis em A4 ou jogue online com a turma.',
     intro:
-      'Atividades de caça-palavras pensadas para a alfabetização: grade 8×8, palavras só na horizontal e na vertical, letras maiúsculas grandes e palavras curtas, quase todas de uma a três sílabas. Cada folha vem com gabarito.',
+      'Atividades de caça-palavras pensadas para a alfabetização: grade 8×8, palavras só na horizontal e na vertical, letras maiúsculas grandes (a letra bastão) e palavras curtas, quase todas de uma a três sílabas. Cada folha vem com gabarito.',
     skills: ['Reconhecimento das letras do alfabeto', 'Leitura de palavras simples e curtas', 'Atenção e coordenação visual'],
     classroom:
       'No 1º ano, a grade funciona melhor como atividade curta, de 10 a 15 minutos, logo depois de uma leitura em voz alta. Comece lendo a lista com a turma e batendo palmas para separar as sílabas: GA-TO, PA-TO, SA-PO. Depois, mostre como achar a primeira letra na grade e seguir para a direita ou para baixo. Quem ainda não lê pode procurar pela forma das letras, comparando com a lista. Os temas Família e Coisas da casa ligam o jogo ao dia a dia: a criança encontra MÃE e CAMA e depois fala sobre a própria casa. Ao terminar, peça que cada aluno copie no caderno duas palavras encontradas e faça um desenho delas. Na correção, projete o gabarito na lousa e deixe cada criança conferir a própria folha. Se a turma for grande, organize duplas: um aluno lê a palavra e o outro procura.',
