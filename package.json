@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "images": "node scripts/make-images.ts"
+    "images": "node scripts/make-images.ts",
+    "check:seo": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",
