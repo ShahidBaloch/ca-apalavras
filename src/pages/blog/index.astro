@@ -2,12 +2,14 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { fmtDate, readingMinutes } from '../../lib/dates';
+import { imageSchema } from '../../lib/seo';
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const title = 'Blog do Caça Palavras: Dicas, Atividades e Ideias';
-const description = 'Dicas para jogar caça palavras, ideias de atividades para sala de aula, calendário de datas comemorativas e tutoriais para criar o seu.';
+const title = 'Blog do Caça Palavras: Dicas, Regras, Atividades e Ideias';
+const coverSchemas = posts.map((p) => imageSchema(p.data.image, p.data.imageAlt, 1200, 630));
+const description = 'Dicas para jogar caça palavras, atividades para sala de aula, calendário de datas comemorativas e tutoriais para criar o seu. Leia e use hoje mesmo.';
 ---
-<Layout title={title} description={description} breadcrumbs={[{ name: 'Blog', href: '/blog' }]}>
+<Layout title={title} description={description} breadcrumbs={[{ name: 'Blog', href: '/blog' }]} jsonLd={coverSchemas}>
   <h1>Blog do Caça Palavras</h1>
   <p class="lead">Dicas para jogar melhor o caça-palavras, atividades para professores e ideias para cada época do ano.</p>
   <ul class="post-list">
@@ -15,7 +17,7 @@ const description = 'Dicas para jogar caça palavras, ideias de atividades para 
       <li>
         <article class="post-card">
           <div class="post-thumb">
-            <img src={p.data.image.replace('.webp', '-480.webp')} width="480" height="252" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={p.data.image.replace('.webp', '-480.webp')} width="480" height="252" alt={p.data.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           </div>
           <div>
           <p class="post-meta"><span>{p.data.category}</span> · <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time> · {readingMinutes(p.body ?? '')} min de leitura</p>
@@ -28,7 +30,7 @@ const description = 'Dicas para jogar caça palavras, ideias de atividades para 
   </ul>
 
   <section class="prose">
-    <h2>Sobre o que escrevemos</h2>
+    <h2>Sobre o que escrevemos no blog de caça palavras</h2>
     <p>Os artigos são curtos e práticos, pensados para quem joga por diversão e para quem usa a atividade com crianças, alunos ou familiares.</p>
     <ul>
       <li><b>Dicas:</b> técnicas para encontrar as palavras mais rápido, como começar pela primeira letra e procurar letras raras como J, X e Z.</li>
@@ -36,9 +38,9 @@ const description = 'Dicas para jogar caça palavras, ideias de atividades para 
       <li><b>Bem-estar:</b> ideias para jogar com conforto, com letra grande e no nível certo, inclusive para pessoas mais velhas.</li>
       <li><b>Tutoriais:</b> passo a passo para montar uma grade com as suas palavras e imprimir com gabarito.</li>
     </ul>
-    <p>Todos os artigos levam a uma página onde dá para praticar na hora: o jogo online, as folhas para imprimir ou o gerador. A ideia é ler em poucos minutos e já colocar a dica em prática, na tela ou no papel.</p>
+    <p>Todos os artigos levam a uma página onde dá para praticar na hora: o <a href="/">jogo online</a>, as <a href="/caca-palavras-para-imprimir">folhas para imprimir</a> ou o <a href="/criar-caca-palavras">gerador</a>. A ideia é ler em poucos minutos e já colocar a dica em prática, na tela ou no papel.</p>
     <h2>Como os artigos são escritos</h2>
-    <p>Cada texto nasce de uma dúvida real: perguntas que chegam pelo contato, dificuldades que professores relatam ao usar as folhas e dúvidas de quem joga pela primeira vez. Escrevemos em português do Brasil, em linguagem direta, e revisamos as informações antes de publicar. Quando um artigo cita uma regra, como o tamanho de grade indicado para cada série, ela é a mesma usada no jogo e nas folhas do site.</p>
+    <p>Cada texto nasce de uma dúvida real: perguntas que chegam pelo contato, dificuldades que professores relatam ao usar as folhas e dúvidas de quem joga pela primeira vez. Conferimos as informações em fontes como a <a href="https://basenacionalcomum.mec.gov.br/" rel="noopener">BNCC</a> e a <a href="https://pt.wikipedia.org/wiki/Ca%C3%A7a-palavras" rel="noopener">Wikipédia</a>. Escrevemos em português do Brasil, em linguagem direta, e revisamos as informações antes de publicar. Quando um artigo cita uma regra, como o tamanho de grade indicado para cada série, ela é a mesma usada no jogo e nas folhas do site.</p>
     <p>Revisamos os artigos quando o site muda, para que as instruções continuem valendo. A data de publicação aparece no topo de cada texto, junto com o tempo estimado de leitura.</p>
     <p>Tem uma sugestão de assunto? Escreva pela página de <a href="/contato">contato</a>. Os pedidos de professores e famílias ajudam a escolher os próximos artigos.</p>
   </section>

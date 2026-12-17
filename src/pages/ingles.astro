@@ -9,9 +9,9 @@ import { staticPuzzle } from '../lib/static';
 import { LEVELS } from '../lib/puzzle';
 import { gameSchema } from '../lib/seo';
 
-const title = 'Caça Palavras em Inglês com Tradução — para Imprimir e Online';
+const title = 'Caça Palavras em Inglês com Tradução: Imprima ou Jogue';
 const description =
-  'Caça palavras em inglês com tradução: colors, numbers, animals, family, fruits, school e days of the week. Folhas para imprimir com gabarito e jogo online.';
+  'Caça palavras em inglês com tradução: colors, numbers, animals, family, fruits e school. Imprima as folhas com gabarito ou jogue online grátis.';
 
 const spec = { size: 11, count: 9, dirs: LEVELS.facil.dirs };
 const sheets = INGLES_SETS.map((s, i) => ({
@@ -49,7 +49,11 @@ import Figure from '../components/Figure.astro';
       <li>Cubra a tradução e tente lembrar o significado.</li>
       <li>Depois do jogo, escreva uma frase simples com cada palavra (“My dog is brown”).</li>
     </ul>
-    <p>Quer outro vocabulário? Use o <a href="/criar-caca-palavras">gerador</a> com a lista da sua aula. Para a aula de língua materna, há também o <a href="/portugues">jogo de português</a> e as folhas do <a href="/4-ano">4º ano</a>.</p>
+    <h2>Os temas de vocabulário</h2>
+    <p>São sete listas: cores, números, animais, família, frutas, material escolar e dias da semana. Cada palavra em inglês aparece com a tradução ao lado, então a folha também funciona como um pequeno glossário. Algumas palavras lembram o português e dão confiança logo no começo, como banana, tiger e lemon. Outras enganam: pen é caneta, e não pena, e orange serve tanto para a fruta quanto para a cor. Em inglês, os dias da semana começam com letra maiúscula, ao contrário do português, um detalhe que vale mostrar à turma. Os números ajudam a revisar a escrita por extenso, e a família traz palavras úteis para se apresentar, como mother, father e brother. Com os dias da semana, a turma pode montar a própria agenda em inglês.</p>
+    <h2>Dicas para professores de inglês</h2>
+    <p>A grade rende mais quando vem antes de um exercício oral. Primeiro a turma encontra as palavras; depois, cada aluno usa duas delas numa pergunta para o colega, como “Is your pencil blue?”. Com os menores, cante uma música das cores ou dos números antes do jogo. Para revisar antes da prova, imprima a folha e peça que os alunos escrevam a tradução sem olhar a lista. A pronúncia muda entre o inglês britânico e o americano, então escolha um modelo e mantenha durante o ano.</p>
+    <p>Para ouvir a pronúncia de cada palavra, procure no <a href="https://dictionary.cambridge.org/pt/dicionario/ingles-portugues/" rel="noopener">dicionário inglês-português de Cambridge</a>. Quer outro vocabulário? Use o <a href="/criar-caca-palavras">gerador</a> com a lista da sua aula. Para a aula de língua materna, há também o <a href="/portugues">jogo de português</a> e as folhas do <a href="/4-ano">4º ano</a>.</p>
   </section>
 
   <Faq items={faq} />

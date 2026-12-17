@@ -18,6 +18,8 @@ export interface Grade {
   description: string;
   intro: string;
   skills: string[];
+  /** How to run the activity with this grade (unique per page). */
+  classroom: string;
   sets: WordSet[];
 }
 
@@ -34,10 +36,12 @@ export const GRADES: Grade[] = [
     dirs: HV,
     title: 'Caça Palavras 1º Ano para Imprimir (Alfabetização)',
     description:
-      'Caça palavras 1º ano para alfabetização: palavras curtas, letras grandes e gabarito. Imprima grátis ou jogue online.',
+      'Caça palavras 1º ano para alfabetização: palavras curtas, letras grandes e gabarito. Imprima as folhas grátis em A4 ou jogue online com a turma.',
     intro:
       'Atividades de caça-palavras pensadas para a alfabetização: grade 8×8, apenas horizontal e vertical, letras maiúsculas grandes e palavras curtas, quase todas de uma a três sílabas. Cada folha vem com gabarito.',
     skills: ['Reconhecimento das letras do alfabeto', 'Leitura de palavras simples e curtas', 'Atenção e coordenação visual'],
+    classroom:
+      'No 1º ano, a grade funciona melhor como atividade curta, de 10 a 15 minutos, logo depois de uma leitura em voz alta. Comece lendo a lista com a turma e batendo palmas para separar as sílabas: GA-TO, PA-TO, SA-PO. Depois, mostre como achar a primeira letra na grade e seguir para a direita ou para baixo. Quem ainda não lê pode procurar pela forma das letras, comparando com a lista. Os temas Família e Coisas da casa ligam o jogo ao dia a dia: a criança encontra MÃE e CAMA e depois fala sobre a própria casa. Ao terminar, peça que cada aluno copie no caderno duas palavras encontradas e faça um desenho delas. Na correção, projete o gabarito na lousa e deixe cada criança conferir a própria folha. Se a turma for grande, organize duplas: um aluno lê a palavra e o outro procura.',
     sets: [
       { slug: 'animais', name: 'Animais', words: ['Gato', 'Pato', 'Sapo', 'Rato', 'Vaca', 'Boi', 'Urso', 'Leão', 'Peixe', 'Galo', 'Bode', 'Foca', 'Lobo', 'Mico'] },
       { slug: 'familia', name: 'Família', words: ['Pai', 'Mãe', 'Avó', 'Avô', 'Tia', 'Tio', 'Irmão', 'Bebê', 'Primo', 'Prima', 'Filho', 'Filha'] },
@@ -53,12 +57,14 @@ export const GRADES: Grade[] = [
     size: 10,
     count: 8,
     dirs: HV,
-    title: 'Caça Palavras 2º Ano para Imprimir com Gabarito',
+    title: 'Caça Palavras 2º Ano para Imprimir com Gabarito Grátis',
     description:
-      'Caça palavras 2º ano: dígrafos NH, LH e CH, escola, corpo humano e alimentos. Folhas grátis para imprimir com gabarito.',
+      'Caça palavras 2º ano: dígrafos NH, LH e CH, escola, corpo humano e alimentos. Imprima grátis as folhas A4 com gabarito ou jogue online com a turma.',
     intro:
       'Para o 2º ano, o caça-palavras ganha palavras um pouco mais longas e os dígrafos NH, LH e CH. A grade é 10×10, ainda só na horizontal e na vertical.',
     skills: ['Leitura de palavras com dígrafos (NH, LH, CH)', 'Ampliação de vocabulário', 'Escrita ortográfica'],
+    classroom:
+      'No 2º ano, a turma já lê palavras inteiras, então dá para focar na escrita. A folha de NH, LH e CH é a mais usada: antes de jogar, leia em voz alta pares como sono e sonho, ou bico e bicho, e mostre como uma letra muda o som e o sentido. Depois do jogo, os alunos podem separar as palavras encontradas em três colunas, uma para cada dígrafo. Com os temas Escola e Alimentos, peça uma frase curta com duas palavras da lista, como “O lanche tem pão e suco”. A grade 10×10 cabe em meia aula. Em turmas com níveis diferentes, imprima a mesma folha para todos e ofereça o gabarito como apoio para quem precisar. Quem terminar antes pode montar uma grade nova no gerador com palavras do livro de leitura. Uma semana depois, repita a mesma folha e veja se a turma termina mais rápido.',
     sets: [
       { slug: 'nh-lh-ch', name: 'Palavras com NH, LH e CH', words: ['Ninho', 'Galinha', 'Minhoca', 'Banho', 'Sonho', 'Unha', 'Olho', 'Folha', 'Abelha', 'Coelho', 'Milho', 'Chuva', 'Chave', 'Bicho', 'Chinelo', 'Mochila'] },
       { slug: 'escola', name: 'Escola', words: ['Lápis', 'Caderno', 'Borracha', 'Régua', 'Livro', 'Mochila', 'Estojo', 'Tesoura', 'Recreio', 'Lanche', 'Aluno', 'Quadro'] },
@@ -76,10 +82,12 @@ export const GRADES: Grade[] = [
     dirs: HVD,
     title: 'Caça Palavras 3º Ano: Ciências, Geografia e Português',
     description:
-      'Caça palavras 3º ano com temas de ciências, geografia e português. Grade 12×12 com diagonais e gabarito. Grátis para imprimir.',
+      'Caça palavras 3º ano com temas de ciências, geografia e português. Grade 12×12 com diagonais e gabarito. Imprima grátis ou jogue online com a turma.',
     intro:
       'No 3º ano, o caça-palavras vira ferramenta para revisar conteúdo: planetas, partes da planta, estados do Brasil e classes de palavras. Grade 12×12, agora também na diagonal.',
     skills: ['Vocabulário de ciências e geografia', 'Classes de palavras (verbos e adjetivos)', 'Busca visual em várias direções'],
+    classroom:
+      'No 3º ano, as folhas entram nas aulas de ciências, geografia e português. A grade 12×12 tem diagonais, então vale mostrar no quadro, antes de começar, como uma palavra pode descer na diagonal. No Sistema solar, a turma pode colocar os planetas encontrados em ordem de distância do Sol, de Mercúrio a Netuno. Em Partes da planta, cada palavra vira uma etiqueta num desenho grande feito pela turma. As folhas de Verbos e Adjetivos ajudam a revisar classes de palavras: depois do jogo, os alunos escrevem uma frase com um verbo e um adjetivo da grade. Os Estados do Brasil combinam com um mapa pintado por região. Para manter o ritmo, combine um tempo, como 15 minutos, e deixe o gabarito para a correção coletiva.',
     sets: [
       { slug: 'sistema-solar', name: 'Sistema solar', words: ['Mercúrio', 'Vênus', 'Terra', 'Marte', 'Júpiter', 'Saturno', 'Urano', 'Netuno', 'Sol', 'Lua', 'Estrela', 'Cometa', 'Órbita', 'Galáxia', 'Planeta'] },
       { slug: 'plantas', name: 'Partes da planta', words: ['Raiz', 'Caule', 'Folha', 'Flor', 'Fruto', 'Semente', 'Pólen', 'Seiva', 'Broto', 'Tronco', 'Galho', 'Pétala'] },
@@ -97,10 +105,12 @@ export const GRADES: Grade[] = [
     dirs: ALL,
     title: 'Caça Palavras 4º Ano para Imprimir (Nível Desafio)',
     description:
-      'Caça palavras 4º ano: capitais, ciclo da água, matemática e história do Brasil. Grade 14×14 em 8 direções, com gabarito.',
+      'Caça palavras 4º ano: capitais, ciclo da água, matemática e história do Brasil. Grade 14×14 em 8 direções e gabarito. Imprima grátis ou jogue online.',
     intro:
       'Folhas de caça-palavras mais desafiadoras para o 4º ano: grade 14×14, palavras em todas as direções (inclusive de trás para frente) e vocabulário das disciplinas. Funciona bem como tarefa de casa ou atividade de revisão.',
     skills: ['Vocabulário específico das disciplinas', 'Ortografia de palavras longas', 'Concentração e estratégia de busca'],
+    classroom:
+      'No 4º ano, as grades de 14×14 em oito direções pedem estratégia. Antes de começar, lembre a turma de procurar primeiro as letras menos comuns, como X, Z e Q, e de conferir também as palavras de trás para frente. As listas trazem termos que aparecem nas provas, como evaporação, condensação, numerador e independência. Uma boa sequência é jogar primeiro e depois pedir que cada aluno explique três palavras encontradas com as próprias palavras. No tema Capitais do Brasil, a turma pode ligar cada capital ao seu estado. Em História do Brasil, as palavras viram uma linha do tempo, de Cabral à República. Como as palavras são longas, a ortografia também ganha atenção: peça que copiem no caderno as cinco mais difíceis, com os acentos corretos.',
     sets: [
       { slug: 'capitais', name: 'Capitais do Brasil', words: ['Brasília', 'Salvador', 'Recife', 'Fortaleza', 'Manaus', 'Belém', 'Curitiba', 'Goiânia', 'Natal', 'Maceió', 'Aracaju', 'Teresina', 'Palmas', 'Macapá', 'Cuiabá', 'Vitória'] },
       { slug: 'ciclo-da-agua', name: 'Ciclo da água', words: ['Evaporação', 'Condensação', 'Precipitação', 'Nuvem', 'Chuva', 'Vapor', 'Oceano', 'Rio', 'Geleira', 'Orvalho', 'Granizo', 'Aquífero', 'Infiltração', 'Neblina'] },

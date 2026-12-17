@@ -2,12 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
-<Layout title="Aviso Legal" description="Aviso legal do Caça Palavras Online: finalidade do conteúdo, uso educativo, anúncios de terceiros e limitação de responsabilidade." breadcrumbs={[{ name: 'Aviso Legal', href: '/aviso-legal' }]}>
+<Layout title="Aviso Legal do Caça Palavras Online: Uso e Responsabilidade" description="Aviso legal do Caça Palavras Online: finalidade do conteúdo, uso educativo, anúncios de terceiros e limites de responsabilidade. Leia antes de usar o site." breadcrumbs={[{ name: 'Aviso Legal', href: '/aviso-legal' }]}>
   <article class="prose">
-    <h1>Aviso Legal</h1>
+    <h1>Aviso Legal do Caça Palavras Online</h1>
     <p><small>Última atualização: {SITE.legalUpdated}</small></p>
 
-    <h2>Finalidade do conteúdo</h2>
+    <h2>Finalidade do conteúdo do Caça Palavras Online</h2>
     <p>Este site ({SITE.domain}) oferece passatempos e atividades educativas com palavras escondidas em grades de letras. O conteúdo tem finalidade de entretenimento e de apoio pedagógico e não substitui o planejamento de um professor ou a orientação de um profissional de saúde.</p>
 
     <h2>Textos do blog</h2>
@@ -17,7 +17,7 @@ import { SITE } from '../data/site';
     <p>Revisamos as listas de palavras e os textos com cuidado, mas erros podem acontecer. Se encontrar algum, avise-nos pela página de <a href="/contato">contato</a> e corrigiremos.</p>
 
     <h2>Anúncios e links de terceiros</h2>
-    <p>Os anúncios exibidos são fornecidos por terceiros, como o Google AdSense. Não endossamos produtos ou serviços anunciados e não somos responsáveis por sites externos acessados a partir de anúncios ou links.</p>
+    <p>Os anúncios exibidos são fornecidos por terceiros, como o Google AdSense. Não endossamos produtos ou serviços anunciados e não somos responsáveis por sites externos acessados a partir de anúncios ou links. Como os anúncios usam cookies está explicado na <a href="/politica-de-cookies">Política de Cookies</a>.</p>
 
     <h2>Conteúdo criado pelos usuários</h2>
     <p>Os jogos feitos no gerador e compartilhados por link são de responsabilidade de quem os criou. As palavras ficam dentro do próprio link e não são armazenadas nem revisadas por nós.</p>
@@ -34,6 +34,6 @@ import { SITE } from '../data/site';
     <p>Este aviso segue a legislação brasileira, incluindo o Marco Civil da Internet e a Lei Geral de Proteção de Dados. Para visitantes de Portugal e da União Europeia, também observamos o Regulamento Geral sobre a Proteção de Dados.</p>
 
     <h2>Limitação de responsabilidade</h2>
-    <p>Na medida permitida pela lei, não nos responsabilizamos por danos decorrentes do uso ou da impossibilidade de uso do site. Veja os <a href="/termos-de-uso">Termos de Uso</a>.</p>
+    <p>Sobre os anúncios, veja <a href="https://policies.google.com/technologies/ads" rel="noopener">como o Google usa cookies em publicidade</a>. Na medida permitida pela lei, não nos responsabilizamos por danos decorrentes do uso ou da impossibilidade de uso do site. Veja os <a href="/termos-de-uso">Termos de Uso</a>.</p>
   </article>
 </Layout>

@@ -15,11 +15,51 @@ export function getStaticPaths() {
 
 const { theme } = Astro.props as { theme: Theme };
 const label = themeLabel(theme);
-const longTitle = `${label} — Online e para Imprimir`;
-const title = longTitle.length <= 62 ? longTitle : `${label} para Imprimir`;
-const longDesc = `${label}: ${theme.blurb.replace(/\.$/, '')}. Jogue online grátis ou imprima folhas com gabarito nos níveis fácil, médio e difícil.`;
-const description = longDesc.length <= 158 ? longDesc : `${label}: ${theme.blurb.replace(/\.$/, '')}. Jogue online grátis ou imprima com gabarito.`;
+/** First candidate whose length fits the range; otherwise the closest one. */
+const fit = (cands: string[], min: number, max: number) =>
+  cands.find((c) => c.length >= min && c.length <= max) ??
+  [...cands].sort((x, y) => Math.abs(x.length - (min + max) / 2) - Math.abs(y.length - (min + max) / 2))[0];
+const title = fit(
+  [`${label} — Online e para Imprimir`, `${label} — Online e para Imprimir Grátis`, `${label} para Imprimir`, `${label}: Jogue Online`],
+  50,
+  60,
+);
+const blurb = theme.blurb.replace(/\.$/, '');
+const description = fit(
+  [
+    `${label}: ${blurb}. Jogue online grátis ou imprima folhas com gabarito nos níveis fácil, médio e difícil.`,
+    `${label}: ${blurb}. Jogue online grátis ou imprima com gabarito.`,
+    `${label}: ${blurb}. Jogue online grátis ou imprima folhas A4 com gabarito, sem cadastro.`,
+    `${label}: ${blurb}. Jogue online grátis ou imprima folhas com gabarito nos níveis fácil, médio e difícil, sem cadastro.`,
+  ],
+  140,
+  160,
+);
 const path = `/temas/${theme.slug}`;
+/** One authoritative source per theme (Wikipédia in Portuguese, checked: status 200). */
+const REFS: Record<string, [string, string]> = {
+  'natal': ['https://pt.wikipedia.org/wiki/Natal', 'Natal'],
+  'pascoa': ['https://pt.wikipedia.org/wiki/P%C3%A1scoa', 'Páscoa'],
+  'festa-junina': ['https://pt.wikipedia.org/wiki/Festa_junina', 'Festa junina'],
+  'folclore': ['https://pt.wikipedia.org/wiki/Folclore_do_Brasil', 'Folclore do Brasil'],
+  'carnaval': ['https://pt.wikipedia.org/wiki/Carnaval_do_Brasil', 'Carnaval do Brasil'],
+  'copa-do-mundo': ['https://pt.wikipedia.org/wiki/Copa_do_Mundo_FIFA', 'Copa do Mundo FIFA'],
+  'dia-das-maes': ['https://pt.wikipedia.org/wiki/Dia_das_M%C3%A3es', 'Dia das Mães'],
+  'biblico': ['https://pt.wikipedia.org/wiki/B%C3%ADblia', 'Bíblia'],
+  'comidas-brasileiras': ['https://pt.wikipedia.org/wiki/Culin%C3%A1ria_do_Brasil', 'Culinária do Brasil'],
+  'corpo-humano': ['https://pt.wikipedia.org/wiki/Corpo_humano', 'Corpo humano'],
+  'cores': ['https://pt.wikipedia.org/wiki/Cor', 'Cor'],
+  'esportes': ['https://pt.wikipedia.org/wiki/Desporto', 'Esporte'],
+  'frutas': ['https://pt.wikipedia.org/wiki/Fruta', 'Fruta'],
+  'animais': ['https://pt.wikipedia.org/wiki/Animal', 'Animal'],
+  'brinquedos': ['https://pt.wikipedia.org/wiki/Brinquedo', 'Brinquedo'],
+  'material-escolar': ['https://pt.wikipedia.org/wiki/Escola', 'Escola'],
+  'natureza': ['https://pt.wikipedia.org/wiki/Natureza', 'Natureza'],
+  'paises': ['https://pt.wikipedia.org/wiki/Pa%C3%ADs', 'País'],
+  'profissoes': ['https://pt.wikipedia.org/wiki/Profiss%C3%A3o', 'Profissão'],
+  'transportes': ['https://pt.wikipedia.org/wiki/Transporte', 'Transporte'],
+};
+const ref = REFS[theme.slug];
 const startLevel: LevelKey = theme.group === 'infantil' ? 'facil' : 'medio';
 const initial = levelPuzzle(theme.words, startLevel, `${theme.slug}-online`, theme.name);
 const levels: LevelKey[] = ['facil', 'medio', 'dificil'];
@@ -53,8 +93,10 @@ import Figure from '../../components/Figure.astro';
     <h2>Lista de palavras: {theme.name}</h2>
     <Figure img={`tema-${theme.slug}`} caption={`Exemplo do tema ${theme.name} já resolvido, com as palavras marcadas.`} />
     <p>{theme.words.join(', ')}.</p>
+    <p>{theme.vocab}</p>
     <h2>Ideias para usar o tema {theme.name}</h2>
     <p>{theme.ideas}</p>
+    {ref && <p>Quer contar mais sobre o tema para a turma ou para a família? O verbete <a href={ref[0]} rel="noopener">{ref[1]}</a> da Wikipédia traz a história e algumas curiosidades.</p>}
     <p>Quer escolher as palavras? Copie as que preferir e cole no <a href="/criar-caca-palavras">gerador</a>.</p>
     <p>Outras formas de jogar: o <a href="/facil">nível fácil</a> para começar, o <a href="/dificil">nível difícil</a> para quem já é craque ou as <a href="/caca-palavras-para-imprimir/dificil">folhas difíceis de 15×15 e 18×18</a>.{['natal', 'pascoa'].includes(theme.slug) && <> Para a catequese ou a escola dominical, veja também o <a href="/temas/biblico">tema bíblico</a>.</>}{theme.slug === 'biblico' && <> Nas datas cristãs, combine com os temas <a href="/temas/natal">Natal</a> e <a href="/temas/pascoa">Páscoa</a>.</>}</p>
   </section>

@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
-<Layout title="Contato" description="Fale com o Caça Palavras Online: sugestões de temas, correções de palavras, parcerias e dúvidas sobre privacidade." breadcrumbs={[{ name: 'Contato', href: '/contato' }]}>
+<Layout title="Contato do Caça Palavras Online: Sugestões e Parcerias" description="Fale com o Caça Palavras Online: sugestões de temas, correções de palavras, parcerias e dúvidas sobre privacidade. Escreva e responderemos em até 5 dias úteis." breadcrumbs={[{ name: 'Contato', href: '/contato' }]}>
   <article class="prose">
-    <h1>Contato</h1>
-    <p>Quer sugerir um tema, avisar sobre uma palavra errada ou tirar uma dúvida? Escreva para:</p>
+    <h1>Fale com o Caça Palavras Online</h1>
+    <p>Quer sugerir um tema de caça-palavras, avisar sobre uma palavra errada ou tirar uma dúvida? Escreva para:</p>
     <p class="contact-mail"><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
     <p>Respondemos em até 5 dias úteis.</p>
 
@@ -25,6 +25,8 @@ import { SITE } from '../data/site';
       <li><b>Como salvar em PDF?</b> Clique em Imprimir e, no lugar da impressora, escolha “Salvar como PDF”.</li>
       <li><b>Quero minhas próprias palavras.</b> Use o <a href="/criar-caca-palavras">gerador</a>: digite a lista, escolha o tamanho e imprima com gabarito.</li>
       <li><b>O link compartilhado não abre.</b> Copie o endereço inteiro, inclusive a parte depois do símbolo #, onde ficam as palavras.</li>
+      <li><b>O tempo do Desafio do dia sumiu.</b> Ele fica guardado só no navegador onde você jogou. Em outro aparelho, ou depois de limpar os dados do navegador, a contagem começa do zero.</li>
+      <li><b>As letras estão pequenas.</b> Use os botões A− e A+ ao lado da grade. O tamanho escolhido fica salvo para a próxima visita.</li>
     </ul>
 
     <h2>Escolas, igrejas e projetos</h2>
@@ -36,6 +38,6 @@ import { SITE } from '../data/site';
     <h2>Parcerias e imprensa</h2>
     <p>Editoras, secretarias de educação, projetos de leitura e veículos de imprensa podem usar o mesmo endereço. Diga no assunto do e-mail qual é a proposta, por exemplo “Parceria escola” ou “Imprensa”, para que a mensagem chegue mais rápido à pessoa certa. Não vendemos links e não publicamos conteúdo patrocinado disfarçado de artigo.</p>
     <h2>Como tratamos a sua mensagem</h2>
-    <p>Usamos o seu e-mail apenas para responder. Não enviamos propagandas e não repassamos o endereço a ninguém. Se quiser que a conversa seja apagada, basta pedir. Mais detalhes na <a href="/privacidade">Política de Privacidade</a>.</p>
+    <p>Usamos o seu e-mail apenas para responder. Não enviamos propagandas e não repassamos o endereço a ninguém. Se quiser que a conversa seja apagada, basta pedir. Se um pedido sobre os seus dados não for resolvido, você pode procurar a <a href="https://www.gov.br/anpd/pt-br" rel="noopener">Autoridade Nacional de Proteção de Dados (ANPD)</a>. Mais detalhes na <a href="/privacidade">Política de Privacidade</a>.</p>
   </article>
 </Layout>

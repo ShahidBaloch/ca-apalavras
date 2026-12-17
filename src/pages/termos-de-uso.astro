@@ -2,9 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
-<Layout title="Termos de Uso" description="Termos de uso do Caça Palavras Online: regras para usar os jogos, as folhas para imprimir e o gerador de caça palavras." breadcrumbs={[{ name: 'Termos de Uso', href: '/termos-de-uso' }]}>
+<Layout title="Termos de Uso do Caça Palavras Online: Jogos e Folhas" description="Termos de uso do Caça Palavras Online: regras para usar os jogos, as folhas para imprimir e o gerador. Leia antes de imprimir ou compartilhar as grades." breadcrumbs={[{ name: 'Termos de Uso', href: '/termos-de-uso' }]}>
   <article class="prose">
-    <h1>Termos de Uso</h1>
+    <h1>Termos de Uso do Caça Palavras Online</h1>
     <p><small>Última atualização: {SITE.legalUpdated}</small></p>
     <p>Bem-vindo ao {SITE.name} ({SITE.domain}). Ao acessar ou usar este site, você concorda com estes Termos de Uso. Se não concordar, por favor, não utilize o site.</p>
 
@@ -27,9 +27,10 @@ import { SITE } from '../data/site';
 
     <h2>4. Propriedade intelectual</h2>
     <p>Os textos, o design, o código e a organização do site pertencem aos responsáveis pelo site. As listas de palavras comuns da língua portuguesa e o formato desse passatempo são de domínio público; o que protegemos é a nossa forma de apresentá-los.</p>
+    <p id="imagens"><b>Imagens.</b> As ilustrações e as imagens das grades foram criadas por nós. Você pode usá-las sem custo em aulas, trabalhos escolares e materiais sem fins lucrativos, citando o nome do site. Para outros usos, como livros, sites ou produtos à venda, peça uma licença pela página de <a href="/contato">contato</a>.</p>
 
     <h2>5. Publicidade</h2>
-    <p>O site é mantido por anúncios, que podem ser exibidos por parceiros como o Google AdSense. Saiba mais na <a href="/privacidade">Política de Privacidade</a> e na <a href="/politica-de-cookies">Política de Cookies</a>.</p>
+    <p>O site é mantido por anúncios, que podem ser exibidos por parceiros como o Google AdSense (<a href="https://policies.google.com/technologies/ads" rel="noopener">como o Google usa cookies em publicidade</a>). Saiba mais na <a href="/privacidade">Política de Privacidade</a> e na <a href="/politica-de-cookies">Política de Cookies</a>.</p>
 
     <h2>6. Links para outros sites</h2>
     <p>Podemos incluir links para sites de terceiros. Não controlamos esses sites e não somos responsáveis pelo seu conteúdo ou pelas suas práticas de privacidade.</p>

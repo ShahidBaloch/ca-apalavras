@@ -1,10 +1,11 @@
 ---
 title: 'Calendário de caça palavras: datas comemorativas para o ano letivo inteiro'
 seoTitle: 'Calendário de Caça Palavras: Datas Comemorativas do Ano'
-description: 'Calendário de datas comemorativas do ano letivo brasileiro com sugestões de caça-palavras para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
+description: 'Calendário de datas comemorativas do ano letivo com um caça-palavras para cada mês: Carnaval, Páscoa, Festa Junina, Folclore e Natal. Veja e planeje o ano.'
 image: '/images/blog/calendario-caca-palavras-datas-comemorativas.webp'
 imageAlt: 'Grade de caça-palavras com a palavra NATAL destacada e um calendário'
 date: 2026-12-01
+updated: 2026-12-17
 category: 'Educação'
 cardTitle: 'Calendário de datas comemorativas para o ano letivo'
 summary: 'Um tema para cada mês: Carnaval, Páscoa, Festa Junina, Folclore, Natal e mais.'
@@ -13,7 +14,7 @@ related: { href: '/temas', label: 'Ver todos os temas' }
 
 As datas comemorativas são uma ótima desculpa para levar um passatempo temático para a sala de aula ou para a família. Montamos um calendário com as principais datas do ano letivo brasileiro e sugestões de temas para cada mês.
 
-Dica de planejamento: separe as atividades **duas a quatro semanas antes** de cada data. Assim dá tempo de imprimir e de combinar com outras atividades.
+Dica de planejamento: separe as atividades **duas a quatro semanas antes** de cada data. Assim dá tempo de imprimir e de combinar com outras atividades. Para conferir outras datas do ano, veja a lista de [datas comemorativas do Brasil](https://pt.wikipedia.org/wiki/Datas_comemorativas_do_Brasil) na Wikipédia. Algumas datas mudam de dia a cada ano: o Carnaval e a Páscoa dependem do calendário lunar, e o Dia das Mães cai no segundo domingo de maio. Confira o calendário do ano antes de planejar.
 
 <figure class="post-fig">
   <img src="/images/blog/blog-calendario.webp" srcset="/images/blog/blog-calendario-480.webp 480w, /images/blog/blog-calendario.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Calendário com os meses que têm caça-palavras temático: fevereiro Carnaval, abril Páscoa, maio Dia das Mães, junho Festa Junina, agosto Folclore e dezembro Natal" loading="lazy" decoding="async" />

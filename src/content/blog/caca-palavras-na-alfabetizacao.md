@@ -1,10 +1,11 @@
 ---
 title: 'Caça palavras na alfabetização: como usar em sala de aula do 1º ao 4º ano'
 seoTitle: 'Caça Palavras na Alfabetização: Como Usar do 1º ao 4º Ano'
-description: 'Como usar o caça-palavras na alfabetização e nos anos iniciais: atividades por série, como escolher as palavras e ideias para depois do jogo.'
+description: 'Como usar o caça-palavras na alfabetização e nos anos iniciais: atividades por série, escolha das palavras e ideias para depois. Veja e use na sala.'
 image: '/images/blog/caca-palavras-na-alfabetizacao.webp'
 imageAlt: 'Grade de caça-palavras com a palavra ESCOLA destacada e um lápis'
 date: 2026-12-08
+updated: 2026-12-17
 category: 'Educação'
 cardTitle: 'Na alfabetização: como usar em sala do 1º ao 4º ano'
 summary: 'Atividades por série, como escolher as palavras e ideias para depois do jogo.'

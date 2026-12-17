@@ -1,10 +1,11 @@
 ---
 title: 'Caça palavras para idosos: por que é um bom passatempo e como deixar mais confortável'
 seoTitle: 'Caça Palavras para Idosos: Por Que Jogar e Como Facilitar'
-description: 'Por que o caça-palavras é um passatempo popular entre idosos e dicas práticas de letra grande, nível e rotina para jogar com conforto.'
+description: 'Por que o caça-palavras é um passatempo popular entre idosos e dicas de letra grande, nível certo e rotina para jogar com conforto. Veja e comece hoje.'
 image: '/images/blog/caca-palavras-para-idosos.webp'
 imageAlt: 'Grade de caça-palavras com letras grandes, a palavra MENTE destacada e um par de óculos'
 date: 2026-12-05
+updated: 2026-12-17
 category: 'Bem-estar'
 cardTitle: 'Para idosos: por que jogar e como deixar mais confortável'
 summary: 'Letra grande, nível certo e rotina: dicas práticas para jogar com conforto.'
@@ -49,6 +50,8 @@ Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de
   <img src="/images/blog/blog-folha-letra-grande.webp" srcset="/images/blog/blog-folha-letra-grande-480.webp 480w, /images/blog/blog-folha-letra-grande.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Folha A4 de caça-palavras com grade 8×8 e letras grandes, pronta para imprimir" loading="lazy" decoding="async" />
   <figcaption>Grade 8×8 impressa em A4: letras grandes de verdade.</figcaption>
 </figure>
+
+Depois dos 40 anos, quase todo mundo passa a ter mais dificuldade para ler de perto. É a [presbiopia](https://pt.wikipedia.org/wiki/Presbiopia), também chamada de vista cansada. Por isso a letra grande faz tanta diferença, e vale jogar com os óculos de leitura por perto.
 
 ## Temas que agradam
 

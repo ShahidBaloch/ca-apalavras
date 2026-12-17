@@ -1,10 +1,11 @@
 ---
-title: 'Como criar um caça palavras passo a passo (grátis, para imprimir ou jogar online)'
-seoTitle: 'Como Criar um Caça Palavras Passo a Passo (Grátis)'
-description: 'Passo a passo para criar um caça-palavras com suas próprias palavras: como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
+title: 'Como fazer um caça palavras passo a passo (grátis, para imprimir ou jogar online)'
+seoTitle: 'Como Fazer um Caça Palavras: Passo a Passo Grátis e Fácil'
+description: 'Como fazer um caça-palavras com suas próprias palavras: escolha da lista, tamanho da grade, direções e impressão com gabarito. Siga o passo a passo grátis.'
 image: '/images/blog/como-criar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra CRIAR destacada e uma tesoura'
 date: 2026-12-03
+updated: 2026-12-17
 category: 'Tutoriais'
 cardTitle: 'Passo a passo para montar o seu, grátis'
 summary: 'Como escolher a lista, o tamanho da grade e as direções, e como imprimir com gabarito.'
@@ -70,6 +71,12 @@ No [gerador](/criar-caca-palavras), a grade aparece na hora. Se alguma palavra n
 - **Com gabarito:** a folha de respostas é impressa em outra página, com as palavras destacadas.
 - **PDF:** na janela de impressão, escolha “Salvar como PDF”.
 - **Jogar online:** copie o link e envie pelo WhatsApp. Quem abrir joga a mesma grade no celular, sem instalar nada.
+
+Quer saber de onde vem esse passatempo? O [verbete da Wikipédia sobre o jogo](https://pt.wikipedia.org/wiki/Ca%C3%A7a-palavras) conta a história do jogo e mostra versões de outros países.
+
+## Dá para fazer no Word ou no Canva?
+
+Dá, mas leva mais tempo. No Word, você cria uma tabela com o número de linhas e colunas da grade, digita uma letra em cada célula e depois preenche os espaços vazios com letras aleatórias. No Canva, o caminho é parecido: use um elemento de tabela ou uma grade de caixas de texto. Nos dois casos, você mesmo precisa posicionar as palavras, conferir se nenhuma ficou cortada e montar o gabarito à parte. O [gerador](/criar-caca-palavras) faz essas etapas em segundos e já entrega a folha com gabarito. Se quiser mudar o visual depois, salve em PDF e abra o arquivo no editor que preferir.
 
 ## Sem tempo para criar?
 

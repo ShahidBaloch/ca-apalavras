@@ -26,3 +26,29 @@ export function websiteSchema() {
     inLanguage: 'pt-BR',
   };
 }
+
+/** Licence fields Google Images reads; the terms page explains the licence. */
+export function licenseFields() {
+  return {
+    license: SITE.url + '/termos-de-uso#imagens',
+    acquireLicensePage: SITE.url + '/contato',
+    creditText: SITE.name,
+    copyrightNotice: `© 2026 ${SITE.name}`,
+    creator: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  };
+}
+
+export function imageSchema(src: string, alt: string, width = 960, height = 504) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    contentUrl: SITE.url + src,
+    url: SITE.url + src,
+    name: alt,
+    description: alt,
+    width,
+    height,
+    encodingFormat: 'image/webp',
+    ...licenseFields(),
+  };
+}

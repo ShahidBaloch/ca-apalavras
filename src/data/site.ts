@@ -6,7 +6,7 @@ export const SITE = {
   /** Public contact address. Create this mailbox on the domain before launch. */
   contactEmail: 'contato@cacapalavrasonline.com',
   /** Date shown on the legal pages. */
-  legalUpdated: '16 de dezembro de 2026',
+  legalUpdated: '17 de dezembro de 2026',
 };
 
 export const NAV = [

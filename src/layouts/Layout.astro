@@ -4,6 +4,7 @@ import { LEGAL, NAV, SITE } from '../data/site';
 import { THEMES } from '../data/themes';
 import { GRADES } from '../data/school';
 import { IMAGES } from '../data/images';
+import { licenseFields } from '../lib/seo';
 
 /** `label` is a shorter text shown on screen; `name` goes to the structured data. */
 export interface Crumb { name: string; href: string; label?: string; }
@@ -41,7 +42,7 @@ if (path === '/') {
     '@id': SITE.url + '/#organization',
     name: SITE.name,
     url: SITE.url + '/',
-    logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512 },
+    logo: { '@type': 'ImageObject', url: SITE.url + '/logo.png', width: 512, height: 512, ...licenseFields() },
     email: SITE.contactEmail,
   });
 }

@@ -55,7 +55,9 @@ import Figure from '../components/Figure.astro';
     <Figure img={`serie-${grade.slug}`} caption={`Exemplo de folha do ${grade.name} com grade ${grade.size}×${grade.size}.`} />
     <p><b>Habilidades trabalhadas:</b> {grade.skills.join(' · ')}.</p>
     <p><b>Na <a href="https://basenacionalcomum.mec.gov.br/" rel="noopener">BNCC</a>:</b> a atividade apoia o eixo de leitura e a análise linguística de Língua Portuguesa, com foco em reconhecer letras, sílabas e a escrita correta das palavras.{['1-ano', '2-ano'].includes(grade.slug) ? ' A Base concentra a alfabetização nos dois primeiros anos, por isso as grades aqui são menores e só na horizontal e vertical.' : ' Nesta etapa, o vocabulário das outras matérias também entra: dá para montar uma folha com os termos de Ciências, Geografia ou História da semana.'}</p>
-    <p>Ideias para usar em sala: <a href="/blog/caca-palavras-na-alfabetizacao">como usar o jogo na alfabetização, do 1º ao 4º ano</a>.</p>
+    <h2>Como aplicar a atividade no {grade.name}</h2>
+    <p>{grade.classroom}</p>
+    <p>Ideias para usar em sala: <a href="/blog/caca-palavras-na-alfabetizacao">como usar o jogo na alfabetização, do 1º ao 4º ano</a>. Para outras turmas, veja todas as <a href="/caca-palavras-para-imprimir">folhas para imprimir com gabarito</a>; para jogar no computador da escola, use o <a href="/facil">nível fácil online</a>.</p>
   </section>
 
   <section class="prose">

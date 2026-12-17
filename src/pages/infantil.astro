@@ -12,7 +12,7 @@ import { gameSchema } from '../lib/seo';
 
 const title = 'Caça Palavras Infantil Online e para Imprimir — Grátis';
 const description =
-  'Caça palavras infantil com animais, frutas, cores e brinquedos. Letras grandes, palavras simples e folhas para imprimir com gabarito. Grátis.';
+  'Caça palavras infantil com animais, frutas, cores e brinquedos. Letras grandes e palavras simples: jogue no tablet ou imprima as folhas com gabarito grátis.';
 
 const themes = KIDS_THEMES.map((t) => ({ slug: t.slug, name: t.name, words: t.words }));
 const KID = { size: 9, count: 7, dirs: LEVELS.facil.dirs };
@@ -44,17 +44,21 @@ import Figure from '../components/Figure.astro';
   <section class="prose">
     <h2>Folhas por série escolar</h2>
     <Figure img="infantil" caption="Grade 8×8 com animais: o tamanho certo para quem está aprendendo a ler." />
-    <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa:</p>
+    <p>Para a escola, use as folhas organizadas por ano, com vocabulário e dificuldade adequados a cada etapa. Os temas seguem os campos de experiência da <a href="https://basenacionalcomum.mec.gov.br/" rel="noopener">Base Nacional Comum Curricular (BNCC)</a>:</p>
     <ul class="pill-list">
       {GRADES.map((g) => <li><a href={`/${g.slug}`}>{g.name}</a></li>)}
     </ul>
+    <h2>Como escolher pela idade</h2>
+    <p>Entre 4 e 5 anos, a criança costuma reconhecer letras, mas ainda não lê palavras. Nessa fase, a grade serve para comparar formas: mostre a palavra da lista e peça que ela encontre as mesmas letras, na mesma ordem. Entre 6 e 7 anos, já dá para ler palavras curtas, e as folhas de 9×9 com sete palavras são um bom desafio. A partir dos 8 anos, a maioria das crianças passa para o nível fácil ou médio do jogo principal. Respeite o ritmo de cada uma: se a partida virar frustração, troque por uma grade menor.</p>
+    <h2>Segurança e tempo de tela</h2>
+    <p>O site não pede cadastro, não tem chat e não pede dados pessoais da criança. Esta página também não exibe anúncios, para evitar toques sem querer. Mesmo assim, é bom que um adulto acompanhe o uso, principalmente no começo. Partidas curtas, de cinco a dez minutos, cabem bem na rotina. Para quem prefere menos tela, as folhas impressas oferecem a mesma atividade no papel, com lápis de cor. Ao terminar, elogie o esforço, e não só o resultado: achar duas palavras sozinha já é uma conquista para quem está começando a ler. Guardar as folhas resolvidas numa pasta mostra o progresso ao longo do ano.</p>
     <h2>Dicas para pais e professores</h2>
     <ul>
       <li>Leia as palavras da lista em voz alta com a criança antes de começar.</li>
       <li>Peça para ela circular cada palavra com uma cor diferente.</li>
       <li>Depois do jogo, proponha desenhar ou escrever uma frase com uma das palavras.</li>
     </ul>
-    <p>Quando a criança já estiver lendo com segurança, passe para o <a href="/facil">nível fácil</a>, com temas variados, e depois para as diagonais do jogo principal.</p>
+    <p>Quando a criança já estiver lendo com segurança, passe para o <a href="/facil">nível fácil</a>, com temas variados como <a href="/temas/animais">animais</a> e <a href="/temas/frutas">frutas</a>, e depois para as diagonais do jogo principal.</p>
   </section>
 
   <Faq items={faq} />

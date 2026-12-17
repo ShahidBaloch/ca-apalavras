@@ -1,10 +1,11 @@
 ---
 title: 'Como jogar caça palavras: regras e 10 dicas para encontrar as palavras mais rápido'
-seoTitle: 'Como Jogar Caça Palavras: Regras e 10 Dicas'
-description: 'Aprenda as regras do caça-palavras e 10 técnicas simples para achar as palavras mais rápido, do nível fácil ao difícil.'
+seoTitle: 'Como Jogar Caça Palavras: Regras e 10 Dicas que Funcionam'
+description: 'Aprenda as regras do caça-palavras e 10 técnicas simples para achar as palavras mais rápido, do nível fácil ao difícil. Leia e teste num jogo grátis.'
 image: '/images/blog/como-jogar-caca-palavras.webp'
 imageAlt: 'Grade de caça-palavras com a palavra DICAS destacada e uma lupa'
 date: 2026-12-10
+updated: 2026-12-17
 category: 'Dicas'
 cardTitle: 'Regras e 10 dicas para encontrar as palavras mais rápido'
 summary: 'As regras do jogo e 10 técnicas simples, do nível fácil ao difícil.'
@@ -27,6 +28,8 @@ Esse é um dos passatempos mais populares do Brasil. As regras são simples, mas
 5. O jogo termina quando você encontra todas as palavras.
 
 No papel, você circula ou risca cada palavra encontrada. No [jogo online](/), basta arrastar o dedo ou o mouse da primeira até a última letra.
+
+O passatempo existe há décadas em revistas e jornais. A história do jogo e as variações de outros países estão no verbete [caça-palavras da Wikipédia](https://pt.wikipedia.org/wiki/Ca%C3%A7a-palavras).
 
 ## 10 dicas para encontrar as palavras mais rápido
 

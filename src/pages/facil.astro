@@ -10,7 +10,7 @@ import { gameSchema } from '../lib/seo';
 
 const title = 'Caça Palavras Fácil Online e para Imprimir — Letras Grandes';
 const description =
-  'Caça palavras fácil: grade pequena, letras grandes e palavras só na horizontal e vertical. Jogue online grátis ou imprima com gabarito.';
+  'Caça palavras fácil: grade pequena, letras grandes e palavras só na horizontal e na vertical. Jogue online grátis ou imprima as folhas com gabarito.';
 
 const themes = THEMES.filter((t) => t.group !== 'sazonal').map((t) => ({ slug: t.slug, name: t.name, words: t.words }));
 const initial = levelPuzzle(themeBySlug('animais')!.words, 'facil', 'facil-online', 'Animais');
@@ -41,7 +41,7 @@ import Figure from '../components/Figure.astro';
     <h2>Para quem é o nível fácil</h2>
     <Figure img="facil" caption="No nível fácil as palavras ficam só na horizontal e na vertical." />
     <p>A grade tem 10×10 letras e oito palavras escondidas, todas na horizontal ou na vertical e sempre lidas da esquerda para a direita ou de cima para baixo. É o ponto de partida ideal para crianças que já leem palavras simples, para quem nunca jogou e para pessoas idosas que preferem uma partida tranquila, sem pressa.</p>
-    <p>As letras já começam grandes, e os botões <b>A−</b> e <b>A+</b> ajustam o tamanho na tela. A escolha fica salva no aparelho, então na próxima visita o jogo abre do jeito que você deixou. No celular, basta arrastar o dedo da primeira à última letra; se for mais confortável, toque na primeira letra e depois na última.</p>
+    <p>Quem tem vista cansada (a <a href="https://pt.wikipedia.org/wiki/Presbiopia" rel="noopener">presbiopia</a>, comum depois dos 40 anos) costuma preferir este nível. As letras já começam grandes, e os botões <b>A−</b> e <b>A+</b> ajustam o tamanho na tela. A escolha fica salva no aparelho, então na próxima visita o jogo abre do jeito que você deixou. No celular, basta arrastar o dedo da primeira à última letra; se for mais confortável, toque na primeira letra e depois na última.</p>
     <h2>Dicas para os primeiros jogos</h2>
     <ul>
       <li>Leia a lista inteira antes de começar e escolha uma palavra por vez.</li>
@@ -49,6 +49,8 @@ import Figure from '../components/Figure.astro';
       <li>Comece pelas palavras mais compridas: elas ocupam mais espaço e aparecem com mais facilidade.</li>
       <li>Use o botão <b>Dica</b> sem culpa: ele mostra onde começa uma das palavras que faltam.</li>
     </ul>
+    <h2>Fácil também no papel</h2>
+    <p>As folhas fáceis para imprimir seguem as mesmas regras do jogo online: grade 10×10, oito palavras e só horizontal e vertical. Elas saem em A4, com espaço para o nome e a data, e o botão “Imprimir todas com gabarito” já inclui as respostas. Para quem tem dificuldade de enxergar letras pequenas, imprima com a escala em 100% e use papel branco, que dá mais contraste. Muitas famílias deixam algumas folhas na bolsa para viagens, salas de espera e consultas, onde o celular nem sempre é a melhor companhia.</p>
     <h2>Quando estiver pronto, suba de nível</h2>
     <p>Achou fácil demais? Experimente o <a href="/">nível médio</a> (com diagonais) ou o <a href="/dificil">nível difícil</a>. Para crianças pequenas, veja também o <a href="/infantil">jogo infantil</a> e as folhas do <a href="/1-ano">1º ano</a>.</p>
   </section>

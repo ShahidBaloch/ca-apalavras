@@ -9,9 +9,9 @@ import { staticPuzzle } from '../lib/static';
 import { LEVELS } from '../lib/puzzle';
 import { gameSchema } from '../lib/seo';
 
-const title = 'Caça Palavras de Português: Verbos, Substantivos e Ortografia';
+const title = 'Caça Palavras de Português: Verbos, Substantivos, Ortografia';
 const description =
-  'Caça palavras de português: substantivos, verbos, adjetivos, palavras com Ç, NH, LH, CH e acentuação. Folhas com gabarito e versão online.';
+  'Caça palavras de português: substantivos, verbos, adjetivos, palavras com Ç, NH, LH, CH e acentuação. Imprima as folhas com gabarito ou jogue online.';
 
 const spec = { size: 12, count: 10, dirs: LEVELS.medio.dirs };
 const sheets = PORTUGUES_SETS.map((s, i) => ({
@@ -50,7 +50,11 @@ import Figure from '../components/Figure.astro';
       <li><b>Adjetivos:</b> escreva o antônimo de cada um.</li>
       <li><b>Ç e dígrafos:</b> separe as sílabas e circule o dígrafo.</li>
     </ul>
-    <p>Veja também: <a href="/3-ano">folhas do 3º ano</a>, <a href="/2-ano">2º ano</a> o <a href="/ingles">jogo em inglês, com tradução</a> e o <a href="/criar-caca-palavras">gerador</a> para montar sua própria lista.</p>
+    <h2>Como as listas foram montadas</h2>
+    <p>Cada lista tem 15 ou 16 palavras escolhidas para um conteúdo do currículo. Os substantivos misturam nomes comuns, como casa e livro, um nome próprio, Brasil, e abstratos, como felicidade e coragem. Os verbos estão no infinitivo, a forma que aparece no dicionário. Os adjetivos vêm em pares de opostos, como alto e baixo, quente e frio. Na folha de palavras acentuadas há acento agudo e circunflexo, como em café, árvore, bebê e avô.</p>
+    <h2>Erros comuns que as folhas ajudam a evitar</h2>
+    <p>A grade obriga a olhar letra por letra, e isso ajuda a fixar a escrita certa. Na folha de Ç, a turma vê que a cedilha só aparece antes de A, O e U, como em laço, açúcar e onça, e nunca no começo das palavras. Nos dígrafos, o aluno percebe que NH, LH e CH formam um único som, mesmo com duas letras. Nas palavras acentuadas, vale comparar avô e avó, que mudam de sentido só pelo acento. Uma boa revisão é ditar cinco palavras da lista depois do jogo e conferir a escrita juntos. Com turmas maiores, peça que classifiquem as palavras acentuadas em oxítonas, paroxítonas e proparoxítonas, como café, fácil e lâmpada. O exercício prepara para as regras de acentuação.</p>
+    <p>Na dúvida sobre a grafia de uma palavra, confira no <a href="https://www.academia.org.br/nossa-lingua/busca-no-vocabulario" rel="noopener">Vocabulário Ortográfico da Academia Brasileira de Letras</a>. Veja também: <a href="/3-ano">folhas do 3º ano</a>, <a href="/2-ano">2º ano</a> o <a href="/ingles">jogo em inglês, com tradução</a> e o <a href="/criar-caca-palavras">gerador</a> para montar sua própria lista.</p>
   </section>
 
   <Faq items={faq} />

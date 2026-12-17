@@ -1,6 +1,7 @@
 ---
 // Page illustration from scripts/make-images.ts (WebP, 960×504 with a 480px version).
 import { IMAGES } from '../data/images';
+import { imageSchema } from '../lib/seo';
 
 interface Props {
   img: string;
@@ -25,3 +26,4 @@ if (!i) throw new Error(`Imagem desconhecida: ${img}`);
   />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
+<script type="application/ld+json" set:html={JSON.stringify(imageSchema(i.src, i.alt))} />
