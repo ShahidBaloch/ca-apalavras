@@ -53,6 +53,43 @@ Muitas pessoas preferem o papel. Imprima várias folhas de uma vez na página de
 
 Depois dos 40 anos, quase todo mundo passa a ter mais dificuldade para ler de perto. É a [presbiopia](https://pt.wikipedia.org/wiki/Presbiopia), também chamada de vista cansada. Por isso a letra grande faz tanta diferença, e vale jogar com os óculos de leitura por perto.
 
+## Como incluir o caça palavras na rotina
+
+O passatempo rende mais quando vira um hábito leve, e não uma obrigação. Algumas ideias que funcionam bem:
+
+- **Um horário fixo.** Depois do café da manhã ou no meio da tarde, quando a luz é boa e a pessoa está descansada.
+- **Uma grade por dia.** O **Desafio do dia** do site traz uma grade nova todos os dias, igual para todo mundo. É um bom motivo para voltar no dia seguinte.
+- **Caderninho de folhas.** Imprima uma semana de folhas de uma vez e guarde numa pasta. Assim não depende de celular nem de internet.
+- **Variedade de temas.** Trocar o tema traz palavras novas e mantém o interesse.
+- **Sem cobrança de tempo.** O relógio do jogo é só um detalhe. Terminar a grade é o que importa.
+
+## Jogar junto: ideias para família e grupos
+
+Resolver em dupla é uma ótima forma de passar tempo juntos. O neto pode ler as palavras em voz alta enquanto o avô procura na grade, ou os dois podem se revezar a cada palavra. Em festas de família, uma grade com nomes de parentes, lugares e comidas da casa costuma render boas conversas e lembranças.
+
+Em grupos de convivência, igrejas e instituições de longa permanência, a mesma folha impressa para todos permite uma atividade coletiva. Quem terminar primeiro ajuda os outros dando pistas (“está na linha de cima”), sem apontar a resposta. Para isso, o [gerador](/criar-caca-palavras) monta uma grade com as palavras que você escolher, e a folha sai com gabarito para quem coordena a atividade.
+
+## Dicas para quem ajuda alguém a começar
+
+Se você é filho, neto ou cuidador e quer apresentar o jogo a uma pessoa mais velha:
+
+1. **Comece com uma grade pequena e um tema conhecido.** Uma vitória rápida no primeiro dia anima a continuar.
+2. **Mostre uma palavra já encontrada.** Ver como a palavra aparece na grade ajuda a entender a regra.
+3. **Ajuste o tamanho das letras antes de entregar o celular.** Use o botão **A+** até a leitura ficar confortável.
+4. **Prefira o toque duplo ao arrasto.** Tocar na primeira e na última letra é mais fácil do que arrastar o dedo.
+5. **Respeite o ritmo.** Se a pessoa preferir o papel, imprima. Se preferir parar no meio, tudo bem.
+
+## Perguntas frequentes
+
+### Caça-palavras ajuda a memória?
+É uma atividade que exige atenção e memória de curto prazo, por isso é um bom estímulo para incluir no dia. Mas não é tratamento: qualquer queixa de memória deve ser avaliada por um profissional de saúde.
+
+### Qual é o melhor nível para começar?
+O [nível fácil](/facil), com palavras só na horizontal e na vertical. Quando a pessoa terminar as grades com folga, vale passar para o médio, que inclui as diagonais.
+
+### Tem caça-palavras com letra grande para imprimir?
+Sim. As folhas do nível fácil e as folhas infantis usam grades menores, e por isso as letras saem maiores no A4. A grade de 8×8 é a que tem as letras maiores.
+
 ## Temas que agradam
 
 Temas com memória afetiva fazem sucesso: [comidas brasileiras](/temas/comidas-brasileiras), [festa junina](/temas/festa-junina), [natureza](/temas/natureza) e [bíblico](/temas/biblico). Você também pode [montar uma grade](/criar-caca-palavras) com nomes da família.

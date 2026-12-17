@@ -63,8 +63,54 @@ Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótima 
 - escrever uma frase ou um pequeno texto com três palavras encontradas;
 - desenhar a palavra preferida.
 
+## Exemplo de aula com caça palavras
+
+Uma sugestão para uma aula de cerca de 50 minutos no 1º ou 2º ano:
+
+1. **Conversa inicial (10 minutos):** apresente o tema, por exemplo animais. Pergunte quais animais as crianças conhecem e escreva alguns no quadro.
+2. **Leitura da lista (5 minutos):** leia em voz alta as palavras da folha, apontando cada uma. A turma repete.
+3. **Jogo (15 minutos):** cada criança procura as palavras e circula com lápis de cor. Circule pela sala e ajude quem travar com perguntas como “com que letra começa?”.
+4. **Correção coletiva (10 minutos):** projete o gabarito ou marque as palavras numa grade desenhada no quadro.
+5. **Registro (10 minutos):** cada criança escolhe duas palavras encontradas e escreve uma frase com elas.
+
+O tempo de cada etapa varia com a turma. Nas primeiras vezes, a etapa do jogo costuma levar mais tempo, e tudo bem.
+
+## Como adaptar para quem tem mais dificuldade
+
+Numa mesma turma, as crianças estão em momentos diferentes da alfabetização. Algumas adaptações simples ajudam todos a participar:
+
+- **Menos palavras na lista.** Para quem está começando, quatro ou cinco palavras já são um bom desafio.
+- **Grade menor e letras maiores.** Uma folha de 8×8 impressa em A4 deixa cada letra bem visível.
+- **Primeira letra destacada.** Antes de entregar a folha, circule a primeira letra de cada palavra da lista.
+- **Duplas produtivas.** Junte uma criança que já lê com outra que está aprendendo. Uma lê, a outra procura, e depois trocam.
+- **Desenho ao lado da palavra.** Para quem ainda não lê, um desenho ao lado de cada palavra da lista ajuda a lembrar o que procurar.
+
+Para crianças menores ou que precisam de mais tempo, as folhas do [caça-palavras infantil](/infantil) usam grades de 8×8 e 9×9 com letras grandes.
+
+## Como acompanhar o progresso
+
+O caça-palavras também dá pistas sobre a aprendizagem. Observe, sem transformar a atividade em prova:
+
+- a criança reconhece todas as letras da palavra ou confunde algumas, como b e d, ou p e q?
+- consegue manter a sequência de letras ou se perde no meio da palavra?
+- encontra as palavras curtas e as longas, ou só as curtas?
+- na escrita da frase final, copia as palavras corretamente?
+
+Anotar essas observações a cada mês ajuda a ver a evolução e a escolher o nível da próxima folha.
+
 ## Faça um com as palavras da sua aula
 
 Com o [gerador](/criar-caca-palavras) você digita as palavras da unidade, escolhe o tamanho da grade e imprime com gabarito em menos de um minuto. Também dá para compartilhar um link e projetar na lousa digital para a turma resolver junta.
 
 Para conteúdos de língua portuguesa, há folhas prontas de substantivos, verbos, adjetivos e palavras com Ç na página de [atividades de português](/portugues).
+
+## Perguntas frequentes
+
+### A partir de que idade dá para usar caça-palavras?
+Assim que a criança começa a reconhecer as letras, geralmente na educação infantil e no 1º ano. No começo, use grades bem pequenas e poucas palavras, sempre em letras maiúsculas.
+
+### Letra maiúscula ou minúscula?
+No início da alfabetização, a letra de forma maiúscula (a letra bastão) é a mais fácil de reconhecer. Quando a turma já lê com segurança, o gerador permite imprimir a grade em letras minúsculas.
+
+### Com que frequência usar?
+Uma ou duas vezes por semana funciona bem, sempre ligada ao conteúdo da unidade. Assim o jogo continua novidade e reforça o que está sendo estudado.

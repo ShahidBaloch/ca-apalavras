@@ -29,6 +29,30 @@ Esse é um dos passatempos mais populares do Brasil. As regras são simples, mas
 
 No papel, você circula ou risca cada palavra encontrada. No [jogo online](/), basta arrastar o dedo ou o mouse da primeira até a última letra.
 
+Duas palavras podem se cruzar e dividir uma letra. Isso é normal e não é erro: a letra em comum vale para as duas palavras.
+
+## Como jogar caça palavras no celular e no computador
+
+No site, há três jeitos de marcar uma palavra, e todos dão o mesmo resultado:
+
+- **Arrastar:** encoste o dedo (ou clique com o mouse) na primeira letra e arraste até a última, em linha reta.
+- **Tocar no começo e no fim:** toque na primeira letra e depois na última. É o jeito mais confortável para quem tem a mão menos firme ou joga num celular pequeno.
+- **Teclado:** use as setas para andar pela grade, aperte Enter na primeira letra e Enter de novo na última.
+
+O relógio começa a contar quando a grade aparece, e ao terminar o jogo mostra o seu tempo. Travou de vez? O botão **Dica** mostra a linha, a coluna e a letra onde começa uma das palavras que faltam.
+
+Todo dia também sai uma grade nova no **Desafio do dia**, igual para todo mundo. O site guarda o seu melhor tempo do desafio no próprio navegador, e dá para comparar o resultado com a família ou com os amigos.
+
+## Os três níveis do jogo
+
+| Nível | Grade | Palavras | Direções |
+|---|---|---|---|
+| Fácil | 10×10 | 8 | Horizontal e vertical |
+| Médio | 12×12 | 10 | Horizontal, vertical e diagonal |
+| Difícil | 15×15 | 14 | As 8 direções, inclusive de trás para frente |
+
+O salto do médio para o difícil é o maior. Além de a grade ficar maior, as palavras podem estar invertidas, e o cérebro demora um pouco para se acostumar a ler “de trás para frente”. Por isso vale jogar algumas partidas no médio antes de mudar.
+
 O passatempo existe há décadas em revistas e jornais. A história do jogo e as variações de outros países estão no verbete [caça-palavras da Wikipédia](https://pt.wikipedia.org/wiki/Ca%C3%A7a-palavras).
 
 ## 10 dicas para encontrar as palavras mais rápido
@@ -42,7 +66,7 @@ O passatempo existe há décadas em revistas e jornais. A história do jogo e as
 Palavras longas têm menos lugares possíveis na grade. Ache-as primeiro e a grade fica mais “limpa” para as curtas.
 
 ### 2. Procure letras raras
-Letras como **Z, X, J, Q, K e W** aparecem pouco no português. Se a palavra tem uma delas, procure essa letra primeiro e depois confira em volta.
+Letras como **Z, X, J, Q, K e W** aparecem pouco no português. Se a palavra tem uma delas, procure essa letra primeiro e depois confira em volta. No nosso jogo, as letras que preenchem a grade seguem a frequência do português: vogais como A, E e O aparecem muito, e as raras quase não aparecem. Isso torna a dica ainda mais útil.
 
 ### 3. Use letras duplas como pista
 **RR** e **SS** chamam a atenção na grade. “Cachorro” e “Passarinho” são fáceis de achar por causa delas.
@@ -72,6 +96,24 @@ Comece pelo [nível fácil](/facil), passe para o médio e só depois encare o [
   <img src="/images/blog/blog-facil-dificil.webp" srcset="/images/blog/blog-facil-dificil-480.webp 480w, /images/blog/blog-facil-dificil.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="630" alt="Comparação entre um caça-palavras fácil 10×10 e um difícil 15×15 com palavras em todas as direções" loading="lazy" decoding="async" />
   <figcaption>Grade maior e mais direções deixam o jogo bem mais difícil.</figcaption>
 </figure>
+
+## Erros comuns de quem está começando
+
+- **Procurar a palavra inteira de uma vez.** O olho se perde. Procure só a primeira letra e confirme a segunda.
+- **Esquecer as diagonais.** No nível médio, muita gente olha só para os lados e para baixo, mas as diagonais escondem boa parte das palavras.
+- **Contar acentos e espaços.** “Pé de moleque” aparece como PEDEMOLEQUE, tudo junto e sem acento.
+- **Olhar ao acaso no final.** Quando faltam uma ou duas palavras, o melhor é varrer a grade com calma, linha por linha.
+
+## Perguntas frequentes sobre o jogo
+
+### Quanto tempo leva uma partida?
+Depende do nível e da prática. Uma grade fácil costuma levar poucos minutos, e uma difícil pode levar bem mais. O importante é jogar no seu ritmo: o tempo serve só para você acompanhar a própria evolução.
+
+### Precisa saber ler bem para jogar?
+Não. Crianças em fase de alfabetização jogam comparando letra por letra com a lista. Para elas, o [caça-palavras infantil](/infantil) usa grades menores e letras grandes.
+
+### Uma letra pode fazer parte de duas palavras?
+Pode. Quando duas palavras se cruzam, a letra em comum vale para as duas.
 
 ## Prefere papel?
 
