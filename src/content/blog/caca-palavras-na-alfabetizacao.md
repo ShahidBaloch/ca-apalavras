@@ -33,7 +33,7 @@ Para encontrar uma palavra, a criança precisa **guardar a sequência de letras 
 A [Base Nacional Comum Curricular (BNCC)](https://basenacionalcomum.mec.gov.br/) concentra a alfabetização nos dois primeiros anos do ensino fundamental. Por isso, as grades crescem aos poucos: pequenas e só na horizontal e vertical no começo, maiores e com diagonais quando a leitura já está firme.
 
 ### 1º ano: começar pequeno
-Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas horizontal e vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as [folhas do 1º ano](/1-ano).
+Use grades de **8×8**, palavras de 2 ou 3 sílabas e apenas na horizontal e na vertical, sempre em **letras maiúsculas**. Temas próximos da criança (animais, família, brinquedos) funcionam melhor. Veja as [folhas do 1º ano](/1-ano).
 
 ### 2º ano: sílabas complexas
 Grade de **10×10** e palavras com **NH, LH, CH** e R ou S entre vogais. É uma boa forma de trabalhar dígrafos. Veja as [folhas do 2º ano](/2-ano).
@@ -42,7 +42,7 @@ Grade de **10×10** e palavras com **NH, LH, CH** e R ou S entre vogais. É uma 
 Grade de **12×12**, agora com diagonais. Use o vocabulário da unidade: planetas, partes da planta, estados do Brasil. Veja as [folhas do 3º ano](/3-ano).
 
 ### 4º ano: desafio
-Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótimo para revisar antes da prova. Veja as [folhas do 4º ano](/4-ano).
+Grade de **14×14**, todas as direções, inclusive palavras invertidas. Ótima para revisar antes da prova. Veja as [folhas do 4º ano](/4-ano).
 
 ## Antes, durante e depois do jogo
 

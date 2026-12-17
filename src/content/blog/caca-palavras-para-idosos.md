@@ -16,13 +16,13 @@ Esse passatempo acompanha muita gente há décadas, das revistas de banca aos ap
 
 ## Por que tanta gente gosta de caça palavras
 
-- **É fácil de começar.** Não exige regras complicadas nem tempo longo de aprendizado.
+- **É fácil de começar.** Não exige regras complicadas nem muito tempo de aprendizado.
 - **Tem ritmo próprio.** Cada um joga no seu tempo, sem pressão.
 - **Mantém a mente ocupada.** Procurar palavras exige atenção, memória de curto prazo e concentração, o que torna o passatempo estimulante.
 - **Dá sensação de conquista.** Cada palavra encontrada é uma pequena vitória.
 - **Pode ser social.** Netos e avós podem resolver juntos, ou o grupo da igreja e do centro de convivência pode fazer a mesma folha.
 
-Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com atividade física, boa alimentação, sono e convívio social. Procurar palavras é uma forma prazerosa de incluir esse estímulo no dia. Ele não substitui acompanhamento médico. Em caso de queixas de memória, procure um profissional de saúde.
+Atividades que estimulam a mente fazem parte de uma rotina saudável, junto com atividade física, boa alimentação, sono e convívio social. Procurar palavras é uma forma prazerosa de incluir esse estímulo no dia. O jogo não substitui acompanhamento médico. Em caso de queixas de memória, procure um profissional de saúde.
 
 ## Como deixar o jogo mais confortável
 
