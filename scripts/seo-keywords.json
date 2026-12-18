@@ -1,6 +1,6 @@
 {
   "_comment": "Main keyword of every indexable page (from docs/keyword-map.md). Legal and trust pages have none. Used by scripts/seo-check.mjs.",
-  "/": "caça palavras online",
+  "/": "caça palavras",
   "/caca-palavras-para-imprimir": "caça palavras para imprimir",
   "/caca-palavras-para-imprimir/dificil": "caça palavras difícil para imprimir",
   "/criar-caca-palavras": "criar caça palavras",

@@ -7,9 +7,9 @@ import { THEMES, MIXED_POOL } from '../data/themes';
 import { levelPuzzle } from '../lib/static';
 import { gameSchema, websiteSchema } from '../lib/seo';
 
-const title = 'Caça Palavras Online Grátis — Jogue Agora, Sem Cadastro';
+const title = 'Caça Palavras Online Grátis: Jogue Agora, Sem Cadastro';
 const description =
-  'Jogue caça palavras online grátis, sem cadastro e sem baixar nada. Níveis fácil, médio e difícil, letras grandes e dezenas de temas. Também para imprimir.';
+  'Caça palavras grátis para jogar online, sem cadastro: níveis fácil, médio e difícil, desafio do dia, letras grandes e temas. Jogue agora ou imprima.';
 
 const themes = [
   { slug: 'todos', name: 'Todos os temas', words: MIXED_POOL },
@@ -21,6 +21,8 @@ const faq = [
   { q: 'O jogo é grátis?', a: 'Sim. Todos os jogos, folhas para imprimir e o gerador são 100% grátis e não pedem cadastro, e-mail ou download de aplicativo.' },
   { q: 'Como jogar no celular?', a: 'Arraste o dedo da primeira até a última letra da palavra. Se preferir, toque na primeira letra e depois na última. Use os botões A− e A+ para deixar as letras maiores.' },
   { q: 'Qual a diferença entre os níveis fácil, médio e difícil?', a: 'No fácil a grade é 10×10 e as palavras ficam só na horizontal e na vertical. No médio a grade é 12×12 e entram as diagonais. No difícil a grade é 15×15, com 8 direções e palavras de trás para frente.' },
+  { q: 'Qual o segredo para achar as palavras?', a: 'Comece pelas letras raras, como Z, X, J e Q, e pelas duplas NH, LH e CH. Depois procure as palavras longas e, por fim, leia a grade linha por linha.' },
+  { q: 'Onde vejo as respostas?', a: 'No jogo online, o botão Dica mostra onde começa uma palavra que falta. Nas folhas para imprimir, use “Imprimir com gabarito” para sair uma segunda página com as respostas.' },
   { q: 'Posso imprimir?', a: 'Sim. Na página Caça Palavras para Imprimir há folhas prontas em tamanho A4 com gabarito. Você também pode salvar em PDF pela janela de impressão do navegador.' },
   { q: 'Em Portugal o jogo tem outro nome?', a: 'Tem: em Portugal ele é mais conhecido como sopa de letras. As regras são as mesmas, e o site funciona igual para quem joga no Brasil, em Portugal ou em qualquer país de língua portuguesa.' },
   { q: 'Posso criar um jogo com as minhas palavras?', a: 'Pode. No gerador você digita sua lista, escolhe o tamanho da grade e as direções, e imprime ou compartilha um link para jogar online.' },
@@ -39,7 +41,7 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
 ---
 <Layout title={title} description={description} faq={faq} jsonLd={[websiteSchema(), gameSchema('Caça Palavras Online', description, '/')]}>
   <h1>Caça Palavras Online Grátis</h1>
-  <p class="lead lead-game">Jogue caça-palavras agora no navegador: sem cadastro, sem baixar app e com letras grandes. Escolha o nível e o tema e encontre todas as palavras.</p>
+  <p class="lead lead-game">Jogue caça-palavras agora no navegador: sem cadastro, sem baixar app e com letras grandes. Escolha o nível e o tema e encontre todas as palavras escondidas na grade.</p>
 
   <WordSearchGame
     client:load
@@ -85,8 +87,30 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
     <h2>Nível médio: o equilíbrio ideal</h2>
     <p>O nível médio, que abre por padrão, usa uma grade de 12×12 com palavras na horizontal, na vertical e na diagonal. É o ponto certo para quem já passou do fácil, mas ainda não quer as palavras de trás para frente do <a href="/dificil">nível difícil</a>.</p>
 
+    <h2>Dicas para resolver caça palavras mais rápido</h2>
+    <p>Não tem truque mágico, mas alguns hábitos ajudam muito:</p>
+    <ul>
+      <li><b>Procure as letras raras.</b> Palavras com Z, X, J ou Q saltam aos olhos, porque essas letras quase não se repetem na grade.</li>
+      <li><b>Fique de olho nas duplas.</b> NH, LH, CH e QU raramente aparecem juntas por acaso. Achou uma? Siga a sequência.</li>
+      <li><b>Use o tema.</b> Se o tema é Frutas e falta uma de quatro letras, pense em CAJU, COCO ou PERA e procure a primeira letra.</li>
+      <li><b>Comece pelas palavras longas.</b> Elas ocupam mais espaço e são mais fáceis de ver.</li>
+      <li><b>Varra linha por linha.</b> Quando as óbvias acabarem, leia cada linha e cada coluna. No difícil, leia também de trás para frente.</li>
+    </ul>
+
     <h2>Por que esse passatempo faz bem</h2>
-    <p>Procurar palavras exercita a atenção, a memória visual e o vocabulário. É um passatempo tranquilo para qualquer idade: ajuda crianças em fase de alfabetização e é um ótimo exercício mental para adultos e idosos. Partidas curtas de 5 a 10 minutos cabem em qualquer pausa do dia.</p>
+    <p>Procurar palavras exercita a atenção, a memória visual e o vocabulário. É um passatempo tranquilo para qualquer idade: ajuda crianças em fase de alfabetização e é um ótimo exercício mental para adultos e <a href="/blog/caca-palavras-para-idosos">idosos</a>. Partidas curtas de 5 a 10 minutos cabem em qualquer pausa do dia.</p>
+
+    <h2>Caça palavras para a escola</h2>
+    <p>Professores usam o jogo para fixar vocabulário, treinar a leitura e revisar o conteúdo de um jeito leve. Por isso o site tem páginas por ano escolar, com palavras pensadas para cada fase:</p>
+    <ul>
+      <li><a href="/1-ano">1º ano</a>: palavras curtas em letra bastão, para quem está aprendendo a ler.</li>
+      <li><a href="/2-ano">2º ano</a>: sílabas e dígrafos como NH, LH e CH.</li>
+      <li><a href="/3-ano">3º ano</a> e <a href="/4-ano">4º ano</a>: ciências, geografia, história, matemática e língua portuguesa.</li>
+    </ul>
+    <p>Todas as grades podem ser impressas em A4 com gabarito. Veja também como usar o jogo <a href="/blog/caca-palavras-na-alfabetizacao">na alfabetização</a>.</p>
+
+    <h2>De onde vem esse passatempo</h2>
+    <p>O passatempo surgiu nos Estados Unidos: o primeiro foi publicado por Norman E. Gibat em 1968, numa pequena revista de Oklahoma. Logo se espalhou pelas revistas de passatempo do mundo todo. No Brasil ficou conhecido como caça-palavras, e em Portugal como sopa de letras.</p>
   </section>
 
   <section>
@@ -101,7 +125,7 @@ const POPULAR = ['natal', 'festa-junina', 'pascoa', 'animais', 'frutas', 'biblic
         </li>
       ))}
     </ul>
-    <p class="more-links">Veja também <a href="/temas">todos os 20 temas</a>, o <a href="/portugues">jogo de português</a> e o <a href="/ingles">jogo em inglês</a>. Para saber quem faz o site e como as listas são escolhidas, leia a página <a href="/sobre">sobre o projeto</a>.</p>
+    <p class="more-links">Veja também <a href="/temas">todos os {THEMES.length} temas</a>, o <a href="/portugues">jogo de português</a> e o <a href="/ingles">jogo em inglês</a>. Para saber quem faz o site e como as listas são escolhidas, leia a página <a href="/sobre">sobre o projeto</a>.</p>
   </section>
 
   <section>
